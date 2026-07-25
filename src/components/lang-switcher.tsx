@@ -33,7 +33,7 @@ export function LangSwitcher({ locale, labels }: LangSwitcherProps) {
       className={buttonVariants({ variant: "ghost", size: "sm" })}
     >
       <Languages />
-      {labels[target]}
+      <span className="hidden sm:inline">{labels[target]}</span>
     </Link>
   );
 }

@@ -1,6 +1,7 @@
 import { models } from "@/data/models";
 import { tokens } from "@/data/tokens";
 import type { GlitchToken } from "@/data/types";
+import { getUniqueSources } from "./sources";
 import { siteUrl } from "./site";
 
 function displayOf(t: GlitchToken): string {
@@ -21,13 +22,7 @@ const SUMMARY_EN =
   "A curated catalog of LLM glitch tokens — special tokens in large language model vocabularies that act as faulty input units, causing garbled, repetitive, or meaningless output due to training-data anomalies or encoding conflicts. Bilingual site (中文/English); every token entry lists its concrete observed behaviors with source links.";
 
 function uniqueSources(): { label: string; url: string }[] {
-  const seen = new Map<string, string>();
-  for (const t of tokens) {
-    for (const l of t.links ?? []) {
-      if (!seen.has(l.url)) seen.set(l.url, l.label.en);
-    }
-  }
-  return [...seen].map(([url, label]) => ({ label, url }));
+  return getUniqueSources().map((s) => ({ label: s.label.en, url: s.url }));
 }
 
 /** /llms.txt —— 站点摘要 + 双语目录链接（llmstxt.org 约定格式） */
@@ -38,6 +33,12 @@ export function buildLlmsTxt(): string {
     `> ${SUMMARY_EN}`,
     "",
     `This site documents ${tokens.length} glitch tokens across ${models.length} model families (${models.map((m) => m.name).join(", ")}). All pages are static. The complete catalog with full behavior descriptions is available as a single bilingual file at ${siteUrl}/llms-full.txt.`,
+    "",
+    "## Pages",
+    "",
+    `- [Verification guide](${siteUrl}/en/guide): how to test whether a relay API is watered down using fingerprint tokens`,
+    `- [Model families](${siteUrl}/en/models): browse the catalog by model family`,
+    `- [About](${siteUrl}/en/about): what glitch tokens are, behavior types, and editorial principles`,
     "",
     "## Catalog (English)",
     "",

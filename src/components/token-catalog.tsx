@@ -246,7 +246,7 @@ export function TokenCatalog({
             onChange={(event) => setModelId(event.target.value || null)}
             aria-label={labels.modelFilter}
             aria-controls="token-results"
-            className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:hidden"
+            className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:hidden"
           >
             <option value="">{labels.filterAll}</option>
             {models.map((model) => (
@@ -291,7 +291,7 @@ export function TokenCatalog({
             }
             aria-label={labels.behaviorFilter}
             aria-controls="token-results"
-            className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:hidden"
+            className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:hidden"
           >
             <option value="">{tagLabels.all}</option>
             {behaviorTags.map((behaviorTag) => (
