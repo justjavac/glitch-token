@@ -11,6 +11,11 @@ export function buildCatalogModels(): CatalogModel[] {
     .map(({ id, name }) => ({ id, name }));
 }
 
+/** 某个模型关联的 token 数量 */
+export function countTokensForModel(modelId: string): number {
+  return tokens.filter((t) => t.models.includes(modelId)).length;
+}
+
 /** TokenCard 视图模型；传 modelId 时只保留该模型关联的 token */
 export function buildCatalogTokens(
   locale: Locale,

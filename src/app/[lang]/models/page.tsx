@@ -27,6 +27,7 @@ export async function generateMetadata({
         "x-default": "/zh/models",
       },
     },
+    openGraph: { url },
   };
 }
 

@@ -6,8 +6,11 @@ import { ArrowLeft } from "lucide-react";
 import type { Locale } from "@/data/types";
 import { getDictionary } from "@/i18n";
 import { models } from "@/data/models";
-import { tokens } from "@/data/tokens";
-import { buildCatalogModels, buildCatalogTokens } from "@/lib/catalog";
+import {
+  buildCatalogModels,
+  buildCatalogTokens,
+  countTokensForModel,
+} from "@/lib/catalog";
 import { siteUrl } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { TokenCard } from "@/components/token-card";
@@ -31,7 +34,7 @@ export async function generateMetadata({
   if (!model) return {};
   const locale = lang as Locale;
   const dict = getDictionary(locale);
-  const count = tokens.filter((t) => t.models.includes(model.id)).length;
+  const count = countTokensForModel(model.id);
   const description = `${model.name} — ${dict.hero.tokensCollected(count)} — ${dict.site.name}`;
   const url = `/${locale}/models/${model.id}`;
   return {

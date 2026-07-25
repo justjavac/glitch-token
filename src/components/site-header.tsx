@@ -35,7 +35,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             fallback={
               <span
                 aria-hidden="true"
-                className="h-11 w-24 rounded-lg sm:h-7"
+                className="h-11 w-9 rounded-lg sm:h-7 sm:w-24"
               />
             }
           >

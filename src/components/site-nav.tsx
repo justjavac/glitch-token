@@ -31,17 +31,17 @@ export function SiteNav({ locale, labels }: SiteNavProps) {
     {
       href: `/${locale}/models`,
       label: labels.models,
-      active: subpath.startsWith("/models"),
+      active: subpath === "/models" || subpath.startsWith("/models/"),
     },
     {
       href: `/${locale}/guide`,
       label: labels.guide,
-      active: subpath.startsWith("/guide"),
+      active: subpath === "/guide" || subpath.startsWith("/guide/"),
     },
     {
       href: `/${locale}/about`,
       label: labels.about,
-      active: subpath.startsWith("/about"),
+      active: subpath === "/about" || subpath.startsWith("/about/"),
     },
   ];
 
@@ -51,7 +51,7 @@ export function SiteNav({ locale, labels }: SiteNavProps) {
         <Link
           key={item.href}
           href={item.href}
-          aria-current={item.active ? "page" : undefined}
+          aria-current={item.active ? "true" : undefined}
           className={cn(
             "rounded-lg px-2 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40 sm:px-2.5",
             item.active

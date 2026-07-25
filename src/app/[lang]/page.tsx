@@ -35,7 +35,11 @@ export default async function HomePage({
         name: dict.metadata.title,
         description: dict.metadata.description,
         url: `${siteUrl}/${locale}`,
-        isPartOf: { "@type": "WebSite", url: `${siteUrl}/${locale}` },
+        isPartOf: {
+          "@type": "WebSite",
+          name: dict.site.name,
+          url: `${siteUrl}/${locale}`,
+        },
       },
     ],
   };
