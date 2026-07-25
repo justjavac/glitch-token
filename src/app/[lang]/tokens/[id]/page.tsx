@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 
 import type { Locale } from "@/data/types";
 import { getDictionary } from "@/i18n";
@@ -102,6 +102,9 @@ export default async function TokenDetailPage({
   const homeUrl = `${siteUrl}/${locale}`;
   const pageUrl = `${homeUrl}/tokens/${token.id}`;
   const headline = token.displayToken ?? token.token;
+  const index = tokens.findIndex((t) => t.id === token.id);
+  const prev = index > 0 ? tokens[index - 1] : null;
+  const next = index >= 0 && index < tokens.length - 1 ? tokens[index + 1] : null;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -294,6 +297,46 @@ export default async function TokenDetailPage({
           </div>
         </>
       ) : null}
+
+      <Separator />
+
+      <nav
+        aria-label={dict.token.prevNext}
+        className="grid grid-cols-2 gap-3"
+      >
+        {prev ? (
+          <Link
+            href={`/${locale}/tokens/${prev.id}`}
+            className="flex min-w-0 flex-col gap-1 rounded-lg border p-3 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40"
+          >
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+              <ArrowLeft aria-hidden="true" className="size-3.5" />
+              {dict.token.prev}
+            </span>
+            <span className="truncate font-mono text-sm">
+              {prev.displayToken ?? prev.token}
+            </span>
+          </Link>
+        ) : (
+          <span aria-hidden="true" />
+        )}
+        {next ? (
+          <Link
+            href={`/${locale}/tokens/${next.id}`}
+            className="flex min-w-0 flex-col items-end gap-1 rounded-lg border p-3 text-right transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40"
+          >
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+              {dict.token.next}
+              <ArrowRight aria-hidden="true" className="size-3.5" />
+            </span>
+            <span className="max-w-full truncate font-mono text-sm">
+              {next.displayToken ?? next.token}
+            </span>
+          </Link>
+        ) : (
+          <span aria-hidden="true" />
+        )}
+      </nav>
     </div>
   );
 }

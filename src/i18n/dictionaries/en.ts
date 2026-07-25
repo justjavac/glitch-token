@@ -61,6 +61,9 @@ export const en: Dictionary = {
     copied: "Copied",
     failed: "Copy failed",
     related: "Related tokens",
+    prev: "Previous",
+    next: "Next",
+    prevNext: "Browse neighboring tokens",
     visibleSpaceHint:
       "marks a real space; the symbol itself is not part of the token, and copying preserves it.",
   },
@@ -88,6 +91,10 @@ export const en: Dictionary = {
       guide: "Guide",
       about: "About",
     },
+  },
+  footer: {
+    siteNav: "Sections",
+    resources: "Resources",
   },
   modelsIndex: {
     title: "Model families",

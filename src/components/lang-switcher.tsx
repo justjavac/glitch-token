@@ -6,6 +6,7 @@ import { Languages } from "lucide-react";
 
 import { localePrefixPattern, type Locale } from "@/data/types";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface LangSwitcherProps {
   locale: Locale;
@@ -30,7 +31,7 @@ export function LangSwitcher({ locale, labels }: LangSwitcherProps) {
       href={href}
       hrefLang={target === "zh" ? "zh-CN" : "en"}
       aria-label={`${labels.label}: ${labels[target]}`}
-      className={buttonVariants({ variant: "ghost", size: "sm" })}
+      className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-base")}
     >
       <Languages />
       <span className="hidden sm:inline">{labels[target]}</span>

@@ -46,7 +46,7 @@ export default async function ModelsIndexPage({
   }));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:space-y-6 sm:px-6 sm:py-8">
+    <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:space-y-6 sm:px-6 sm:py-8">
       <div className="space-y-2">
         <h1 className="text-lg font-semibold tracking-tight">
           {dict.modelsIndex.heading}
@@ -56,7 +56,7 @@ export default async function ModelsIndexPage({
         </p>
       </div>
 
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {catalogModels.map((m) => (
           <li key={m.id}>
             <Link

@@ -55,6 +55,9 @@ export const zh = {
     copied: "已复制",
     failed: "复制失败",
     related: "相关 token",
+    prev: "上一个",
+    next: "下一个",
+    prevNext: "浏览相邻 token",
     visibleSpaceHint: "代表一个真实空格；符号本身不属于 token，复制时会保留原始空格。",
   },
   model: {
@@ -81,6 +84,10 @@ export const zh = {
       guide: "指南",
       about: "关于",
     },
+  },
+  footer: {
+    siteNav: "栏目",
+    resources: "资源",
   },
   modelsIndex: {
     title: "模型家族",

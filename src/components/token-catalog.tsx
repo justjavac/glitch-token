@@ -303,7 +303,7 @@ export function TokenCatalog({
           <div className="hidden flex-wrap gap-2 sm:flex">
             <Button
               size="sm"
-              variant={tag === null ? "signal" : "ghost"}
+              variant={tag === null ? "signal" : "outline"}
               aria-pressed={tag === null}
               aria-controls="token-results"
               onClick={() => setTag(null)}
@@ -314,7 +314,7 @@ export function TokenCatalog({
               <Button
                 key={behaviorTag}
                 size="sm"
-                variant={tag === behaviorTag ? "signal" : "ghost"}
+                variant={tag === behaviorTag ? "signal" : "outline"}
                 aria-pressed={tag === behaviorTag}
                 aria-controls="token-results"
                 aria-describedby={`tag-description-${behaviorTag}`}
@@ -397,7 +397,7 @@ export function TokenCatalog({
           {labels.empty}
         </p>
       ) : (
-        <div id="token-results" className="grid gap-4 sm:grid-cols-2">
+        <div id="token-results" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((t) => (
             <TokenCard
               key={t.id}

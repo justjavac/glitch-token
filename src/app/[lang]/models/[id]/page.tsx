@@ -115,7 +115,7 @@ export default async function ModelPage({
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={jsonLd} />
       <Link
         href={`/${locale}`}
@@ -138,7 +138,7 @@ export default async function ModelPage({
         {dict.model.scopeNote}
       </p>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {catalogTokens.map((t) => (
           <TokenCard
             key={t.id}

@@ -109,17 +109,18 @@ export function TokenCard({
             {name}
           </Badge>
         ))}
-        <span
-          title={token.tags.map((tag) => tagDescriptions[tag]).join(" ")}
-          className="relative z-10 ml-auto inline-flex items-center gap-1.5 text-xs text-muted-foreground"
-        >
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-muted-foreground/50"
-          />
-          {token.tags.length > 0
-            ? token.tags.map((tag) => tagLabels[tag]).join(" · ")
-            : token.behaviorsLabel}
+        <span className="relative z-10 ml-auto inline-flex flex-wrap items-center gap-1.5">
+          {token.tags.length > 0 ? (
+            token.tags.map((tag) => (
+              <Badge key={tag} variant="outline" title={tagDescriptions[tag]}>
+                {tagLabels[tag]}
+              </Badge>
+            ))
+          ) : (
+            <span className="text-xs text-muted-foreground">
+              {token.behaviorsLabel}
+            </span>
+          )}
         </span>
       </CardContent>
     </Card>
