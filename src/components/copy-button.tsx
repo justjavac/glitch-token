@@ -42,7 +42,7 @@ export function CopyButton({ text, labels, iconOnly }: CopyButtonProps) {
     <Button
       variant={iconOnly ? "ghost" : "outline"}
       size={iconOnly ? "icon-sm" : "sm"}
-      aria-label={iconOnly ? statusText : undefined}
+      aria-label={iconOnly ? labels.copy : undefined}
       title={iconOnly ? labels.copy : undefined}
       onClick={async () => {
         let next: "copied" | "failed" = "copied";

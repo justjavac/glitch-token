@@ -91,7 +91,7 @@ export function TokenCard({
                 // Navigation still works when storage is unavailable.
               }
             }}
-            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-signal/40"
+            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-inset focus-visible:after:ring-signal/40"
           >
             {token.displayToken ?? token.token}
           </Link>
@@ -111,7 +111,7 @@ export function TokenCard({
         ))}
         <span
           title={token.tags.map((tag) => tagDescriptions[tag]).join(" ")}
-          className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+          className="relative z-10 ml-auto inline-flex items-center gap-1.5 text-xs text-muted-foreground"
         >
           <span
             aria-hidden="true"
