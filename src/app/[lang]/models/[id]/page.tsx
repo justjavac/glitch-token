@@ -8,8 +8,10 @@ import { getDictionary } from "@/i18n";
 import { models } from "@/data/models";
 import { tokens } from "@/data/tokens";
 import { buildCatalogModels, buildCatalogTokens } from "@/lib/catalog";
+import { siteUrl } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { TokenCard } from "@/components/token-card";
+import { JsonLd } from "@/components/json-ld";
 
 export function generateStaticParams() {
   return models.map((m) => ({ id: m.id }));
@@ -78,8 +80,40 @@ export default async function ModelPage({
     model.id,
   );
 
+  const homeUrl = `${siteUrl}/${locale}`;
+  const modelsUrl = `${homeUrl}/models`;
+  const pageUrl = `${modelsUrl}/${model.id}`;
+  const description = `${model.name} — ${dict.hero.tokensCollected(catalogTokens.length)} — ${dict.site.name}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: dict.site.name, item: homeUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: dict.modelsIndex.title,
+            item: modelsUrl,
+          },
+          { "@type": "ListItem", position: 3, name: model.name, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        name: model.name,
+        description,
+        inLanguage: locale === "zh" ? "zh-CN" : "en",
+        url: pageUrl,
+        isPartOf: { "@type": "WebSite", name: dict.site.name, url: homeUrl },
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+      <JsonLd data={jsonLd} />
       <Link
         href={`/${locale}`}
         className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40 sm:min-h-0"

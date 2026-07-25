@@ -3,6 +3,7 @@ import { getDictionary } from "@/i18n";
 import { tokens } from "@/data/tokens";
 import { buildCatalogModels, buildCatalogTokens } from "@/lib/catalog";
 import { TokenCatalog } from "@/components/token-catalog";
+import { JsonLd } from "@/components/json-ld";
 import { siteUrl } from "@/lib/site";
 
 export default async function HomePage({
@@ -41,12 +42,7 @@ export default async function HomePage({
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:space-y-7 sm:px-6 sm:py-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <section className="space-y-2">
         <h1 className="text-lg font-semibold tracking-tight">
           {dict.hero.title}

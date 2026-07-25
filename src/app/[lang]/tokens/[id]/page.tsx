@@ -9,9 +9,11 @@ import { getDictionary } from "@/i18n";
 import { models } from "@/data/models";
 import { tokens } from "@/data/tokens";
 import { getRelated, getTags } from "@/data/taxonomy";
+import { siteUrl } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { CopyButton } from "@/components/copy-button";
+import { JsonLd } from "@/components/json-ld";
 import {
   CatalogBackLink,
   ContextualBackLink,
@@ -97,8 +99,33 @@ export default async function TokenDetailPage({
     return t ? [t] : [];
   });
 
+  const homeUrl = `${siteUrl}/${locale}`;
+  const pageUrl = `${homeUrl}/tokens/${token.id}`;
+  const headline = token.displayToken ?? token.token;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: dict.site.name, item: homeUrl },
+          { "@type": "ListItem", position: 2, name: headline, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "Article",
+        headline,
+        description: token.summary[locale],
+        inLanguage: locale === "zh" ? "zh-CN" : "en",
+        url: pageUrl,
+        isPartOf: { "@type": "WebSite", name: dict.site.name, url: homeUrl },
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:space-y-6 sm:px-6 sm:py-10">
+      <JsonLd data={jsonLd} />
       <Suspense
         fallback={
           <CatalogBackLink href={`/${locale}`} label={dict.token.back} />
