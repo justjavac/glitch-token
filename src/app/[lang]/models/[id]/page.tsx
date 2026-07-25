@@ -110,6 +110,11 @@ export default async function ModelPage({
             locale={locale}
             tagLabels={dict.tags}
             tagDescriptions={dict.tagDescriptions}
+            copyLabels={{
+              copy: dict.token.copy,
+              copied: dict.token.copied,
+              failed: dict.token.failed,
+            }}
             returnTo={`/${locale}/models/${model.id}#token-${t.id}`}
             headingLevel="h2"
           />

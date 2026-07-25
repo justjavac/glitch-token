@@ -3,7 +3,6 @@ import { getDictionary } from "@/i18n";
 import { tokens } from "@/data/tokens";
 import { buildCatalogModels, buildCatalogTokens } from "@/lib/catalog";
 import { TokenCatalog } from "@/components/token-catalog";
-import { Badge } from "@/components/ui/badge";
 import { siteUrl } from "@/lib/site";
 
 export default async function HomePage({
@@ -41,34 +40,29 @@ export default async function HomePage({
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-7 px-4 py-6 sm:space-y-10 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:space-y-7 sm:px-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="space-y-3 sm:space-y-4">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <section className="space-y-2">
+        <h1 className="text-lg font-semibold tracking-tight">
           {dict.hero.title}
         </h1>
-        <div aria-hidden="true" className="h-1 w-14 rounded-full bg-signal" />
-        <p className="max-w-3xl leading-6 text-muted-foreground sm:leading-7">
+        <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
           {dict.hero.definition}
         </p>
-        <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary">
-            {dict.hero.tokensCollected(tokens.length)}
-          </Badge>
-          <Badge variant="secondary">
-            {dict.hero.modelsCovered(catalogModels.length)}
-          </Badge>
-        </div>
+        <p className="font-mono text-xs text-muted-foreground">
+          {dict.hero.tokensCollected(tokens.length)} ·{" "}
+          {dict.hero.modelsCovered(catalogModels.length)}
+        </p>
       </section>
 
       <div className="space-y-4">
-        <div className="space-y-1.5">
-          <h2 className="text-xl font-semibold tracking-tight">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="text-base font-semibold tracking-tight">
             {dict.catalog.heading}
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -92,6 +86,11 @@ export default async function HomePage({
             empty: dict.catalog.empty,
             behaviorHelp: dict.catalog.behaviorHelp,
             adjustFilters: dict.catalog.adjustFilters,
+            copyToken: {
+              copy: dict.token.copy,
+              copied: dict.token.copied,
+              failed: dict.token.failed,
+            },
           }}
           tagLabels={dict.tags}
           tagDescriptions={dict.tagDescriptions}

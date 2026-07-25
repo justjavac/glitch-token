@@ -30,6 +30,11 @@ interface TokenCatalogProps {
     empty: string;
     behaviorHelp: string;
     adjustFilters: string;
+    copyToken: {
+      copy: string;
+      copied: string;
+      failed: string;
+    };
   };
   tagLabels: Record<BehaviorTag, string> & { all: string };
   tagDescriptions: Record<BehaviorTag, string>;
@@ -324,7 +329,7 @@ export function TokenCatalog({
       </div>
 
       <details className="rounded-lg border bg-muted/25 px-3 py-2 text-xs">
-        <summary className="min-h-11 cursor-pointer content-center font-medium text-muted-foreground marker:text-signal hover:text-foreground sm:min-h-7">
+        <summary className="min-h-11 cursor-pointer content-center font-medium text-muted-foreground hover:text-foreground sm:min-h-7">
           {labels.behaviorHelp}
         </summary>
         <dl className="mt-2 grid gap-2 border-t pt-3 sm:grid-cols-2">
@@ -401,6 +406,7 @@ export function TokenCatalog({
               locale={locale}
               tagLabels={tagLabels}
               tagDescriptions={tagDescriptions}
+              copyLabels={labels.copyToken}
               returnTo={`${catalogHref}#token-${t.id}`}
             />
           ))}

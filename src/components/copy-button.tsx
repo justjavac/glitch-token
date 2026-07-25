@@ -12,9 +12,11 @@ interface CopyButtonProps {
     copied: string;
     failed: string;
   };
+  /** 仅图标模式（用于卡片等紧凑位置），文案经 sr-only + aria-live 朗读 */
+  iconOnly?: boolean;
 }
 
-export function CopyButton({ text, labels }: CopyButtonProps) {
+export function CopyButton({ text, labels, iconOnly }: CopyButtonProps) {
   const [status, setStatus] = React.useState<"idle" | "copied" | "failed">(
     "idle",
   );
@@ -29,10 +31,19 @@ export function CopyButton({ text, labels }: CopyButtonProps) {
     [],
   );
 
+  const statusText =
+    status === "copied"
+      ? labels.copied
+      : status === "failed"
+        ? labels.failed
+        : labels.copy;
+
   return (
     <Button
-      variant="outline"
-      size="sm"
+      variant={iconOnly ? "ghost" : "outline"}
+      size={iconOnly ? "icon-sm" : "sm"}
+      aria-label={iconOnly ? statusText : undefined}
+      title={iconOnly ? labels.copy : undefined}
       onClick={async () => {
         let next: "copied" | "failed" = "copied";
         try {
@@ -53,13 +64,13 @@ export function CopyButton({ text, labels }: CopyButtonProps) {
       }}
     >
       {status === "copied" ? <Check /> : <Copy />}
-      <span aria-live="polite">
-        {status === "copied"
-          ? labels.copied
-          : status === "failed"
-            ? labels.failed
-            : labels.copy}
-      </span>
+      {iconOnly ? (
+        <span aria-live="polite" className="sr-only">
+          {statusText}
+        </span>
+      ) : (
+        <span aria-live="polite">{statusText}</span>
+      )}
     </Button>
   );
 }

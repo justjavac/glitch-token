@@ -199,7 +199,7 @@ export default async function TokenDetailPage({
                   key={t}
                   variant="outline"
                   title={dict.tagDescriptions[t]}
-                  className="min-h-7 border-signal/35 bg-signal/8 px-2.5"
+                  className="min-h-7 px-2.5"
                 >
                   {dict.tags[t]}
                 </Badge>

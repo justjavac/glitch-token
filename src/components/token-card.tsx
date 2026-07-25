@@ -9,11 +9,13 @@ import {
 } from "@/lib/navigation-context";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { CopyButton } from "@/components/copy-button";
 
 /** 已在 Server 侧本地化的 token 视图模型（可序列化传给 client 组件） */
 export interface CatalogToken {
@@ -37,6 +39,11 @@ interface TokenCardProps {
   locale: Locale;
   tagLabels: Record<BehaviorTag, string>;
   tagDescriptions: Record<BehaviorTag, string>;
+  copyLabels: {
+    copy: string;
+    copied: string;
+    failed: string;
+  };
   returnTo?: string;
   headingLevel?: "h2" | "h3";
 }
@@ -47,6 +54,7 @@ export function TokenCard({
   locale,
   tagLabels,
   tagDescriptions,
+  copyLabels,
   returnTo,
   headingLevel = "h3",
 }: TokenCardProps) {
@@ -57,48 +65,63 @@ export function TokenCard({
   const href = buildTokenDetailHref(locale, token.id, returnTo);
 
   return (
-    <Link
+    <Card
       id={`token-${token.id}`}
-      href={href}
-      prefetch={false}
-      onNavigate={() => {
-        try {
-          if (returnTo) {
-            window.history.replaceState(window.history.state, "", returnTo);
-          }
-          window.sessionStorage.setItem(navigationTargetStorageKey, href);
-        } catch {
-          // Navigation still works when storage is unavailable.
-        }
-      }}
-      className="group block scroll-mt-40 rounded-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40 sm:scroll-mt-24"
+      className="relative h-full scroll-mt-40 transition-colors hover:bg-muted/40 hover:ring-foreground/20 sm:scroll-mt-24"
     >
-      <Card className="h-full transition-colors group-hover:border-signal/40 group-hover:bg-muted/40">
-        <CardHeader>
-          <Heading className="font-mono text-sm leading-snug font-medium break-all">
-            {token.displayToken ?? token.token}
-          </Heading>
-          <CardDescription className="line-clamp-2">
-            {token.summary}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="mt-auto flex flex-wrap items-center gap-1.5">
-          {modelNames.map((name) => (
-            <Badge key={name} variant="secondary">
-              {name}
-            </Badge>
-          ))}
-          <span
-            title={token.tags.map((tag) => tagDescriptions[tag]).join(" ")}
-            className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+      <CardHeader>
+        <Heading className="font-mono text-sm leading-snug font-medium break-all">
+          <Link
+            href={href}
+            prefetch={false}
+            onNavigate={() => {
+              try {
+                if (returnTo) {
+                  window.history.replaceState(
+                    window.history.state,
+                    "",
+                    returnTo,
+                  );
+                }
+                window.sessionStorage.setItem(
+                  navigationTargetStorageKey,
+                  href,
+                );
+              } catch {
+                // Navigation still works when storage is unavailable.
+              }
+            }}
+            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-signal/40"
           >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />
-            {token.tags.length > 0
-              ? token.tags.map((tag) => tagLabels[tag]).join(" · ")
-              : token.behaviorsLabel}
-          </span>
-        </CardContent>
-      </Card>
-    </Link>
+            {token.displayToken ?? token.token}
+          </Link>
+        </Heading>
+        <CardAction className="relative z-10">
+          <CopyButton iconOnly text={token.token} labels={copyLabels} />
+        </CardAction>
+        <CardDescription className="line-clamp-2">
+          {token.summary}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="mt-auto flex flex-wrap items-center gap-1.5">
+        {modelNames.map((name) => (
+          <Badge key={name} variant="secondary">
+            {name}
+          </Badge>
+        ))}
+        <span
+          title={token.tags.map((tag) => tagDescriptions[tag]).join(" ")}
+          className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+        >
+          <span
+            aria-hidden="true"
+            className="size-1.5 rounded-full bg-muted-foreground/50"
+          />
+          {token.tags.length > 0
+            ? token.tags.map((tag) => tagLabels[tag]).join(" · ")
+            : token.behaviorsLabel}
+        </span>
+      </CardContent>
+    </Card>
   );
 }
