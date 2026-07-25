@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "../globals.css";
 
 import { defaultLocale, locales, type Locale } from "@/data/types";
+import { validateData } from "@/data/validate";
 import { getDictionary } from "@/i18n";
 import { siteUrl } from "@/lib/site";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+
+// 构建期校验数据层交叉引用（SSG 构建与 dev 启动时执行，出错即失败）
+validateData();
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -92,6 +98,8 @@ export default async function LocaleLayout({
           </main>
           <SiteFooter dict={dict} />
         </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

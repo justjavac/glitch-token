@@ -39,6 +39,7 @@ export function buildLlmsTxt(): string {
     `- [Verification guide](${siteUrl}/en/guide): how to test whether a relay API is watered down using fingerprint tokens`,
     `- [Model families](${siteUrl}/en/models): browse the catalog by model family`,
     `- [About](${siteUrl}/en/about): what glitch tokens are, behavior types, and editorial principles`,
+    `- [tokens.json](${siteUrl}/tokens.json): the full bilingual catalog as machine-readable JSON`,
     "",
     "## Catalog (English)",
     "",
