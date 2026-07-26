@@ -1,8 +1,6 @@
 "use client";
 
-import * as React from "react";
-import { Check, ChevronDown, Search } from "lucide-react";
-import { Combobox } from "@base-ui/react/combobox";
+import { Check, ChevronDown } from "lucide-react";
 import { Select } from "@base-ui/react/select";
 
 import { behaviorTags, type BehaviorTag } from "@/data/types";
@@ -30,12 +28,10 @@ interface ModelFilterProps {
   labels: {
     filterLabel: string;
     filterAll: string;
-    searchPlaceholder: string;
-    noMatch: string;
   };
 }
 
-/** 模型筛选：带搜索的 combobox（输入即过滤，选项带 token 数量） */
+/** 模型筛选：下拉选项带 token 数量 */
 export function ModelFilter({
   models,
   totalCount,
@@ -43,75 +39,60 @@ export function ModelFilter({
   onChange,
   labels,
 }: ModelFilterProps) {
-  const ALL = "";
-  const [query, setQuery] = React.useState("");
-  const options = React.useMemo(
-    () => [
-      { id: ALL, name: labels.filterAll, count: totalCount },
-      ...models,
-    ],
-    [models, labels.filterAll, totalCount],
-  );
-  const nameById = React.useMemo(
-    () => new Map(options.map((o) => [o.id, `${o.name} (${o.count})`])),
-    [options],
-  );
-  const normalized = query.trim().toLowerCase();
-  const visible = normalized
-    ? options.filter((o) => o.name.toLowerCase().includes(normalized))
-    : options;
+  const options: ModelFilterOption[] = [
+    { id: "", name: labels.filterAll, count: totalCount },
+    ...models,
+  ];
+  const current =
+    options.find((o) => o.id === (value ?? "")) ?? options[0];
 
   return (
-    <Combobox.Root
-      value={value ?? ALL}
-      onValueChange={(v) => {
-        onChange(v === ALL ? null : (v as string));
-        setQuery("");
-      }}
-      onInputValueChange={(v) => setQuery(v)}
-      itemToStringLabel={(id) => nameById.get(id as string) ?? labels.filterAll}
-      autoHighlight
+    <Select.Root
+      value={value ?? ""}
+      onValueChange={(v) => onChange((v as string) || null)}
     >
-      <div className="relative sm:w-52">
-        <Search
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
-        />
-        <Combobox.Input
-          aria-label={labels.filterLabel}
-          placeholder={labels.searchPlaceholder}
-          className={cn(controlClass, "pr-7 pl-8")}
-        />
-        <Combobox.Trigger
-          aria-label={labels.filterLabel}
-          className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
-        >
+      <Select.Trigger
+        aria-label={labels.filterLabel}
+        className={cn(
+          controlClass,
+          "flex cursor-pointer items-center gap-2 text-left sm:w-52",
+        )}
+      >
+        <span className="min-w-0 flex-1 truncate">{current.name}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">
+          {current.count}
+        </span>
+        <Select.Icon className="text-muted-foreground">
           <ChevronDown aria-hidden="true" className="size-4" />
-        </Combobox.Trigger>
-      </div>
-      <Combobox.Portal>
-        <Combobox.Positioner sideOffset={4} className="z-50">
-          <Combobox.Popup className={popupClass}>
-            {visible.map((o) => (
-              <Combobox.Item key={o.id || "__all__"} value={o.id} className={itemClass}>
+        </Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner
+          sideOffset={4}
+          className="z-50"
+          alignItemWithTrigger={false}
+        >
+          <Select.Popup className={cn(popupClass, "w-56")}>
+            {options.map((o) => (
+              <Select.Item
+                key={o.id || "__all__"}
+                value={o.id}
+                label={o.name}
+                className={itemClass}
+              >
                 <span className="min-w-0 flex-1 truncate">{o.name}</span>
                 <span className="text-xs text-muted-foreground tabular-nums">
                   {o.count}
                 </span>
-                <Combobox.ItemIndicator className="text-signal">
+                <Select.ItemIndicator className="text-signal">
                   <Check aria-hidden="true" className="size-4" />
-                </Combobox.ItemIndicator>
-              </Combobox.Item>
+                </Select.ItemIndicator>
+              </Select.Item>
             ))}
-            {visible.length === 0 ? (
-              <Combobox.Empty className="px-2 py-3 text-center text-sm text-muted-foreground">
-                {labels.noMatch}
-              </Combobox.Empty>
-            ) : null}
-          </Combobox.Popup>
-        </Combobox.Positioner>
-      </Combobox.Portal>
-    </Combobox.Root>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
   );
 }
 

@@ -67,8 +67,6 @@ export default async function HomePage({
             filterAll: dict.catalog.filterAll,
             modelFilter: dict.catalog.modelFilter,
             behaviorFilter: dict.catalog.behaviorFilter,
-            modelSearch: dict.catalog.modelSearch,
-            noModelMatch: dict.catalog.noModelMatch,
             resultsCount: dict.catalog.resultsCount,
             clearFilters: dict.catalog.clearFilters,
             clearSearch: dict.catalog.clearSearch,

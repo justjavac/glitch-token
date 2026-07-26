@@ -23,8 +23,6 @@ interface TokenCatalogProps {
     filterAll: string;
     modelFilter: string;
     behaviorFilter: string;
-    modelSearch: string;
-    noModelMatch: string;
     resultsCount: {
       one: string;
       other: string;
@@ -278,8 +276,6 @@ export function TokenCatalog({
           labels={{
             filterLabel: labels.modelFilter,
             filterAll: labels.filterAll,
-            searchPlaceholder: labels.modelSearch,
-            noMatch: labels.noModelMatch,
           }}
         />
         <TagFilter

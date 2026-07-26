@@ -12,8 +12,6 @@ export const zh = {
     filterAll: "全部",
     modelFilter: "按模型筛选",
     behaviorFilter: "按行为类型筛选",
-    modelSearch: "搜索模型…",
-    noModelMatch: "没有匹配的模型",
     resultsCount: {
       one: "显示 {count} 个结果",
       other: "显示 {count} 个结果",

@@ -14,8 +14,6 @@ export const en: Dictionary = {
     filterAll: "All",
     modelFilter: "Filter by model",
     behaviorFilter: "Filter by behavior",
-    modelSearch: "Search models…",
-    noModelMatch: "No matching model",
     resultsCount: {
       one: "Showing {count} result",
       other: "Showing {count} results",
