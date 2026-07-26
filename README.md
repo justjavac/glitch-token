@@ -52,4 +52,4 @@
 ## 许可证
 
 - **代码**：[MIT](LICENSE)
-- **目录数据**（`src/data/` 及 `tokens.json`、`llms-full.txt` 等衍生数据）：[CC BY 4.0](LICENSE-DATA)，署名 "Glitch Token（glitch-token.jjc.fun）" 即可自由使用
+- **目录数据**（`src/data/` 及 `tokens.json`、`llms-full.txt` 等衍生数据）：[CC0 1.0](LICENSE-DATA) 公共领域贡献——可自由使用、修改、再分发，无需署名。数据内容汇编自公开网络资料，原始出处以各条目来源链接为准
