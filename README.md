@@ -48,3 +48,8 @@
 ## 开发
 
 面向开发者与 AI 协作者的技术文档见 [AGENTS.md](AGENTS.md)。
+
+## 许可证
+
+- **代码**：[MIT](LICENSE)
+- **目录数据**（`src/data/` 及 `tokens.json`、`llms-full.txt` 等衍生数据）：[CC BY 4.0](LICENSE-DATA)，署名 "Glitch Token（glitch-token.jjc.fun）" 即可自由使用
