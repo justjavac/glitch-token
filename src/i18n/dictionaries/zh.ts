@@ -68,7 +68,6 @@ export const zh = {
     toggle: "切换主题",
     light: "明亮",
     dark: "黑暗",
-    system: "跟随系统",
   },
   lang: {
     label: "语言",

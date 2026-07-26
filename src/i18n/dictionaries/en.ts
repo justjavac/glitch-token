@@ -75,7 +75,6 @@ export const en: Dictionary = {
     toggle: "Toggle theme",
     light: "Light",
     dark: "Dark",
-    system: "System",
   },
   lang: {
     label: "Language",
