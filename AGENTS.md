@@ -44,7 +44,7 @@ SITE_URL=https://glitch-token.jjc.fun corepack pnpm build
 - `src/proxy.ts` — Next 16 的 proxy（原 middleware）：语言协商与重定向
 - `src/data/` — `types.ts` / `models.ts` / `tokens.ts` / `taxonomy.ts` / `validate.ts` 数据层
 - `src/i18n/` — UI 文案字典（zh/en）
-- `src/components/` — 目录筛选（`catalog-filters.tsx`，Combobox/Select）、token 卡片、主题/语言切换、复制按钮等
+- `src/components/` — 目录筛选（`catalog-filters.tsx`，Select）、token 卡片、主题/语言切换、GitHub 链接、复制按钮等
 
 ## 数据约定
 
