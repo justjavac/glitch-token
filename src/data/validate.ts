@@ -31,6 +31,27 @@ export function validateData(): void {
         errors.push(`token "${t.id}" 的链接不是合法 URL: ${l.url}`);
       }
     }
+
+    // 展示形式与内容完整性
+    if (t.token.startsWith(" ") && !t.displayToken?.startsWith("␣")) {
+      errors.push(`token "${t.id}" 有前导空格但 displayToken 未用 ␣ 标出`);
+    }
+    if (/[\t\r\n]/.test(t.token) && t.displayToken === undefined) {
+      errors.push(`token "${t.id}" 含控制字符但缺少 displayToken 转义展示`);
+    }
+    for (const loc of ["zh", "en"] as const) {
+      if (!t.summary[loc]?.trim()) {
+        errors.push(`token "${t.id}" 的 summary 缺少 ${loc} 文案`);
+      }
+      t.behaviors.forEach((b, i) => {
+        if (!b.description[loc]?.trim()) {
+          errors.push(`token "${t.id}" 的第 ${i + 1} 条 behavior 缺少 ${loc} 文案`);
+        }
+      });
+    }
+    if (!t.behaviors.some((b) => b.link)) {
+      errors.push(`token "${t.id}" 的所有 behavior 均无来源链接`);
+    }
   }
 
   for (const [id, tags] of Object.entries(tokenTags)) {
