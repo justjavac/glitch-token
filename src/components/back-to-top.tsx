@@ -38,7 +38,7 @@ export function BackToTop({ label }: { label: string }) {
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       }}
       className={cn(
-        "fixed right-5 bottom-5 z-40 inline-flex size-11 items-center justify-center rounded-full border bg-background/80 text-muted-foreground shadow-md backdrop-blur-sm transition-all duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40",
+        "fixed right-5 bottom-5 z-40 inline-flex size-11 cursor-pointer items-center justify-center rounded-full border bg-background/80 text-muted-foreground shadow-md backdrop-blur-sm transition-all duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40",
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0",
