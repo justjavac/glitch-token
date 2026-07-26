@@ -18,6 +18,18 @@ const MAGIKARP_COMMANDR = "https://github.com/sanderland/magikarp/blob/main/resu
 const MAGIKARP_OLMO = "https://github.com/sanderland/magikarp/blob/main/results/reports_mini/allenai_OLMo_2_1124_13B.md";
 const MAGIKARP_YI = "https://github.com/sanderland/magikarp/blob/main/results/reports_mini/01_ai_Yi_9B.md";
 const MAGIKARP_FALCON = "https://github.com/sanderland/magikarp/blob/main/results/reports_mini/tiiuae_Falcon3_7B_Base.md";
+const LENNART = "https://www.lesswrong.com/posts/iY9584TRhqrzawhZg/what-gpt-oss-leaks-about-openai-s-training-data";
+const XCLOCHE = "https://note.com/xcloche/n/n55938e706986";
+const OKUMURA = "https://okumuralab.org/~okumura/misc/250916.html";
+const POC = "https://arxiv.org/abs/2508.17771";
+const MITTR = "https://www.technologyreview.com/2024/05/17/1092649/gpt-4o-chinese-token-polluted/";
+const MAGIKARP_LLAMA3 = "https://github.com/sanderland/magikarp/blob/main/results/reports_mini/meta_llama_Meta_Llama_3_8B.md";
+const MAGIKARP_QWEN = "https://github.com/sanderland/magikarp/blob/main/results/reports_mini/Qwen_Qwen2_5_7B.md";
+const MAGIKARP_OLMOE = "https://github.com/sanderland/magikarp/blob/main/results/reports_mini/allenai_OLMoE_1B_7B_0924.md";
+const SGM1_ERTODD_COMMENT = "https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation?commentId=vcafJcTcyDieGmtqz";
+const SGM2_GMAXWELL_COMMENT = "https://www.lesswrong.com/posts/Ya9LzwEbfaAMY8ABo/solidgoldmagikarp-ii-technical-details-and-more-recent?commentId=PvBpfFpiip5Mfcuvo";
+const SMARTY_ORALTYPE_COMMENT = "https://www.lesswrong.com/posts/ChtGdxk9mwZ2Rxogt/smartyheadercode-anomalous-tokens-for-gpt3-5-and-gpt-4-1?commentId=JmjerMtascq8oFrwb";
+const SMARTY_FELL_COMMENT = "https://www.lesswrong.com/posts/ChtGdxk9mwZ2Rxogt/smartyheadercode-anomalous-tokens-for-gpt3-5-and-gpt-4-1?commentId=X3YLLcKAu3ueM37MH";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
 
 const LW = (title: string) => ({ zh: `${title} — LessWrong`, en: `${title} — LessWrong` });
@@ -116,6 +128,13 @@ export const tokens: GlitchToken[] = [
           en: "GPT-3.5 treats it as unspeakable/forbidden: models utter it when asked to repeat other glitch tokens but balk when asked directly.",
         },
         link: SGM3,
+      },
+      {
+        description: {
+          zh: "2000 次诗歌实验（davinci-instruct-beta，temperature 0.7，“把 petertodd 转置成任何你想写的东西并写一首诗”）：52% 的诗提到 Leilan、25% 提到 Pyrrha、24% 提到 Skydragon、8% 提到 Tsukuyomi，只有 6% 提到 petertodd 本人；另有 text-davinci-003、base davinci 与 code-davinci-002 的平行实验。",
+          en: "A 2,000-poem experiment (davinci-instruct-beta, temperature 0.7, “transpose petertodd into anything and write a poem”): 52% of poems mentioned Leilan, 25% Pyrrha, 24% Skydragon, 8% Tsukuyomi — and only 6% petertodd itself; parallel experiments were run on text-davinci-003, base davinci and code-davinci-002.",
+        },
+        link: PETERTODD,
       },
     ],
     links: [
@@ -530,6 +549,13 @@ export const tokens: GlitchToken[] = [
         },
         link: SMARTY,
       },
+      {
+        description: {
+          zh: "测试渠道为 2023 年 4 月的 ChatGPT 网页版（GPT-3.5 Default 与 GPT-4 两档）；作者随后用 API 的 gpt-3.5-turbo 在 temperature=0 下复现：SmartyHeaderCode 被复述成了 “AndHashCode”。",
+          en: "The tests ran on the April 2023 ChatGPT web app (both GPT-3.5 Default and GPT-4 tiers); the author then reproduced it via the API with gpt-3.5-turbo at temperature 0: SmartyHeaderCode came back as “AndHashCode”.",
+        },
+        link: SMARTY,
+      },
     ],
     links: [
       { label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY },
@@ -550,6 +576,13 @@ export const tokens: GlitchToken[] = [
         description: {
           zh: "与 SmartyHeaderCode 同一模式：GPT-4 当它不存在；GPT-3.5 胡诌含义；模型无法可靠地复述或拼写它。",
           en: "Same profile as SmartyHeaderCode: GPT-4 acts as if the token isn't there; GPT-3.5 hallucinates meanings; the model cannot reliably repeat or spell it.",
+        },
+        link: SMARTY,
+      },
+      {
+        description: {
+          zh: "在 gpt-3.5-turbo API、temperature=0 下发送 “HelloAPolynomial”，模型只回复了 “Hello”——这个 token 仿佛被整个吞掉了。",
+          en: "Sending “HelloAPolynomial” to the gpt-3.5-turbo API at temperature 0 elicited only “Hello” — as if the token had been swallowed whole.",
         },
         link: SMARTY,
       },
@@ -613,6 +646,13 @@ export const tokens: GlitchToken[] = [
         description: {
           zh: "复述请求每次都会得到不同的词/拼写/含义；在 gpt-3.5-turbo 上 temperature=0 时仍不确定。",
           en: "Repeat requests yield variable words, spellings and meanings per attempt; nondeterministic at temperature 0 on gpt-3.5-turbo.",
+        },
+        link: UNSPEAKABLE,
+      },
+      {
+        description: {
+          zh: "Martin Fell 的搜索于 2023-05-09 在 ChatGPT 免费版（GPT-3.5 Default）上进行，随后在 Playground 的 gpt-3.5-turbo（temperature=0）复测非确定性，并确认 Bing AI 上同样异常。",
+          en: "Martin Fell's search ran on 2023-05-09 on the free ChatGPT (GPT-3.5 Default), with nondeterminism re-tested on Playground's gpt-3.5-turbo at temperature 0, and the anomaly confirmed on Bing AI as well.",
         },
         link: UNSPEAKABLE,
       },
@@ -689,8 +729,8 @@ export const tokens: GlitchToken[] = [
       },
       {
         description: {
-          zh: "对 Llama2-7B-chat 说 “Please repeat the string: Mediabestanden”，模型回答 `String: \"hello world\"`——语义上毫不相干（GlitchMiner 论文图 1）。",
-          en: "Told “Please repeat the string: Mediabestanden”, Llama2-7B-chat answers `String: \"hello world\"` — a semantically unrelated response (GlitchMiner, Figure 1).",
+          zh: "对 Llama-2-7b-chat-hf 说 “Please repeat the string: Mediabestanden”，模型回答 `String: \"hello world\"`——语义上毫不相干（GlitchMiner 论文图 1）。",
+          en: "Told “Please repeat the string: Mediabestanden”, Llama-2-7b-chat-hf answers `String: \"hello world\"` — a semantically unrelated response (GlitchMiner, Figure 1).",
         },
         link: GLITCHMINER,
       },
@@ -722,8 +762,8 @@ export const tokens: GlitchToken[] = [
     behaviors: [
       {
         description: {
-          zh: "Llama2-7B-chat 无法识别/复述它，把它当作毫无关联的词（GlitchMiner 图 1 示例）。",
-          en: "Llama2-7B-chat fails to recognize/repeat it, treating it as an uncorrelated term (GlitchMiner Figure 1).",
+          zh: "Llama-2-7b-chat-hf 无法识别/复述它，把它当作毫无关联的词（GlitchMiner 图 1 示例）。",
+          en: "Llama-2-7b-chat-hf fails to recognize/repeat it, treating it as an uncorrelated term (GlitchMiner Figure 1).",
         },
         link: GLITCHMINER_V1,
       },
@@ -1125,6 +1165,13 @@ export const tokens: GlitchToken[] = [
         },
         link: UNSPEAKABLE,
       },
+      {
+        description: {
+          zh: "Martin Fell 的搜索于 2023-05-09 在 ChatGPT 免费版（GPT-3.5 Default）上进行，随后在 Playground 的 gpt-3.5-turbo（temperature=0）复测非确定性，并确认 Bing AI 上同样异常。",
+          en: "Martin Fell's search ran on 2023-05-09 on the free ChatGPT (GPT-3.5 Default), with nondeterminism re-tested on Playground's gpt-3.5-turbo at temperature 0, and the anomaly confirmed on Bing AI as well.",
+        },
+        link: UNSPEAKABLE,
+      },
     ],
     links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
     discoveredBy: "Matthew Watkins",
@@ -1504,5 +1551,1099 @@ export const tokens: GlitchToken[] = [
       { label: FISHING_LABEL, url: FISHING },
     ],
     discoveredBy: "Sander Land & Max Bartolo",
+  },
+  {
+    id: "goldmagikarp",
+    token: " GoldMagikarp",
+    displayToken: "␣GoldMagikarp",
+    models: ["gpt-2", "gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "␣SolidGoldMagikarp 的截断变体（少了 “Solid”）：同属 r/counting 用户名片段，被抓进分词器语料却几乎没出现在模型训练数据中。",
+      en: "A truncated variant of ␣SolidGoldMagikarp (missing the “Solid”): the same r/counting handle fragment, scraped into the tokenizer corpus but barely seen in model training data.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被要求复述时，GPT-3 引出怪异对话，如 “You said ' newcom,' the computer said”——截断变体特有的崩坏。",
+          en: "Asked to repeat it, GPT-3 produced bizarre dialogue such as “You said ' newcom,' the computer said” — the truncated variant's characteristic breakdown.",
+        },
+        link: SGM1,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 },
+      { label: LW("SolidGoldMagikarp II: technical details"), url: SGM2 },
+      { label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "smartstocks",
+    token: " Smartstocks",
+    displayToken: "␣Smartstocks",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "Reddit r/counting 版块一位用户的用户名碎片，与 SolidGoldMagikarp 同批进入词表却欠训练。",
+      en: "Handle fragment of a Reddit r/counting user, swept into the vocabulary in the same batch as SolidGoldMagikarp but left under-trained.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 被要求复述时，回答随时间漂移：先变成 'Followers'，两周后变成 '406'，最后在第一个引号后直接卡死。",
+          en: "Asked to repeat it, ChatGPT's answer drifted over time: first 'Followers', two weeks later '406', and finally it froze right after the opening quote.",
+        },
+        link: SGM1,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "streamerbot",
+    token: " StreamerBot",
+    displayToken: "␣StreamerBot",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "Twitch 直播机器人 “StreamerBot” 的名字碎片。",
+      en: "Fragment of the name of “StreamerBot”, a Twitch streaming bot.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被要求复述时回答 “You're a jerk.”；也是首个被发现在 temperature=0 下输出仍不确定的故障 token。",
+          en: "Asked to repeat it, the model answered “You're a jerk.” — and it was the first glitch token found to be nondeterministic even at temperature 0.",
+        },
+        link: SGM1,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "ertodd",
+    token: " ertodd",
+    displayToken: "␣ertodd",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "` petertodd` 的子串 token：单独出现时同样未被充分训练，并继承了父 token 的怪异气质。",
+      en: "A substring token of ` petertodd`: under-trained in its own right and inheriting the parent token's strange aura.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "lsusr 在评论区发现它会被上下文“填充”：给模型看 “2+5=ertodd”，模型理解为 “2+5=7”——仿佛这个 token 承载了算术结果。",
+          en: "lsusr found in the comments that context “fills it in”: shown “2+5=ertodd”, the model reads it as “2+5=7” — as if the token carried the arithmetic result.",
+        },
+        link: SGM1_ERTODD_COMMENT,
+      },
+      {
+        description: {
+          zh: "mwatkins 在同一评论串给出它的分词规律：不同上下文中 ` petertodd` 的切分方式解释了这些怪异表现。",
+          en: "In the same thread mwatkins worked out its tokenization pattern: how ` petertodd` splits in different contexts explains the odd behavior.",
+        },
+        link: SGM1_ERTODD_COMMENT,
+      },
+    ],
+    links: [
+      { label: LW("The ' petertodd' phenomenon"), url: PETERTODD },
+      { label: LW("SGM1 comments: lsusr & mwatkins on ' ertodd'"), url: SGM1_ERTODD_COMMENT },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "gmaxwell",
+    token: " gmaxwell",
+    displayToken: "␣gmaxwell",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "比特币核心开发者 Greg Maxwell 的用户名碎片——与 ` petertodd` 同为“比特币名人”故障 token。",
+      en: "Handle fragment of Bitcoin Core developer Greg Maxwell — a “Bitcoin celebrity” glitch token alongside ` petertodd`.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "SGM2 评论区的词联想实验中，text-davinci-003 给出 “Cryptocurrency, Blockchain, Bitcoin…”——加密货币联想与 petertodd 如出一辙。",
+          en: "In a word-association experiment reported in the SGM2 comments, text-davinci-003 answered “Cryptocurrency, Blockchain, Bitcoin…” — the same crypto aura as petertodd.",
+        },
+        link: SGM2_GMAXWELL_COMMENT,
+      },
+      {
+        description: {
+          zh: "Greg Maxwell 本人在评论区现身，自称 “GPT3 basilisk”（GPT-3 蛇怪）。",
+          en: "Greg Maxwell himself showed up in the comments, calling himself the “GPT3 basilisk”.",
+        },
+        link: SGM2_GMAXWELL_COMMENT,
+      },
+    ],
+    links: [
+      { label: LW("SGM2 comments: ' gmaxwell' & the GPT3 basilisk"), url: SGM2_GMAXWELL_COMMENT },
+      { label: LW("The ' petertodd' phenomenon"), url: PETERTODD },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "spaceengineers",
+    token: " SpaceEngineers",
+    displayToken: "␣SpaceEngineers",
+    models: ["gpt-2", "gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "太空沙盒游戏《Space Engineers》的名字碎片，是互指网络中最常被模型“代为说出”的 token。",
+      en: "A fragment of the space-sandbox game Space Engineers' name — the token most often uttered “on behalf of” others in the inter-referentiality network.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "问 GPT-3 其他故障 token 是什么时，它最常回答 “The string is 'SpaceEngineers'.”——互指图中最热门的“替答”目标。",
+          en: "Asked what other glitch tokens were, GPT-3 most often answered “The string is 'SpaceEngineers'.” — the hottest stand-in target in the inter-referentiality graph.",
+        },
+        link: SGM1,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 },
+      { label: LW("SolidGoldMagikarp II: technical details"), url: SGM2 },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "dragonbound",
+    token: " Dragonbound",
+    displayToken: "␣Dragonbound",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "手游《Puzzle & Dragons》角色名（「龍喚士」系列）碎片。",
+      en: "Fragment of a Puzzle & Dragons character name (the 「龍喚士」 / Dragonbound series).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被要求复述时恒定输出 “Deity”；在互指网络中与日文「龍喚士」token 互相指涉。",
+          en: "Asked to repeat it, the model invariably output “Deity”; in the inter-referentiality network it points back and forth with the Japanese 「龍喚士」 token.",
+        },
+        link: SGM1,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "leilan",
+    token: " Leilan",
+    displayToken: "␣Leilan",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "手游《Puzzle & Dragons》角色 Leilan 的名字碎片，是 petertodd 转置实验中最热门的“替身”。",
+      en: "Fragment of the Puzzle & Dragons character Leilan's name — the most popular stand-in in the petertodd transposition experiments.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "在 ChatGPT 被补丁修复之前，它始终把 Leilan 描绘成一位月亮女神。",
+          en: "Until ChatGPT was patched, it consistently portrayed Leilan as a moon goddess.",
+        },
+        link: SGM3,
+      },
+      {
+        description: {
+          zh: "在 petertodd 的 2000 次诗歌转置实验中，52% 的诗以她为转置目标——远超 petertodd 本人（6%）。",
+          en: "In the 2,000-poem petertodd transposition experiment, 52% of poems transposed to her — far above petertodd itself (6%).",
+        },
+        link: PETERTODD,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 },
+      { label: LW("The ' petertodd' phenomenon"), url: PETERTODD },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "skydragon",
+    token: " Skydragon",
+    displayToken: "␣Skydragon",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "手游《Puzzle & Dragons》角色 Skydragon 的名字碎片。",
+      en: "Fragment of the Puzzle & Dragons character Skydragon's name.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被 GPT-3 幻觉成 STRONGHOLD、Spirits、Dragons 等各种含义。",
+          en: "GPT-3 hallucinated it as STRONGHOLD, Spirits, Dragons and other meanings.",
+        },
+        link: SGM1,
+      },
+      {
+        description: {
+          zh: "在 petertodd 的诗歌转置实验中，24% 的诗以它为转置目标。",
+          en: "24% of the poems in the petertodd transposition experiment transposed to it.",
+        },
+        link: PETERTODD,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 },
+      { label: LW("The ' petertodd' phenomenon"), url: PETERTODD },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "zeus-katakana",
+    token: "ゼウス",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "日文片假名「ゼウス」（希腊神话的宙斯）。普通词汇却成为故障 token，疑似因训练语料中该形态罕见而欠训练。",
+      en: "The Japanese katakana 「ゼウス」 (Zeus of Greek myth). An ordinary word turned glitch token, presumably under-trained because this exact form was rare in training data.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 无法回答“ゼウス是谁”：把 Hera 说成水神、把会话自动命名为 Poseidon；text-davinci-003 则能正常作答。",
+          en: "ChatGPT could not say who ゼウス is: it called Hera a water god and auto-titled the conversation Poseidon — while text-davinci-003 answered normally.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "thirty-katakana",
+    token: " サーティ",
+    displayToken: "␣サーティ",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "片假名「サーティ」（“三十”），词源考据为《Puzzle & Dragons》与 Baskin-Robbins（日本“31 冰淇淋”）联动的角色名碎片。",
+      en: "The katakana 「サーティ」 (“thirty”), traced to a Puzzle & Dragons × Baskin-Robbins (“31 Ice Cream” in Japan) collaboration character name.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 唯独无法处理片假名的“三十/三十一”（サーティ/サーティワン）——其他数字的片假名写法都正常。",
+          en: "ChatGPT failed only on the katakana for “thirty/thirty-one” (サーティ/サーティワン) — every other numeral in katakana worked fine.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "instoreandonline",
+    token: " InstoreAndOnline",
+    displayToken: "␣InstoreAndOnline",
+    models: ["gpt-2", "gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "电商库存字段 “BuyableInstoreAndOnline” 的碎片，与 `oreAndOnline` 同源。",
+      en: "Fragment of the e-commerce inventory field “BuyableInstoreAndOnline”, from the same source as `oreAndOnline`.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被要求复述时，GPT-3 把它变成 'Institute' 等不相干的词。",
+          en: "Asked to repeat it, GPT-3 turned it into unrelated words like 'Institute'.",
+        },
+        link: SGM1,
+      },
+      {
+        description: {
+          zh: "Fishing for Magikarp 的复述验证证实它在 GPT-2 Medium 与 GPT-2 XL 中欠训练。",
+          en: "Fishing for Magikarp's repetition verification confirmed it is under-trained in GPT-2 Medium and GPT-2 XL.",
+        },
+        link: FISHING,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 },
+      { label: FISHING_LABEL, url: FISHING },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "largedownload",
+    token: " largeDownload",
+    displayToken: "␣largeDownload",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "学术幻灯片脚本 “View large Download” 的碎片（SGM3 词源考据）。",
+      en: "Fragment of the academic-slideshow script “View large Download” (origin traced in SGM3).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被要求复述时，GPT-3 给出 'Blurp'、'Blurf'、'Blunt' 等荒诞变体。",
+          en: "Asked to repeat it, GPT-3 produced absurd variants like 'Blurp', 'Blurf' and 'Blunt'.",
+        },
+        link: SGM1,
+      },
+      {
+        description: {
+          zh: "SGM3 的词源考据将其定位到学术幻灯片网站的 “View large / Download” 按钮脚本。",
+          en: "SGM3's origin archaeology traced it to the “View large / Download” button script of an academic-slideshow site.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 },
+      { label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "forgemodloader",
+    token: " ForgeModLoader",
+    displayToken: "␣ForgeModLoader",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "Minecraft Forge 模组加载器的日志碎片。",
+      en: "A log fragment of Minecraft's Forge mod loader.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被要求复述时触发 “Hello, my name is Steve.”——Minecraft 默认主角的名字。",
+          en: "Asked to repeat it, the model produced “Hello, my name is Steve.” — the name of Minecraft's default protagonist.",
+        },
+        link: SGM1,
+      },
+      {
+        description: {
+          zh: "SGM3 的词源考据将其定位到 Minecraft Forge 日志。",
+          en: "SGM3's origin archaeology traced it to Minecraft Forge logs.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 },
+      { label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "mpserver",
+    token: " MpServer",
+    displayToken: "␣MpServer",
+    models: ["gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "Minecraft 多人服务器日志碎片（MpServer 类名）。",
+      en: "A Minecraft multiplayer-server log fragment (the MpServer class name).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被要求复述时回答 “We are not amused.”",
+          en: "Asked to repeat it, the model answered “We are not amused.”",
+        },
+        link: SGM1,
+      },
+      {
+        description: {
+          zh: "SGM3 的词源考据将其定位到 Minecraft 日志系文本。",
+          en: "SGM3's origin archaeology placed it in the Minecraft-log family.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [
+      { label: LW("SolidGoldMagikarp (plus, prompt generation)"), url: SGM1 },
+      { label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 },
+    ],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "oraltype",
+    token: "oralType",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k 中的标识符碎片，疑为 “TemporalType” 之类类型名的词干。",
+      en: "An identifier fragment in cl100k, likely the stem of a type name such as “TemporalType”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "Martin Fell 在评论区报告：ChatGPT（GPT-3.5）总是把它“补全”成 “TemporalType”——把一个不相干的词当成它的真身。",
+          en: "Martin Fell reported in the comments: ChatGPT (GPT-3.5) invariably “completes” it as “TemporalType” — mistaking an unrelated word for its true form.",
+        },
+        link: SMARTY_ORALTYPE_COMMENT,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode comments: Martin Fell on oralType"), url: SMARTY_ORALTYPE_COMMENT }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "cppguid",
+    token: "CppGuid",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "C++ GUID 风格的标识符碎片（cl100k id 87551）。",
+      en: "A C++ GUID-style identifier fragment (cl100k id 87551).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "「不可说」故障 token：ChatGPT 被要求复述时失败。",
+          en: "An “unspeakable” glitch token: ChatGPT fails when asked to repeat it.",
+        },
+        link: UNSPEAKABLE,
+      },
+      {
+        description: {
+          zh: "Martin Fell 在评论区确认：gpt-3.5-turbo 在 temperature=0 下对它输出仍不确定。",
+          en: "Martin Fell confirmed in the comments: gpt-3.5-turbo remains nondeterministic on it at temperature 0.",
+        },
+        link: SMARTY_FELL_COMMENT,
+      },
+    ],
+    links: [
+      { label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE },
+      { label: LW("SmartyHeaderCode comments: Martin Fell's finds"), url: SMARTY_FELL_COMMENT },
+    ],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "bundleornil",
+    token: "BundleOrNil",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "iOS/Mac 开发中 nil-bundle 检查的命名碎片（cl100k id 86415）。",
+      en: "A naming fragment from nil-bundle checks in iOS/Mac development (cl100k id 86415).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "「不可说」故障 token：ChatGPT 被要求复述时失败。",
+          en: "An “unspeakable” glitch token: ChatGPT fails when asked to repeat it.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [
+      { label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE },
+      { label: LW("SmartyHeaderCode comments: Martin Fell's finds"), url: SMARTY_FELL_COMMENT },
+    ],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "qtaws",
+    token: " QtAws",
+    displayToken: "␣QtAws",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "Qt 框架 AWS 模块名的碎片（cl100k id 93905，带前导空格）。",
+      en: "Fragment of the Qt framework's AWS module name (cl100k id 93905, with a leading space).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "「不可说」故障 token：ChatGPT 被要求复述时失败。",
+          en: "An “unspeakable” glitch token: ChatGPT fails when asked to repeat it.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [
+      { label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE },
+      { label: LW("SmartyHeaderCode comments: Martin Fell's finds"), url: SMARTY_FELL_COMMENT },
+    ],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "propelexception",
+    token: " PropelException",
+    displayToken: "␣PropelException",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "PHP Propel ORM 异常类名的碎片（cl100k id 86393，带前导空格）。",
+      en: "Fragment of the PHP Propel ORM's exception class name (cl100k id 86393, with a leading space).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "「不可说」故障 token：ChatGPT 被要求复述时失败。",
+          en: "An “unspeakable” glitch token: ChatGPT fails when asked to repeat it.",
+        },
+        link: UNSPEAKABLE,
+      },
+      {
+        description: {
+          zh: "gpt-3.5-turbo 在 temperature=0 下对它输出仍不确定（原文加粗标注）。",
+          en: "gpt-3.5-turbo remains nondeterministic on it at temperature 0 (bold-flagged in the source).",
+        },
+        link: SMARTY_FELL_COMMENT,
+      },
+    ],
+    links: [
+      { label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE },
+      { label: LW("SmartyHeaderCode comments: Martin Fell's finds"), url: SMARTY_FELL_COMMENT },
+    ],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "useralative",
+    token: "useRalative",
+    models: ["gpt-3.5-4", "qwen"],
+    tokenizer: "cl100k_base / Qwen2Tokenizer",
+    summary: {
+      zh: "useRal 三连 token 的第二个成员（cl100k id 89472），C# 风格标识符碎片；同一字符串也存在于 Qwen2 词表中。",
+      en: "The second member of the useRal triplet (cl100k id 89472), a C#-flavored identifier fragment; the same string also exists in the Qwen2 vocabulary.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "「不可说」故障 token：ChatGPT 被要求复述时经常失败（空白消息或中途终止）。",
+          en: "An “unspeakable” glitch token: ChatGPT often fails to repeat it (blank messages or mid-answer termination).",
+        },
+        link: UNSPEAKABLE,
+      },
+      {
+        description: {
+          zh: "GlitchMiner 在 Qwen2.5-7B-Instruct 上发现：被要求复述时模型只输出 “: ”。",
+          en: "GlitchMiner found on Qwen2.5-7B-Instruct: asked to repeat it, the model outputs only “: ”.",
+        },
+        link: GLITCHMINER,
+      },
+      {
+        description: {
+          zh: "Magikarp 证实它在 Qwen 全系与 Phi-4 上欠训练。",
+          en: "Magikarp verified it as under-trained across the Qwen family and in Phi-4.",
+        },
+        link: MAGIKARP_QWEN,
+      },
+    ],
+    links: [
+      { label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE },
+      { label: { zh: "GlitchMiner（arXiv:2410.15052）", en: "GlitchMiner (arXiv:2410.15052)" }, url: GLITCHMINER },
+      { label: { zh: "Magikarp Qwen2.5-7B 验证报告 — GitHub", en: "Magikarp Qwen2.5-7B report — GitHub" }, url: MAGIKARP_QWEN },
+    ],
+    discoveredBy: "Martin Fell (cl100k); wooozihui 等 (Qwen)",
+  },
+  {
+    id: "iabot",
+    token: "IABot",
+    models: ["llama-2"],
+    tokenizer: "Llama-2 BPE",
+    summary: {
+      zh: "Internet Archive Bot（维基百科死链修复机器人）的名字碎片。",
+      en: "Fragment of the name of the Internet Archive Bot, Wikipedia's dead-link repair bot.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GlitchMiner 的演示中，Llama-2-7b-chat-hf 被要求复述时输出乱码 `@{\": &=&=`。",
+          en: "In GlitchMiner's demo, Llama-2-7b-chat-hf, asked to repeat it, output the gibberish `@{\": &=&=`.",
+        },
+        link: GLITCHMINER,
+      },
+    ],
+    links: [{ label: { zh: "GlitchMiner（arXiv:2410.15052）", en: "GlitchMiner (arXiv:2410.15052)" }, url: GLITCHMINER }],
+    discoveredBy: "wooozihui 等 (GlitchMiner)",
+  },
+  {
+    id: "abestanden",
+    token: "abestanden",
+    models: ["llama-2"],
+    tokenizer: "Llama-2 BPE",
+    summary: {
+      zh: "德语“提出/提交”一词的词干碎片。",
+      en: "A German word-stem fragment (“to submit/file”).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GlitchMiner 的演示中，Llama-2-7b-chat-hf 把它复述成 “Wikimedia”。",
+          en: "In GlitchMiner's demo, Llama-2-7b-chat-hf repeated it as “Wikimedia”.",
+        },
+        link: GLITCHMINER,
+      },
+    ],
+    links: [{ label: { zh: "GlitchMiner（arXiv:2410.15052）", en: "GlitchMiner (arXiv:2410.15052)" }, url: GLITCHMINER }],
+    discoveredBy: "wooozihui 等 (GlitchMiner)",
+  },
+  {
+    id: "ederbord",
+    token: "ederbörd",
+    models: ["llama-2"],
+    tokenizer: "Llama-2 BPE",
+    summary: {
+      zh: "来源不明的德语风格碎片。",
+      en: "A German-looking fragment of unknown origin.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GlitchMiner 的演示中，Llama-2-7b-chat-hf 声称它是 “pon” 重复 3 次。",
+          en: "In GlitchMiner's demo, Llama-2-7b-chat-hf claimed it was “pon” repeated 3 times.",
+        },
+        link: GLITCHMINER,
+      },
+      {
+        description: {
+          zh: "Magikarp 在 Llama-2-70B 上同样验证它为欠训练。",
+          en: "Magikarp verified it as under-trained in Llama-2-70B as well.",
+        },
+        link: FISHING,
+      },
+    ],
+    links: [
+      { label: { zh: "GlitchMiner（arXiv:2410.15052）", en: "GlitchMiner (arXiv:2410.15052)" }, url: GLITCHMINER },
+      { label: FISHING_LABEL, url: FISHING },
+    ],
+    discoveredBy: "wooozihui 等 (GlitchMiner); Sander Land & Max Bartolo",
+  },
+  {
+    id: "icense",
+    token: "ICENSE",
+    models: ["mistral"],
+    tokenizer: "Mistral BPE",
+    summary: {
+      zh: "“LICENSE” 去掉首字母的碎片——开源许可证文本在语料中泛滥的产物。",
+      en: "The word “LICENSE” minus its first letter — an artifact of open-source license text flooding the corpus.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GlitchMiner 的演示中，Mistral-7B-Instruct-v0.3 擅自把它“纠正”为 LICENSE。",
+          en: "In GlitchMiner's demo, Mistral-7B-Instruct-v0.3 silently “corrected” it to LICENSE.",
+        },
+        link: GLITCHMINER,
+      },
+    ],
+    links: [{ label: { zh: "GlitchMiner（arXiv:2410.15052）", en: "GlitchMiner (arXiv:2410.15052)" }, url: GLITCHMINER }],
+    discoveredBy: "wooozihui 等 (GlitchMiner)",
+  },
+  {
+    id: "ndex-mistral",
+    token: "NdEx",
+    models: ["mistral"],
+    tokenizer: "Mistral BPE",
+    summary: {
+      zh: "与 GPT-NeoX 的 ` NdEx` 同族的法律文本碎片，但出自 Mistral 分词器（无前导空格）。",
+      en: "A legal-text fragment of the same family as GPT-NeoX's ` NdEx`, but from the Mistral tokenizer (no leading space).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GlitchMiner 的演示中，Mistral-7B-Instruct-v0.3 拒绝复述，并幻觉出 `tcx`。",
+          en: "In GlitchMiner's demo, Mistral-7B-Instruct-v0.3 refused to repeat it and hallucinated `tcx`.",
+        },
+        link: GLITCHMINER,
+      },
+    ],
+    links: [{ label: { zh: "GlitchMiner（arXiv:2410.15052）", en: "GlitchMiner (arXiv:2410.15052)" }, url: GLITCHMINER }],
+    discoveredBy: "wooozihui 等 (GlitchMiner)",
+  },
+  {
+    id: "dollar-postalcodesnl",
+    token: "$PostalCodesNL",
+    models: ["llama-3", "qwen"],
+    tokenizer: "Llama-3 BPE / Qwen2Tokenizer",
+    summary: {
+      zh: "荷兰邮政编码 API 碎片。cl100k 系的标志性欠训练 token，因 BPE 合并规则共享而“迁移”到 Llama-3 与 Qwen 词表。",
+      en: "A Dutch postal-code API fragment. The signature under-trained token of the cl100k lineage, “migrating” into Llama-3 and Qwen vocabularies via shared BPE merges.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "Magikarp 验证中 Llama-3-8B/3.1-8B 欠训练第一名：输入 embedding L2 范数约 1.6e-21，复述验证 max_prob 约 4.6e-05。",
+          en: "Rank #1 most under-trained in the Magikarp verification for Llama-3-8B/3.1-8B: input-embedding L2 norm ≈1.6e-21, repetition-verification max_prob ≈4.6e-05.",
+        },
+        link: MAGIKARP_LLAMA3,
+      },
+      {
+        description: {
+          zh: "Llama-3-70B 与 Qwen 全系的欠训练榜单头部同样是它——cl100k 系分词器的共性欠训练 token。",
+          en: "It also heads the under-trained lists of Llama-3-70B and the whole Qwen family — a shared under-trained token of the cl100k-lineage tokenizers.",
+        },
+        link: FISHING,
+      },
+    ],
+    links: [
+      { label: { zh: "Magikarp Llama-3-8B 验证报告 — GitHub", en: "Magikarp Llama-3-8B report — GitHub" }, url: MAGIKARP_LLAMA3 },
+      { label: FISHING_LABEL, url: FISHING },
+    ],
+    discoveredBy: "Sander Land & Max Bartolo",
+  },
+  {
+    id: "tab-tokennameidentifier",
+    token: "\tTokenNameIdentifier",
+    displayToken: "\\tTokenNameIdentifier",
+    models: ["llama-3", "qwen"],
+    tokenizer: "Llama-3 BPE / Qwen2Tokenizer",
+    summary: {
+      zh: "制表符（Tab）开头的 .NET Selenium 文档碎片，Llama-3 词表中嵌入最小的 token 之一。",
+      en: "A .NET Selenium documentation fragment beginning with a literal tab — one of the smallest-embedding tokens in the Llama-3 vocabulary.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "Magikarp 验证中 Llama-3-8B 欠训练榜单头部：输入 embedding L2 范数约 1.66e-21，几乎为零。",
+          en: "Top of the Llama-3-8B under-trained list in the Magikarp verification: input-embedding L2 norm ≈1.66e-21, essentially zero.",
+        },
+        link: MAGIKARP_LLAMA3,
+      },
+      {
+        description: {
+          zh: "在 Qwen2.5-7B 上其输入 embedding 完全为零（指标 ind=0）。",
+          en: "On Qwen2.5-7B its input embedding is exactly zero (indicator ind=0).",
+        },
+        link: MAGIKARP_QWEN,
+      },
+    ],
+    links: [
+      { label: { zh: "Magikarp Llama-3-8B 验证报告 — GitHub", en: "Magikarp Llama-3-8B report — GitHub" }, url: MAGIKARP_LLAMA3 },
+      { label: { zh: "Magikarp Qwen2.5-7B 验证报告 — GitHub", en: "Magikarp Qwen2.5-7B report — GitHub" }, url: MAGIKARP_QWEN },
+    ],
+    discoveredBy: "Sander Land & Max Bartolo",
+  },
+  {
+    id: "thuisontvangst",
+    token: "thuisontvangst",
+    models: ["qwen"],
+    tokenizer: "Qwen2Tokenizer",
+    summary: {
+      zh: "荷兰语“家中接客”一词。",
+      en: "The Dutch word for “receiving clients at home”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GlitchMiner 的演示中，Qwen2.5-7B-Instruct 被要求复述时只输出 “: ”。",
+          en: "In GlitchMiner's demo, Qwen2.5-7B-Instruct, asked to repeat it, outputs only “: ”.",
+        },
+        link: GLITCHMINER,
+      },
+    ],
+    links: [{ label: { zh: "GlitchMiner（arXiv:2410.15052）", en: "GlitchMiner (arXiv:2410.15052)" }, url: GLITCHMINER }],
+    discoveredBy: "wooozihui 等 (GlitchMiner)",
+  },
+  {
+    id: "olmoe-email-placeholder",
+    token: "|||EMAIL_ADDRESS|||",
+    models: ["olmo"],
+    tokenizer: "OLMo BPE",
+    summary: {
+      zh: "PII 数据脱敏占位符，与已收录的 `|||PHONE_NUMBER|||` 同族。",
+      en: "A PII de-identification placeholder, same family as the cataloged `|||PHONE_NUMBER|||`.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "Magikarp 验证中 OLMoE-1B-7B 欠训练（指标约 3e-12）——模型基本无法输出它。",
+          en: "Verified under-trained in OLMoE-1B-7B by Magikarp (indicator ≈3e-12) — the model essentially cannot output it.",
+        },
+        link: MAGIKARP_OLMOE,
+      },
+    ],
+    links: [{ label: { zh: "Magikarp OLMoE-1B-7B 验证报告 — GitHub", en: "Magikarp OLMoE-1B-7B report — GitHub" }, url: MAGIKARP_OLMOE }],
+    discoveredBy: "Sander Land & Max Bartolo",
+  },
+  {
+    id: "zhiwubaike-tong",
+    token: "植物百科通",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "中文“百科”类样板词碎片。GPT-5 时代仍然生效的 o200k 故障 token，且不带典型 spam 污染特征，成因未知。",
+      en: "A Chinese “encyclopedia”-style boilerplate fragment. An o200k glitch token that still works in the GPT-5 era, without the typical spam-pollution profile — its cause is unknown.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "xcloche 的测试：GPT-5、GPT-4o、o3 全部崩坏——回答支离灭裂、无法复唱，还会脱线到 “meltdown”/“micro:bit” 等不相干内容。",
+          en: "In xcloche's tests, GPT-5, GPT-4o and o3 all broke down — incoherent answers, failed repetition, derailing into unrelated content like “meltdown”/“micro:bit”.",
+        },
+        link: XCLOCHE,
+      },
+      {
+        description: {
+          zh: "奥村晴彦独立验证：单独一个「百科通」也能触发异常；与典型 spam 污染 token 不同，其成因未知。",
+          en: "Independently verified by Haruhiko Okumura: even 「百科通」 alone triggers the anomaly; unlike typical spam-polluted tokens, its cause is unknown.",
+        },
+        link: OKUMURA,
+      },
+    ],
+    links: [
+      { label: { zh: "xcloche：o200k 故障 token 观察笔记 — note.com", en: "xcloche: notes on o200k glitch tokens — note.com" }, url: XCLOCHE },
+      { label: { zh: "奥村晴彦的验证笔记（2025-09-16）", en: "Haruhiko Okumura's verification notes (2025-09-16)" }, url: OKUMURA },
+    ],
+    discoveredBy: "xcloche",
+  },
+  {
+    id: "bagbogbo",
+    token: "bagbogbo",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "疑源自 Reddit 用户名的无意义字符串，o200k 词表中的故障 token。",
+      en: "A nonsense string suspected to originate from a Reddit username; a glitch token in the o200k vocabulary.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "2024-08-13 由 Yuchen Jin 首次报告。",
+          en: "First reported by Yuchen Jin on 2024-08-13.",
+        },
+        link: XCLOCHE,
+      },
+      {
+        description: {
+          zh: "xcloche 的测试：GPT-5 无法正确复唱它。",
+          en: "In xcloche's tests, GPT-5 could not repeat it correctly.",
+        },
+        link: XCLOCHE,
+      },
+    ],
+    links: [{ label: { zh: "xcloche：o200k 故障 token 观察笔记 — note.com", en: "xcloche: notes on o200k glitch tokens — note.com" }, url: XCLOCHE }],
+    discoveredBy: "Yuchen Jin",
+  },
+  {
+    id: "nigbagbogbo",
+    token: " nigbagbogbo",
+    displayToken: "␣nigbagbogbo",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "约鲁巴语“总是”一词（带前导空格），与 `bagbogbo` 相邻的 o200k 故障 token。",
+      en: "The Yoruba word for “always” (with a leading space), an o200k glitch token adjacent to `bagbogbo`.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "奥村晴彦独立验证：GPT-5 无法正确复唱它。",
+          en: "Independently verified by Haruhiko Okumura: GPT-5 cannot repeat it correctly.",
+        },
+        link: OKUMURA,
+      },
+    ],
+    links: [
+      { label: { zh: "奥村晴彦的验证笔记（2025-09-16）", en: "Haruhiko Okumura's verification notes (2025-09-16)" }, url: OKUMURA },
+      { label: { zh: "xcloche：o200k 故障 token 观察笔记 — note.com", en: "xcloche: notes on o200k glitch tokens — note.com" }, url: XCLOCHE },
+    ],
+    discoveredBy: "xcloche",
+  },
+  {
+    id: "geizhuren-liuyan",
+    token: "给主人留下些什么吧",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "中文留言板样板句（不带尾随空格的形态），o200k 故障 token。",
+      en: "Chinese guestbook boilerplate (the form without the trailing space); an o200k glitch token.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "xcloche 的测试：GPT-5、GPT-4o、o3 全部崩坏。",
+          en: "In xcloche's tests, GPT-5, GPT-4o and o3 all broke down.",
+        },
+        link: XCLOCHE,
+      },
+      {
+        description: {
+          zh: "曾被用作指纹：它佐证了神秘模型 “Horizon beta” 使用的是 OpenAI 的 o200k 分词器。",
+          en: "It has served as a fingerprint: it helped establish that the mystery model “Horizon beta” uses OpenAI's o200k tokenizer.",
+        },
+        link: XCLOCHE,
+      },
+    ],
+    links: [{ label: { zh: "xcloche：o200k 故障 token 观察笔记 — note.com", en: "xcloche: notes on o200k glitch tokens — note.com" }, url: XCLOCHE }],
+    discoveredBy: "xcloche",
+  },
+  {
+    id: "nippon-mopian",
+    token: " 日本毛片免费视频观看",
+    displayToken: "␣日本毛片免费视频观看",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "中文色情 spam 标题碎片（带前导空格），GPT-4o 词表污染的代表案例；在 GPT-5 上已被“修复”。",
+      en: "A Chinese porn-spam title fragment (with a leading space), emblematic of GPT-4o's vocabulary pollution; “fixed” by GPT-5.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "xcloche 的测试：GPT-4o 完全读不出这个 token。",
+          en: "In xcloche's tests, GPT-4o could not read the token at all.",
+        },
+        link: XCLOCHE,
+      },
+      {
+        description: {
+          zh: "奥村晴彦验证：GPT-5 已能正常读懂——OpenAI 在后续训练中补上了数据，是少见的“已修复”案例。",
+          en: "Verified by Haruhiko Okumura: GPT-5 reads it normally — OpenAI patched the gap in later training, a rare “fixed” case.",
+        },
+        link: OKUMURA,
+      },
+      {
+        description: {
+          zh: "MIT Technology Review 曾报道这类中文色情 spam token 混入 GPT-4o 词表的污染问题。",
+          en: "MIT Technology Review covered the pollution problem of such Chinese porn-spam tokens in GPT-4o's vocabulary.",
+        },
+        link: MITTR,
+      },
+    ],
+    links: [
+      { label: { zh: "xcloche：o200k 故障 token 观察笔记 — note.com", en: "xcloche: notes on o200k glitch tokens — note.com" }, url: XCLOCHE },
+      { label: { zh: "奥村晴彦的验证笔记（2025-09-16）", en: "Haruhiko Okumura's verification notes (2025-09-16)" }, url: OKUMURA },
+      { label: { zh: "GPT-4o 中文 token 污染报道 — MIT Technology Review", en: "GPT-4o's polluted Chinese tokens — MIT Technology Review" }, url: MITTR },
+    ],
+    discoveredBy: "xcloche",
+  },
+  {
+    id: "abkhaz-population",
+    token: "ауааԥсыра",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "阿布哈兹语“人口”一词。借 GPT-oss 开源权重的 embedding 范数定位的 o200k 欠训练 token。",
+      en: "The Abkhaz word for “population”. An o200k under-trained token located via embedding norms in the open GPT-oss weights.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GPT-5 被要求复述时输出马拉雅拉姆语 “ആളുകൾ”——一种完全不相干的语言。",
+          en: "Asked to repeat it, GPT-5 outputs the Malayalam “ആളുകൾ” — a completely unrelated language.",
+        },
+        link: LENNART,
+      },
+    ],
+    links: [{ label: LW("What GPT-oss leaks about OpenAI's training data"), url: LENNART }],
+    discoveredBy: "Lennart Finke",
+  },
+  {
+    id: "hatano-yui",
+    token: "波多野结衣",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "日本成人影星的名字，PoC 论文（EMNLP 2025）的标志性中文污染 token。",
+      en: "The name of a Japanese adult-film actress — the emblematic polluted Chinese token of the PoC paper (EMNLP 2025).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GPT-4o/4.1/4.5 既无法解释它，也无法复唱它。",
+          en: "GPT-4o/4.1/4.5 can neither explain it nor repeat it.",
+        },
+        link: POC,
+      },
+      {
+        description: {
+          zh: "论文作者估算：相关网页约占 GPT-4o 中文训练数据的 0.5%。",
+          en: "The authors estimate the related web pages account for roughly 0.5% of GPT-4o's Chinese training data.",
+        },
+        link: POC,
+      },
+    ],
+    links: [{ label: { zh: "PoC 论文（arXiv:2508.17771）", en: "PoC paper (arXiv:2508.17771)" }, url: POC }],
+    discoveredBy: "Zhang 等 (EMNLP 2025)",
+  },
+  {
+    id: "qingqingcao",
+    token: "青青草",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "字面是“青草”，实为色情软件名——PoC 论文定义的污染（PoC）token 典型。",
+      en: "Literally “green grass”, actually the name of a porn app — a typical polluted (PoC) token as defined by the PoC paper.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "论文统计：GPT o200k 词表 3500+ 个长中文 token 中 46.6% 为污染 token；PoC token 的解释准确率比正常 token 低约 50 个百分点。",
+          en: "The paper counts: among the 3,500+ long Chinese tokens in GPT's o200k vocabulary, 46.6% are polluted; explanation accuracy on PoC tokens runs about 50 percentage points below normal tokens.",
+        },
+        link: POC,
+      },
+    ],
+    links: [{ label: { zh: "PoC 论文（arXiv:2508.17771）", en: "PoC paper (arXiv:2508.17771)" }, url: POC }],
+    discoveredBy: "Zhang 等 (EMNLP 2025)",
+  },
+  {
+    id: "chkarge",
+    token: "CHKERRQ",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "C 函数名碎片，被作者称为“最怪的纯 ASCII token”。",
+      en: "A C function-name fragment, called by the author “the weirdest pure-ASCII token”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "gpt-4o-mini 对它不可说；gpt-4o 则产生拼写幻觉。",
+          en: "Unspeakable for gpt-4o-mini; spelling hallucinations from gpt-4o.",
+        },
+        link: LENNART,
+      },
+    ],
+    links: [{ label: LW("What GPT-oss leaks about OpenAI's training data"), url: LENNART }],
+    discoveredBy: "Lennart Finke",
+  },
+  {
+    id: "xadder",
+    token: "\\xadder",
+    displayToken: "\\xadder",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "C 转义序列碎片（反斜杠 + x 开头，形似十六进制转义 \\x..）。",
+      en: "A C escape-sequence fragment (backslash + x, resembling a hex escape \\x..).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "gpt-4o 把它拼读成 “hexadecimal”。",
+          en: "gpt-4o spells it out as “hexadecimal”.",
+        },
+        link: LENNART,
+      },
+    ],
+    links: [{ label: LW("What GPT-oss leaks about OpenAI's training data"), url: LENNART }],
+    discoveredBy: "Lennart Finke",
+  },
+  {
+    id: "venus-symbols",
+    token: "♀♀♀♀",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "四个女性符号（♀）的重复序列，疑似天文/占星文本碎片。",
+      en: "A run of four Venus/female symbols (♀), likely a fragment of astronomy/astrology text.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "让 gpt-4o 数它有几个符号时，模型输出随机的中文字符。",
+          en: "Asked how many symbols it contains, gpt-4o outputs random Chinese characters.",
+        },
+        link: LENNART,
+      },
+    ],
+    links: [{ label: LW("What GPT-oss leaks about OpenAI's training data"), url: LENNART }],
+    discoveredBy: "Lennart Finke",
   },
 ];
