@@ -20,10 +20,10 @@ corepack pnpm start    # 生产模式
 corepack pnpm lint     # ESLint
 ```
 
-生产构建必须设置 `SITE_URL` 环境变量为站点域名（用于 canonical/hreflang/sitemap/OG 的绝对 URL），例如：
+生产构建必须设置 `SITE_URL` 环境变量为站点域名（用于 canonical/hreflang/sitemap/OG 的绝对 URL）。正式域名为 <https://glitch-token.jjc.fun>（Vercel 项目已配置该环境变量）：
 
 ```bash
-SITE_URL=https://example.com corepack pnpm build
+SITE_URL=https://glitch-token.jjc.fun corepack pnpm build
 ```
 
 开发环境未设置时使用 `http://localhost:3000`；生产环境缺失或格式无效会直接终止构建，避免搜索引擎收录 localhost URL。
