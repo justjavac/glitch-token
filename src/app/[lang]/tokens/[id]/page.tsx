@@ -10,6 +10,8 @@ import { models } from "@/data/models";
 import { tokens } from "@/data/tokens";
 import { getRelated, getTags } from "@/data/taxonomy";
 import { siteUrl } from "@/lib/site";
+import { cn } from "@/lib/utils";
+import { tagChipClasses } from "@/lib/tag-styles";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { CopyButton } from "@/components/copy-button";
@@ -229,7 +231,7 @@ export default async function TokenDetailPage({
                   key={t}
                   variant="outline"
                   title={dict.tagDescriptions[t]}
-                  className="min-h-7 px-2.5"
+                  className={cn("min-h-7 px-2.5", tagChipClasses[t])}
                 >
                   {dict.tags[t]}
                 </Badge>

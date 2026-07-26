@@ -7,6 +7,7 @@ import {
   buildTokenDetailHref,
   navigationTargetStorageKey,
 } from "@/lib/navigation-context";
+import { tagChipClasses } from "@/lib/tag-styles";
 import {
   Card,
   CardAction,
@@ -112,7 +113,12 @@ export function TokenCard({
         <span className="relative z-10 ml-auto inline-flex flex-wrap items-center gap-1.5">
           {token.tags.length > 0 ? (
             token.tags.map((tag) => (
-              <Badge key={tag} variant="outline" title={tagDescriptions[tag]}>
+              <Badge
+                key={tag}
+                variant="outline"
+                title={tagDescriptions[tag]}
+                className={tagChipClasses[tag]}
+              >
                 {tagLabels[tag]}
               </Badge>
             ))

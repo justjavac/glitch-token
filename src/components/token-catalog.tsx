@@ -4,6 +4,7 @@ import * as React from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
 import { behaviorTags, type BehaviorTag, type Locale } from "@/data/types";
+import { tagChipClasses, tagDotClasses } from "@/lib/tag-styles";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -163,6 +164,17 @@ export function TokenCatalog({
     [models],
   );
 
+  const modelCountById = React.useMemo(
+    () =>
+      new Map(
+        models.map((model) => [
+          model.id,
+          tokens.filter((t) => t.models.includes(model.id)).length,
+        ]),
+      ),
+    [models, tokens],
+  );
+
   const filtered = React.useMemo(() => {
     const rawQuery = query.trim().toLowerCase();
     const normalizedQuery = normalizeSearchValue(rawQuery);
@@ -269,7 +281,7 @@ export function TokenCatalog({
             <option value="">{labels.filterAll}</option>
             {models.map((model) => (
               <option key={model.id} value={model.id}>
-                {model.name}
+                {model.name} ({modelCountById.get(model.id) ?? 0})
               </option>
             ))}
           </select>
@@ -292,7 +304,7 @@ export function TokenCatalog({
                 aria-controls="token-results"
                 onClick={() => setModelId(m.id)}
               >
-                {m.name}
+                {m.name} ({modelCountById.get(m.id) ?? 0})
               </Button>
             ))}
           </div>
@@ -337,6 +349,9 @@ export function TokenCatalog({
                 aria-controls="token-results"
                 aria-describedby={`tag-description-${behaviorTag}`}
                 title={tagDescriptions[behaviorTag]}
+                className={
+                  tag === behaviorTag ? undefined : tagChipClasses[behaviorTag]
+                }
                 onClick={() => setTag(behaviorTag)}
               >
                 {tagLabels[behaviorTag]}
@@ -353,7 +368,11 @@ export function TokenCatalog({
         <dl className="mt-2 grid gap-2 border-t pt-3 sm:grid-cols-2">
           {behaviorTags.map((behaviorTag) => (
             <div key={behaviorTag}>
-              <dt className="font-medium text-foreground">
+              <dt className="flex items-center gap-1.5 font-medium text-foreground">
+                <span
+                  aria-hidden="true"
+                  className={`size-1.5 rounded-full ${tagDotClasses[behaviorTag]}`}
+                />
                 {tagLabels[behaviorTag]}
               </dt>
               <dd
