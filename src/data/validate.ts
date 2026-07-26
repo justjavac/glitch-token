@@ -49,6 +49,16 @@ export function validateData(): void {
         }
       });
     }
+    t.behaviors.forEach((b, i) => {
+      if (!b.repro) return;
+      try {
+        new URL(b.repro);
+      } catch {
+        errors.push(
+          `token "${t.id}" 的第 ${i + 1} 条 behavior 的复现链接不是合法 URL: ${b.repro}`,
+        );
+      }
+    });
     if (!t.behaviors.some((b) => b.link)) {
       errors.push(`token "${t.id}" 的所有 behavior 均无来源链接`);
     }

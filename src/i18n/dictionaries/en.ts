@@ -54,6 +54,7 @@ export const en: Dictionary = {
     links: "References",
     discoveredBy: "Discovered by",
     source: "Source",
+    repro: "Demo",
     copy: "Copy",
     copied: "Copied",
     failed: "Copy failed",

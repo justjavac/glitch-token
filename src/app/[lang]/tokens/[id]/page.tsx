@@ -198,6 +198,17 @@ export default async function TokenDetailPage({
                     <ExternalLink className="size-3" />
                   </a>
                 ) : null}
+                {b.repro ? (
+                  <a
+                    href={b.repro}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-1.5 inline-flex items-center gap-0.5 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                  >
+                    {dict.token.repro}
+                    <ExternalLink className="size-3" />
+                  </a>
+                ) : null}
               </span>
             </li>
           ))}

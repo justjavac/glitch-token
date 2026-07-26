@@ -21,6 +21,8 @@ export interface GlitchBehavior {
   description: Localized;
   /** 该条表现的来源链接（可选） */
   link?: string;
+  /** 该条表现的在线复现/演示链接（可选）：chat 分享对话、演示帖、实验原始数据等 */
+  repro?: string;
 }
 
 export interface GlitchToken {

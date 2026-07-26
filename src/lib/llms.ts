@@ -64,6 +64,7 @@ const FULL_LABELS = {
     behaviors: "Observed behaviors",
     links: "References",
     source: "Source",
+    repro: "Demo",
   },
   zh: {
     models: "受影响模型",
@@ -72,6 +73,7 @@ const FULL_LABELS = {
     behaviors: "异常表现",
     links: "参考链接",
     source: "来源",
+    repro: "复现",
   },
 } as const;
 
@@ -88,7 +90,7 @@ function fullEntry(t: GlitchToken, locale: "en" | "zh"): string {
   lines.push("", t.summary[locale], "", `**${L.behaviors}:**`, "");
   t.behaviors.forEach((b, i) => {
     lines.push(
-      `${i + 1}. ${b.description[locale]}${b.link ? ` ([${L.source}](${b.link}))` : ""}`,
+      `${i + 1}. ${b.description[locale]}${b.link ? ` ([${L.source}](${b.link}))` : ""}${b.repro ? ` ([${L.repro}](${b.repro}))` : ""}`,
     );
   });
   if (t.links && t.links.length > 0) {

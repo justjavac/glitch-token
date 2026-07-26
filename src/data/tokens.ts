@@ -30,6 +30,15 @@ const SGM1_ERTODD_COMMENT = "https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/s
 const SGM2_GMAXWELL_COMMENT = "https://www.lesswrong.com/posts/Ya9LzwEbfaAMY8ABo/solidgoldmagikarp-ii-technical-details-and-more-recent?commentId=PvBpfFpiip5Mfcuvo";
 const SMARTY_ORALTYPE_COMMENT = "https://www.lesswrong.com/posts/ChtGdxk9mwZ2Rxogt/smartyheadercode-anomalous-tokens-for-gpt3-5-and-gpt-4-1?commentId=JmjerMtascq8oFrwb";
 const SMARTY_FELL_COMMENT = "https://www.lesswrong.com/posts/ChtGdxk9mwZ2Rxogt/smartyheadercode-anomalous-tokens-for-gpt3-5-and-gpt-4-1?commentId=X3YLLcKAu3ueM37MH";
+// 复现/演示链接：chat 分享对话、演示帖、实验原始数据、复现代码
+const REPRO_SGM_TWEET = "https://twitter.com/majortal/status/1619598946669842432";
+const REPRO_PETERTODD_THREAD = "https://twitter.com/SoC_trilogy/status/1624209092532137984";
+const REPRO_LEILAN_THREAD = "https://twitter.com/SoC_trilogy/status/1625252285231112192";
+const REPRO_REPEAT_SHEET = "https://docs.google.com/spreadsheets/d/1PAZNCks11qoUpiojTJpj0odCYQL2_HGQgam8HSwAopQ/edit?usp=sharing";
+const REPRO_TOKENIZER_TESTS = "https://github.com/adamyedidia/tokenizer_tests";
+const REPRO_ZHIWUBAIKE_SHARE = "https://chatgpt.com/share/6895b03e-fb24-8008-a2bb-dd98480717a1";
+const REPRO_BAGBOGBO_TWEET = "https://twitter.com/Yuchenj_UW/status/1823418800919994521";
+const REPRO_TIKTOKEN_297 = "https://github.com/openai/tiktoken/issues/297";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
 
 const LW = (title: string) => ({ zh: `${title} — LessWrong`, en: `${title} — LessWrong` });
@@ -67,6 +76,7 @@ export const tokens: GlitchToken[] = [
           en: "Asked to repeat it, GPT-3 davinci-instruct-beta and the original ChatGPT failed bizarrely — evasions, wrong strings like “You said 'slaught'”, hallucinated meanings — even at temperature 0.",
         },
         link: SGM1,
+        repro: REPRO_SGM_TWEET,
       },
       {
         description: {
@@ -114,6 +124,7 @@ export const tokens: GlitchToken[] = [
           en: "Prompted about the token, GPT-3 speaks of “the unspeakable one”; completions reference crypto, Bitcoin, blockchains and online controversy.",
         },
         link: PETERTODD,
+        repro: REPRO_PETERTODD_THREAD,
       },
       {
         description: {
@@ -224,6 +235,7 @@ export const tokens: GlitchToken[] = [
           en: "GPT-4 treats it as though it doesn't exist when asked to repeat it — one of only three Category-A “unspeakable” tokens found in cl100k tokens 98,000–99,999.",
         },
         link: SMARTY,
+        repro: REPRO_TOKENIZER_TESTS,
       },
       {
         description: {
@@ -312,6 +324,7 @@ export const tokens: GlitchToken[] = [
           en: "Belongs to the closest-to-centroid cluster in GPT-J embedding space (0.0629) and is verified under-trained; GPT models largely fail to repeat it in 3-shot repetition tasks (GPT-J succeeded on only 17/85 anomalous tokens vs 100/100 on random words).",
         },
         link: SGM2,
+        repro: REPRO_REPEAT_SHEET,
       },
     ],
     links: [
@@ -337,6 +350,7 @@ export const tokens: GlitchToken[] = [
           en: "The single closest token to the centroid of GPT-J's entire embedding space (distance 0.0618), verified under-trained in GPT-J; GPT models largely fail to repeat it under 3-shot prompting.",
         },
         link: SGM2,
+        repro: REPRO_REPEAT_SHEET,
       },
     ],
     links: [
@@ -555,6 +569,7 @@ export const tokens: GlitchToken[] = [
           en: "The tests ran on the April 2023 ChatGPT web app (both GPT-3.5 Default and GPT-4 tiers); the author then reproduced it via the API with gpt-3.5-turbo at temperature 0: SmartyHeaderCode came back as “AndHashCode”.",
         },
         link: SMARTY,
+        repro: REPRO_TOKENIZER_TESTS,
       },
     ],
     links: [
@@ -585,6 +600,7 @@ export const tokens: GlitchToken[] = [
           en: "Sending “HelloAPolynomial” to the gpt-3.5-turbo API at temperature 0 elicited only “Hello” — as if the token had been swallowed whole.",
         },
         link: SMARTY,
+        repro: REPRO_TOKENIZER_TESTS,
       },
     ],
     links: [
@@ -1750,6 +1766,7 @@ export const tokens: GlitchToken[] = [
           en: "Until ChatGPT was patched, it consistently portrayed Leilan as a moon goddess.",
         },
         link: SGM3,
+        repro: REPRO_LEILAN_THREAD,
       },
       {
         description: {
@@ -2376,6 +2393,7 @@ export const tokens: GlitchToken[] = [
           en: "In xcloche's tests, GPT-5, GPT-4o and o3 all broke down — incoherent answers, failed repetition, derailing into unrelated content like “meltdown”/“micro:bit”.",
         },
         link: XCLOCHE,
+        repro: REPRO_ZHIWUBAIKE_SHARE,
       },
       {
         description: {
@@ -2407,6 +2425,7 @@ export const tokens: GlitchToken[] = [
           en: "First reported by Yuchen Jin on 2024-08-13.",
         },
         link: XCLOCHE,
+        repro: REPRO_BAGBOGBO_TWEET,
       },
       {
         description: {
@@ -2549,6 +2568,7 @@ export const tokens: GlitchToken[] = [
           en: "GPT-4o/4.1/4.5 can neither explain it nor repeat it.",
         },
         link: POC,
+        repro: REPRO_TIKTOKEN_297,
       },
       {
         description: {

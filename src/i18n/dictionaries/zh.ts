@@ -48,6 +48,7 @@ export const zh = {
     links: "参考链接",
     discoveredBy: "发现者",
     source: "来源",
+    repro: "复现",
     copy: "复制",
     copied: "已复制",
     failed: "复制失败",
