@@ -38,6 +38,7 @@ const REPRO_REPEAT_SHEET = "https://docs.google.com/spreadsheets/d/1PAZNCks11qoU
 const REPRO_TOKENIZER_TESTS = "https://github.com/adamyedidia/tokenizer_tests";
 const REPRO_ZHIWUBAIKE_SHARE = "https://chatgpt.com/share/6895b03e-fb24-8008-a2bb-dd98480717a1";
 const REPRO_BAGBOGBO_TWEET = "https://twitter.com/Yuchenj_UW/status/1823418800919994521";
+const REPRO_GEIZHUREN_SHARE = "https://chatgpt.com/share/6a4473c4-143c-83ea-ba00-8638a7728540";
 const REPRO_TIKTOKEN_297 = "https://github.com/openai/tiktoken/issues/297";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
 
@@ -2479,6 +2480,7 @@ export const tokens: GlitchToken[] = [
           en: "In xcloche's tests, GPT-5, GPT-4o and o3 all broke down.",
         },
         link: XCLOCHE,
+        repro: REPRO_GEIZHUREN_SHARE,
       },
       {
         description: {
