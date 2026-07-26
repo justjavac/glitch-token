@@ -1,7 +1,6 @@
 export const zh = {
   site: {
     name: "Glitch Token",
-    tagline: "大模型故障 token 资料库",
     evidenceNote: "仅收录公开记录的案例，每个条目均附来源",
   },
   hero: {

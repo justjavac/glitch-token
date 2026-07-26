@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import type { Locale } from "@/data/types";
 import type { Dictionary } from "@/i18n";
+import logo from "../../public/logo.svg";
 
 interface SiteFooterProps {
   locale: Locale;
@@ -28,7 +30,14 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
     <footer className="border-t">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-sm sm:grid-cols-3 sm:px-6">
         <div className="space-y-1.5">
-          <p className="font-mono font-medium text-foreground">
+          <p className="flex items-center gap-2 font-mono font-medium text-foreground">
+            <Image
+              src={logo}
+              alt=""
+              width={20}
+              height={20}
+              className="rounded-[5px]"
+            />
             {dict.site.name}
           </p>
           <p className="text-muted-foreground">{dict.site.evidenceNote}</p>

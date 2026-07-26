@@ -3,7 +3,6 @@ import type { Dictionary } from "./zh";
 export const en: Dictionary = {
   site: {
     name: "Glitch Token",
-    tagline: "A catalog of LLM glitch tokens",
     evidenceNote: "Publicly documented cases, with sources on every entry",
   },
   hero: {

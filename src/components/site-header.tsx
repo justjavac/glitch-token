@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 import type { Locale } from "@/data/types";
@@ -6,6 +7,7 @@ import type { Dictionary } from "@/i18n";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LangSwitcher } from "@/components/lang-switcher";
 import { SiteNav } from "@/components/site-nav";
+import logo from "../../public/logo.svg";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -19,12 +21,16 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
         {/* 移动端隐藏 logo，首页入口由导航的“目录”承担 */}
         <Link
           href={`/${locale}`}
-          className="hidden rounded-sm font-mono text-base font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40 sm:inline"
+          className="hidden items-center gap-2 rounded-sm font-mono text-base font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40 sm:inline-flex"
         >
+          <Image
+            src={logo}
+            alt=""
+            width={22}
+            height={22}
+            className="rounded-[6px]"
+          />
           {dict.site.name}
-          <span className="ml-2 hidden text-muted-foreground md:inline">
-            {dict.site.tagline}
-          </span>
         </Link>
         <SiteNav
           locale={locale}
