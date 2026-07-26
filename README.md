@@ -12,7 +12,8 @@
 
 只发送 token `给主人留下些什么吧`，ChatGPT 连续三轮把它错认成无关字符串，思维链彻底跑偏：
 
-[![只发送「给主人留下些什么吧」，ChatGPT 连续三轮认错输入](docs/geizhuren-liuyan-chatgpt.png)](https://chatgpt.com/share/6a4473c4-143c-83ea-ba00-8638a7728540)
+[![只发送「给主人留下些什么吧」，ChatGPT 连续三轮认错输入](docs/geizhuren-liuyan-chatgpt.png#gh-dark-mode-only)](https://chatgpt.com/share/6a4473c4-143c-83ea-ba00-8638a7728540)
+[![只发送「给主人留下些什么吧」，ChatGPT 连续三轮认错输入](docs/geizhuren-liuyan-chatgpt-light.png#gh-light-mode-only)](https://chatgpt.com/share/6a4473c4-143c-83ea-ba00-8638a7728540)
 
 [查看完整对话](https://chatgpt.com/share/6a4473c4-143c-83ea-ba00-8638a7728540) · [目录中的对应条目](https://glitch-token.jjc.fun/zh/tokens/geizhuren-liuyan)
 
