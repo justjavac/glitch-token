@@ -67,7 +67,7 @@ export function TokenCard({
   return (
     <Card
       id={`token-${token.id}`}
-      className="relative h-full scroll-mt-40 transition-colors hover:bg-muted/40 hover:ring-foreground/20 sm:scroll-mt-24"
+      className="relative h-full scroll-mt-40 transition-colors target:ring-3 target:ring-signal/70 hover:bg-muted/40 hover:ring-foreground/20 sm:scroll-mt-24"
     >
       <CardHeader>
         <Heading className="font-mono text-sm leading-snug font-medium break-all">

@@ -12,6 +12,7 @@ import { siteUrl } from "@/lib/site";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { BackToTop } from "@/components/back-to-top";
 
 // 构建期校验数据层交叉引用（SSG 构建与 dev 启动时执行，出错即失败）
 validateData();
@@ -97,6 +98,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} dict={dict} />
+          <BackToTop label={dict.navigation.backToTop} />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

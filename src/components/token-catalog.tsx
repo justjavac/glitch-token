@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 
 import { behaviorTags, type BehaviorTag, type Locale } from "@/data/types";
 import { Input } from "@/components/ui/input";
@@ -27,6 +27,7 @@ interface TokenCatalogProps {
       other: string;
     };
     clearFilters: string;
+    clearSearch: string;
     empty: string;
     behaviorHelp: string;
     adjustFilters: string;
@@ -232,8 +233,25 @@ export function TokenCatalog({
           aria-controls="token-results"
           autoComplete="off"
           spellCheck={false}
-          className="pl-9"
+          className="pr-9 pl-9"
         />
+        {query ? (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label={labels.clearSearch}
+            className="absolute top-1/2 right-2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <X aria-hidden="true" className="size-4" />
+          </button>
+        ) : (
+          <kbd
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded border bg-muted px-1.5 font-mono text-xs text-muted-foreground sm:inline-flex"
+          >
+            /
+          </kbd>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:block sm:space-y-4">
@@ -390,12 +408,17 @@ export function TokenCatalog({
       </div>
 
       {filtered.length === 0 ? (
-        <p
+        <div
           id="token-results"
-          className="py-12 text-center text-sm text-muted-foreground"
+          className="space-y-3 py-12 text-center"
         >
-          {labels.empty}
-        </p>
+          <p className="text-sm text-muted-foreground">{labels.empty}</p>
+          {hasFilters ? (
+            <Button variant="outline" size="sm" onClick={clearFilters}>
+              {labels.clearFilters}
+            </Button>
+          ) : null}
+        </div>
       ) : (
         <div id="token-results" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((t) => (

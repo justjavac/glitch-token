@@ -24,6 +24,7 @@ export const en: Dictionary = {
       other: "Showing {count} results",
     },
     clearFilters: "Clear filters",
+    clearSearch: "Clear search",
     behaviorsCount: (n: number) => (n === 1 ? "1 behavior" : `${n} behaviors`),
     empty: "No glitch tokens match your filters — try adjusting the filter or search term.",
     visibleSpaceHint: "marks a real space; the symbol itself is not part of the token.",
@@ -85,6 +86,7 @@ export const en: Dictionary = {
   navigation: {
     skipToContent: "Skip to main content",
     menu: "Main navigation",
+    backToTop: "Back to top",
     nav: {
       catalog: "Catalog",
       models: "Models",

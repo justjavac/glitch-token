@@ -22,6 +22,7 @@ export const zh = {
       other: "显示 {count} 个结果",
     },
     clearFilters: "清除筛选",
+    clearSearch: "清除搜索",
     behaviorsCount: (n: number) => `${n} 条表现`,
     empty: "没有匹配的故障 token，请调整筛选或搜索词。",
     visibleSpaceHint: "表示一个真实空格；符号本身不属于 token。",
@@ -78,6 +79,7 @@ export const zh = {
   navigation: {
     skipToContent: "跳到主要内容",
     menu: "主导航",
+    backToTop: "回到顶部",
     nav: {
       catalog: "目录",
       models: "模型",
