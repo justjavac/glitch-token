@@ -31,10 +31,9 @@ export function LangSwitcher({ locale, labels }: LangSwitcherProps) {
       href={href}
       hrefLang={target === "zh" ? "zh-CN" : "en"}
       aria-label={`${labels.label}: ${labels[target]}`}
-      className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-base")}
+      className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
     >
       <Languages />
-      <span className="hidden sm:inline">{labels[target]}</span>
     </Link>
   );
 }

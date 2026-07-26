@@ -80,6 +80,7 @@ export const en: Dictionary = {
   navigation: {
     skipToContent: "Skip to main content",
     menu: "Main navigation",
+    sourceCode: "Source on GitHub",
     backToTop: "Back to top",
     nav: {
       catalog: "Catalog",

@@ -53,7 +53,7 @@ export function SiteNav({ locale, labels }: SiteNavProps) {
           href={item.href}
           aria-current={item.active ? "true" : undefined}
           className={cn(
-            "rounded-lg px-2 py-1.5 text-base transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40 sm:px-2.5",
+            "rounded-lg px-1.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-signal/40 sm:px-2.5 sm:text-base",
             item.active
               ? "bg-muted font-medium text-foreground"
               : "text-muted-foreground hover:text-foreground",

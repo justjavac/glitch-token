@@ -73,6 +73,7 @@ export const zh = {
   navigation: {
     skipToContent: "跳到主要内容",
     menu: "主导航",
+    sourceCode: "源码（GitHub）",
     backToTop: "回到顶部",
     nav: {
       catalog: "目录",

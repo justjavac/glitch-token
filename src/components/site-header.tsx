@@ -6,6 +6,7 @@ import type { Locale } from "@/data/types";
 import type { Dictionary } from "@/i18n";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LangSwitcher } from "@/components/lang-switcher";
+import { GithubLink } from "@/components/github-link";
 import { SiteNav } from "@/components/site-nav";
 import logo from "../../public/logo.svg";
 
@@ -39,14 +40,12 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
         <div className="flex items-center gap-1">
           <Suspense
             fallback={
-              <span
-                aria-hidden="true"
-                className="h-11 w-9 rounded-lg sm:h-7 sm:w-24"
-              />
+              <span aria-hidden="true" className="size-9 rounded-lg sm:size-8" />
             }
           >
             <LangSwitcher locale={locale} labels={dict.lang} />
           </Suspense>
+          <GithubLink label={dict.navigation.sourceCode} />
           <ThemeToggle labels={dict.theme} />
         </div>
       </div>
