@@ -6,11 +6,7 @@ export const en: Dictionary = {
     evidenceNote: "Publicly documented cases, with sources on every entry",
   },
   hero: {
-    title: "What is a glitch token?",
-    definition:
-      "Glitch tokens are vocabulary entries that behave like faulty input units. Training-data gaps or encoding conflicts can make a model garble, repeat, evade, or invent output. This catalog collects publicly documented cases, observed behaviors, and sources.",
     tokensCollected: (n: number) => `${n} glitch tokens`,
-    modelsCovered: (n: number) => `${n} model families`,
   },
   catalog: {
     heading: "Glitch token catalog",
@@ -18,6 +14,8 @@ export const en: Dictionary = {
     filterAll: "All",
     modelFilter: "Filter by model",
     behaviorFilter: "Filter by behavior",
+    modelSearch: "Search models…",
+    noModelMatch: "No matching model",
     resultsCount: {
       one: "Showing {count} result",
       other: "Showing {count} results",
@@ -27,7 +25,6 @@ export const en: Dictionary = {
     behaviorsCount: (n: number) => (n === 1 ? "1 behavior" : `${n} behaviors`),
     empty: "No glitch tokens match your filters — try adjusting the filter or search term.",
     visibleSpaceHint: "marks a real space; the symbol itself is not part of the token.",
-    behaviorHelp: "What do these behavior labels mean?",
     adjustFilters: "Filters",
   },
   tags: {

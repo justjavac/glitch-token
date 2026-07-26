@@ -4,10 +4,10 @@ import * as React from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
 import { behaviorTags, type BehaviorTag, type Locale } from "@/data/types";
-import { tagChipClasses, tagDotClasses } from "@/lib/tag-styles";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { ModelFilter, TagFilter } from "@/components/catalog-filters";
 import {
   TokenCard,
   type CatalogModel,
@@ -23,6 +23,8 @@ interface TokenCatalogProps {
     filterAll: string;
     modelFilter: string;
     behaviorFilter: string;
+    modelSearch: string;
+    noModelMatch: string;
     resultsCount: {
       one: string;
       other: string;
@@ -30,7 +32,6 @@ interface TokenCatalogProps {
     clearFilters: string;
     clearSearch: string;
     empty: string;
-    behaviorHelp: string;
     adjustFilters: string;
     copyToken: {
       copy: string;
@@ -164,14 +165,13 @@ export function TokenCatalog({
     [models],
   );
 
-  const modelCountById = React.useMemo(
+  const modelOptions = React.useMemo(
     () =>
-      new Map(
-        models.map((model) => [
-          model.id,
-          tokens.filter((t) => t.models.includes(model.id)).length,
-        ]),
-      ),
+      models.map((model) => ({
+        id: model.id,
+        name: model.name,
+        count: tokens.filter((t) => t.models.includes(model.id)).length,
+      })),
     [models, tokens],
   );
 
@@ -230,11 +230,15 @@ export function TokenCatalog({
 
   return (
     <section className="min-w-0 space-y-4">
-      <div id="catalog-controls" className="relative scroll-mt-20">
-        <Search
-          aria-hidden="true"
-          className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-        />
+      <div
+        id="catalog-controls"
+        className="flex scroll-mt-20 flex-col gap-3 sm:flex-row"
+      >
+        <div className="relative flex-1">
+          <Search
+            aria-hidden="true"
+            className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          />
         <Input
           ref={inputRef}
           type="search"
@@ -264,127 +268,28 @@ export function TokenCatalog({
             /
           </kbd>
         )}
+        </div>
+
+        <ModelFilter
+          models={modelOptions}
+          totalCount={tokens.length}
+          value={modelId}
+          onChange={setModelId}
+          labels={{
+            filterLabel: labels.modelFilter,
+            filterAll: labels.filterAll,
+            searchPlaceholder: labels.modelSearch,
+            noMatch: labels.noModelMatch,
+          }}
+        />
+        <TagFilter
+          value={tag}
+          onChange={setTag}
+          labels={{ filterLabel: labels.behaviorFilter }}
+          tagLabels={tagLabels}
+          tagDescriptions={tagDescriptions}
+        />
       </div>
-
-      <div className="grid grid-cols-2 gap-3 sm:block sm:space-y-4">
-        <fieldset className="min-w-0">
-          <legend className="mb-2 text-xs font-medium text-muted-foreground">
-            {labels.modelFilter}
-          </legend>
-          <select
-            value={modelId ?? ""}
-            onChange={(event) => setModelId(event.target.value || null)}
-            aria-label={labels.modelFilter}
-            aria-controls="token-results"
-            className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:hidden"
-          >
-            <option value="">{labels.filterAll}</option>
-            {models.map((model) => (
-              <option key={model.id} value={model.id}>
-                {model.name} ({modelCountById.get(model.id) ?? 0})
-              </option>
-            ))}
-          </select>
-          <div className="hidden gap-2 sm:flex sm:flex-wrap">
-            <Button
-              size="sm"
-              variant={modelId === null ? "signal" : "outline"}
-              aria-pressed={modelId === null}
-              aria-controls="token-results"
-              onClick={() => setModelId(null)}
-            >
-              {labels.filterAll}
-            </Button>
-            {models.map((m) => (
-              <Button
-                key={m.id}
-                size="sm"
-                variant={modelId === m.id ? "signal" : "outline"}
-                aria-pressed={modelId === m.id}
-                aria-controls="token-results"
-                onClick={() => setModelId(m.id)}
-              >
-                {m.name} ({modelCountById.get(m.id) ?? 0})
-              </Button>
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="min-w-0">
-          <legend className="mb-2 text-xs font-medium text-muted-foreground">
-            {labels.behaviorFilter}
-          </legend>
-          <select
-            value={tag ?? ""}
-            onChange={(event) =>
-              setTag((event.target.value || null) as BehaviorTag | null)
-            }
-            aria-label={labels.behaviorFilter}
-            aria-controls="token-results"
-            className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:hidden"
-          >
-            <option value="">{tagLabels.all}</option>
-            {behaviorTags.map((behaviorTag) => (
-              <option key={behaviorTag} value={behaviorTag}>
-                {tagLabels[behaviorTag]}
-              </option>
-            ))}
-          </select>
-          <div className="hidden flex-wrap gap-2 sm:flex">
-            <Button
-              size="sm"
-              variant={tag === null ? "signal" : "outline"}
-              aria-pressed={tag === null}
-              aria-controls="token-results"
-              onClick={() => setTag(null)}
-            >
-              {tagLabels.all}
-            </Button>
-            {behaviorTags.map((behaviorTag) => (
-              <Button
-                key={behaviorTag}
-                size="sm"
-                variant={tag === behaviorTag ? "signal" : "outline"}
-                aria-pressed={tag === behaviorTag}
-                aria-controls="token-results"
-                aria-describedby={`tag-description-${behaviorTag}`}
-                title={tagDescriptions[behaviorTag]}
-                className={
-                  tag === behaviorTag ? undefined : tagChipClasses[behaviorTag]
-                }
-                onClick={() => setTag(behaviorTag)}
-              >
-                {tagLabels[behaviorTag]}
-              </Button>
-            ))}
-          </div>
-        </fieldset>
-      </div>
-
-      <details className="rounded-lg border bg-muted/25 px-3 py-2 text-xs">
-        <summary className="min-h-11 cursor-pointer content-center font-medium text-muted-foreground hover:text-foreground sm:min-h-7">
-          {labels.behaviorHelp}
-        </summary>
-        <dl className="mt-2 grid gap-2 border-t pt-3 sm:grid-cols-2">
-          {behaviorTags.map((behaviorTag) => (
-            <div key={behaviorTag}>
-              <dt className="flex items-center gap-1.5 font-medium text-foreground">
-                <span
-                  aria-hidden="true"
-                  className={`size-1.5 rounded-full ${tagDotClasses[behaviorTag]}`}
-                />
-                {tagLabels[behaviorTag]}
-              </dt>
-              <dd
-                id={`tag-description-${behaviorTag}`}
-                className="mt-0.5 leading-5 text-muted-foreground"
-              >
-                {tagDescriptions[behaviorTag]}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </details>
 
       <div className="sticky top-14 z-30 -mx-4 border-y bg-background/95 px-4 py-2 shadow-sm backdrop-blur-sm sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
         <div className="flex min-h-7 items-center justify-between gap-2">

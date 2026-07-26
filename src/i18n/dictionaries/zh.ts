@@ -4,11 +4,7 @@ export const zh = {
     evidenceNote: "仅收录公开记录的案例，每个条目均附来源",
   },
   hero: {
-    title: "Glitch Token 是什么？",
-    definition:
-      "Glitch Token 是模型词表中的异常 token。分词器语料与模型训练数据错位或编码冲突，可能让它触发乱码、复读、回避或无意义输出。本站整理公开记录的案例、实际表现和来源。",
     tokensCollected: (n: number) => `${n} 个故障 token`,
-    modelsCovered: (n: number) => `${n} 个模型系列`,
   },
   catalog: {
     heading: "故障 token 目录",
@@ -16,6 +12,8 @@ export const zh = {
     filterAll: "全部",
     modelFilter: "按模型筛选",
     behaviorFilter: "按行为类型筛选",
+    modelSearch: "搜索模型…",
+    noModelMatch: "没有匹配的模型",
     resultsCount: {
       one: "显示 {count} 个结果",
       other: "显示 {count} 个结果",
@@ -25,7 +23,6 @@ export const zh = {
     behaviorsCount: (n: number) => `${n} 条表现`,
     empty: "没有匹配的故障 token，请调整筛选或搜索词。",
     visibleSpaceHint: "表示一个真实空格；符号本身不属于 token。",
-    behaviorHelp: "这些行为标签是什么意思？",
     adjustFilters: "筛选",
   },
   tags: {
