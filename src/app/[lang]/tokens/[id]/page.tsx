@@ -9,6 +9,7 @@ import { getDictionary } from "@/i18n";
 import { models } from "@/data/models";
 import { tokens } from "@/data/tokens";
 import { getRelated, getTags } from "@/data/taxonomy";
+import { sortModelIds } from "@/lib/catalog";
 import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { tagChipClasses } from "@/lib/tag-styles";
@@ -92,7 +93,7 @@ export default async function TokenDetailPage({
 
   const locale = lang as Locale;
   const dict = getDictionary(locale);
-  const tokenModels = token.models.map(
+  const tokenModels = sortModelIds(token.models).map(
     (mid) => models.find((m) => m.id === mid) ?? { id: mid, name: mid },
   );
   const tags = getTags(token.id);

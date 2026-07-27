@@ -1,73 +1,58 @@
 import type { ModelInfo } from "./types";
 
+/**
+ * 模型列表的唯一权威顺序：按流行度/现实相关性人工编排。
+ * 当前主流模型在前，已淘汰的历史模型在后。
+ * 目录筛选下拉、模型索引页、token 卡片徽标、tokens.json 均继承此顺序。
+ */
 export const models: ModelInfo[] = [
   {
-    id: "gpt-2",
-    name: "GPT-2",
-  },
-  {
-    id: "gpt-3",
-    name: "GPT-3",
+    id: "gpt-o200k",
+    name: "GPT (OpenAI)",
   },
   {
     id: "gpt-3.5-4",
     name: "GPT-3.5 / GPT-4",
   },
   {
-    id: "gpt-j",
-    name: "GPT-J-6B",
-  },
-  {
-    id: "gpt-neox",
-    name: "GPT-NeoX / Pythia",
-  },
-  {
-    id: "llama-2",
-    name: "Llama 2",
-  },
-  {
-    id: "llama-3",
-    name: "Llama 3",
+    id: "deepseek",
+    name: "DeepSeek",
   },
   {
     id: "qwen",
     name: "Qwen",
   },
   {
-    id: "mistral",
-    name: "Mistral",
-  },
-  {
-    id: "gemini",
-    name: "Gemini",
-  },
-  {
-    id: "gpt-o200k",
-    name: "GPT (OpenAI)",
-  },
-  {
-    id: "glm",
-    name: "GLM (Zhipu)",
-  },
-  {
     id: "kimi",
     name: "Kimi (Moonshot)",
-  },
-  {
-    id: "deepseek",
-    name: "DeepSeek",
   },
   {
     id: "doubao",
     name: "Doubao (ByteDance)",
   },
   {
-    id: "minimax",
-    name: "MiniMax",
+    id: "glm",
+    name: "GLM (Zhipu)",
+  },
+  {
+    id: "gemini",
+    name: "Gemini",
+  },
+  {
+    id: "llama-3",
+    name: "Llama 3",
+  },
+  {
+    id: "mistral",
+    name: "Mistral",
   },
   {
     id: "gemma",
     name: "Gemma (Google)",
+  },
+  {
+    id: "minimax",
+    name: "MiniMax",
   },
   {
     id: "phi-3",
@@ -76,6 +61,26 @@ export const models: ModelInfo[] = [
   {
     id: "command-r",
     name: "Command R+ (Cohere)",
+  },
+  {
+    id: "llama-2",
+    name: "Llama 2",
+  },
+  {
+    id: "gpt-3",
+    name: "GPT-3",
+  },
+  {
+    id: "gpt-2",
+    name: "GPT-2",
+  },
+  {
+    id: "gpt-j",
+    name: "GPT-J-6B",
+  },
+  {
+    id: "gpt-neox",
+    name: "GPT-NeoX / Pythia",
   },
   {
     id: "olmo",
