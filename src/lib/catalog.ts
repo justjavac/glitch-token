@@ -31,15 +31,23 @@ export function buildCatalogTokens(
   behaviorsLabel: (count: number) => string,
   modelId?: string,
 ): CatalogToken[] {
-  return tokens
-    .filter((t) => !modelId || t.models.includes(modelId))
-    .map((t) => ({
-      id: t.id,
-      token: t.token,
-      displayToken: t.displayToken,
-      summary: t.summary[locale],
-      models: sortModelIds(t.models),
-      tags: getTags(t.id),
-      behaviorsLabel: behaviorsLabel(t.behaviors.length),
-    }));
+  const filtered = tokens.filter(
+    (t) => !modelId || t.models.includes(modelId),
+  );
+  // 目录列表按模型流行度排序：取每个 token 关联模型中最靠前的排名。
+  // 稳定排序，相同排名保持 tokens.ts 的编排顺序；模型聚合页保持数据顺序。
+  if (!modelId) {
+    const rank = (ids: string[]) =>
+      Math.min(...ids.map((id) => modelOrder.get(id) ?? Infinity));
+    filtered.sort((a, b) => rank(a.models) - rank(b.models));
+  }
+  return filtered.map((t) => ({
+    id: t.id,
+    token: t.token,
+    displayToken: t.displayToken,
+    summary: t.summary[locale],
+    models: sortModelIds(t.models),
+    tags: getTags(t.id),
+    behaviorsLabel: behaviorsLabel(t.behaviors.length),
+  }));
 }
