@@ -165,14 +165,11 @@ export function TokenCatalog({
 
   const modelOptions = React.useMemo(
     () =>
-      models
-        .map((model) => ({
-          id: model.id,
-          name: model.name,
-          count: tokens.filter((t) => t.models.includes(model.id)).length,
-        }))
-        // 收录数降序（稳定排序，相同数量保持 models.ts 中的编排顺序）
-        .sort((a, b) => b.count - a.count),
+      models.map((model) => ({
+        id: model.id,
+        name: model.name,
+        count: tokens.filter((t) => t.models.includes(model.id)).length,
+      })),
     [models, tokens],
   );
 
