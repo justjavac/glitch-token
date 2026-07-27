@@ -40,10 +40,13 @@ export default async function ModelsIndexPage({
   const locale = lang as Locale;
   const dict = getDictionary(locale);
 
-  const catalogModels = buildCatalogModels().map((m) => ({
-    ...m,
-    count: tokens.filter((t) => t.models.includes(m.id)).length,
-  }));
+  const catalogModels = buildCatalogModels()
+    .map((m) => ({
+      ...m,
+      count: tokens.filter((t) => t.models.includes(m.id)).length,
+    }))
+    // 收录数降序（稳定排序，相同数量保持 models.ts 中的编排顺序）
+    .sort((a, b) => b.count - a.count);
 
   return (
     <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:space-y-6 sm:px-6 sm:py-8">
