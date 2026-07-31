@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 
 import type { BehaviorTag, Locale } from "@/data/types";
@@ -46,10 +47,17 @@ interface TokenCardProps {
     failed: string;
   };
   returnTo?: string;
+  /**
+   * 目录页专用：持有实时目录 URL 的 ref（筛选状态每次键击都变）。
+   * 传入后 href 不再携带 ?from=（避免每次键击改写全部卡片 href、击穿 memo），
+   * 返回目标在点击瞬间从 ref 读取；新标签页打开等无 sessionStorage 场景下，
+   * 详情页返回链接回退到目录首页。
+   */
+  returnToBaseRef?: React.RefObject<string>;
   headingLevel?: "h2" | "h3";
 }
 
-export function TokenCard({
+export const TokenCard = React.memo(function TokenCard({
   token,
   models,
   locale,
@@ -57,18 +65,31 @@ export function TokenCard({
   tagDescriptions,
   copyLabels,
   returnTo,
+  returnToBaseRef,
   headingLevel = "h3",
 }: TokenCardProps) {
   const modelNames = token.models.map(
     (id) => models.find((m) => m.id === id)?.name ?? id,
   );
   const Heading = headingLevel;
-  const href = buildTokenDetailHref(locale, token.id, returnTo);
+  // ref 模式下 href 保持恒定（不含 ?from=），memo 才不会被筛选状态击穿
+  const href = buildTokenDetailHref(
+    locale,
+    token.id,
+    returnToBaseRef ? undefined : returnTo,
+  );
+
+  function resolveReturnTo(): string | undefined {
+    if (returnToBaseRef) {
+      return `${returnToBaseRef.current}#token-${token.id}`;
+    }
+    return returnTo;
+  }
 
   return (
     <Card
       id={`token-${token.id}`}
-      className="relative h-full scroll-mt-40 transition-colors target:ring-3 target:ring-signal/70 hover:bg-muted/40 hover:ring-foreground/20 sm:scroll-mt-24"
+      className="relative h-full scroll-mt-40 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_240px] target:ring-3 target:ring-signal/70 hover:bg-muted/40 hover:ring-foreground/20 sm:scroll-mt-24"
     >
       <CardHeader>
         <Heading className="font-mono text-sm leading-snug font-medium break-all">
@@ -77,11 +98,12 @@ export function TokenCard({
             prefetch={false}
             onNavigate={() => {
               try {
-                if (returnTo) {
+                const target = resolveReturnTo();
+                if (target) {
                   window.history.replaceState(
                     window.history.state,
                     "",
-                    returnTo,
+                    target,
                   );
                 }
                 window.sessionStorage.setItem(
@@ -131,4 +153,4 @@ export function TokenCard({
       </CardContent>
     </Card>
   );
-}
+});
