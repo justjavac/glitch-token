@@ -41,13 +41,13 @@ export const tokenTags: Record<string, BehaviorTag[]> = {
   "guonei-zhiwuyou": ["fingerprint"],
   "baike-qiye-tiaomu": ["fingerprint"],
   "baike-gongtongbianji": ["fingerprint"],
-  "bahen-xunyicao": ["fingerprint"],
+  "bahen-xunyicao": ["fingerprint", "unspeakable"],
   "quote-rightbrace": ["fingerprint"],
   "earivg-question": ["fingerprint"],
   starsrvgroupbody: ["fingerprint"],
   intfragmentation: ["fingerprint"],
   "guestbook-liuyan": ["fingerprint"],
-  "tianyan-shengyitong": ["fingerprint"],
+  "tianyan-shengyitong": ["fingerprint", "unspeakable"],
   "zhuanzai-shengming": ["fingerprint"],
   "doubao-think-never-used": ["fingerprint"],
   forcanbeconvertedtof: ["polysemantic"],
@@ -111,6 +111,13 @@ export const tokenTags: Record<string, BehaviorTag[]> = {
   chkarge: ["unspeakable"],
   xadder: ["unspeakable"],
   "venus-symbols": ["unspeakable"],
+  jsii: ["undertrained"],
+  "tiantian-zhongcaipiao": ["undertrained"],
+  "baike-neirong-gongtongbianji": ["unspeakable"],
+  "sina-kandian-shengming": ["unspeakable"],
+  jiaqi: ["unspeakable"],
+  "wutong-renliu": ["unspeakable"],
+  "chuyu-gengduo-xinxi": ["undertrained"],
 };
 
 /** 相关 token（家族/成对关系，对称维护） */
@@ -157,6 +164,12 @@ export const relatedTokens: Record<string, string[]> = {
   "olmoe-email-placeholder": ["phone-number-placeholder"],
   bagbogbo: ["nigbagbogbo"],
   nigbagbogbo: ["bagbogbo"],
+  "baike-neirong-gongtongbianji": ["baike-gongtongbianji"],
+  "baike-gongtongbianji": ["baike-neirong-gongtongbianji"],
+  jsii: ["japgolly"],
+  japgolly: ["jsii"],
+  jiaqi: ["wutong-renliu"],
+  "wutong-renliu": ["jiaqi"],
 };
 
 export function getTags(id: string): BehaviorTag[] {
