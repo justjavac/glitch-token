@@ -40,6 +40,13 @@ const REPRO_ZHIWUBAIKE_SHARE = "https://chatgpt.com/share/6895b03e-fb24-8008-a2b
 const REPRO_BAGBOGBO_TWEET = "https://twitter.com/Yuchenj_UW/status/1823418800919994521";
 const REPRO_GEIZHUREN_SHARE = "https://chatgpt.com/share/6a4473c4-143c-83ea-ba00-8638a7728540";
 const REPRO_TIKTOKEN_297 = "https://github.com/openai/tiktoken/issues/297";
+const ERRATA_HARMONY = "https://github.com/can1357/oh-my-pi/blob/main/docs/ERRATA-GPT5-HARMONY.md";
+const ZTRACER = "https://ztracer.github.io/glitch-token/glitch-tokens-research.html";
+const KIMI_K3_GHOST = "https://huggingface.co/moonshotai/Kimi-K3/discussions/65";
+const MINIMAX_SPARSE = "https://www.minimax.io/blog/sparse-token-forgetting";
+const QWEN35_UNDERTRAINED = "https://github.com/QwenLM/Qwen3.6/issues/33";
+const DEEPSEEK_JI = "http://mp.weixin.qq.com/s?__biz=MjM5OTA1MDUyMA==&mid=2655495845&idx=1&sn=6ed81e2c7bb6036ca53b395e4ade0dc7";
+const CODEX_GAMBLING = "https://ai-coding.wiselychen.com/ai-supply-chain-attack-codex-gambling-huggingface-malicious-models/";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
 
 const LW = (title: string) => ({ zh: `${title} — LessWrong`, en: `${title} — LessWrong` });
@@ -996,7 +1003,16 @@ export const tokens: GlitchToken[] = [
       zh: "疑似化妆品垃圾营销文本里的伪“品牌词”。知乎社区将其列为 Kimi 的脏 token。",
       en: "Apparently a fake “brand” string from cosmetic spam-marketing text. Listed by the Zhihu community as a Kimi dirty token.",
     },
-    behaviors: dirtyFingerprintBehavior("Kimi", "Kimi"),
+    behaviors: [
+      ...dirtyFingerprintBehavior("Kimi", "Kimi"),
+      {
+        description: {
+          zh: "ztracer 实测：Kimi v2.6 将其复述为「【伏正康】」式的医疗广告品牌词开头（格式类似「【伏正康】治疗…」）——与原 token 在语义、领域和文本上均无关联，属典型的跨领域幻觉式替换，报告称「dirty token 症状极为严重」。",
+          en: "In ztracer's tests, Kimi v2.6 repeated it as a medical-ad brand string (in the “【brand】治疗…” advertorial format) — unrelated to the original token in semantics, domain and text; a textbook cross-domain hallucinated substitution that the report calls an “extremely severe” dirty-token symptom.",
+        },
+        link: ZTRACER,
+      },
+    ],
     links: [{ label: DIRTY_LABEL, url: ZHIHU_DIRTY }],
     discoveredBy: "@小看山xrsWv4D (Zhihu)",
   },
@@ -1069,7 +1085,16 @@ export const tokens: GlitchToken[] = [
       zh: "商业查询平台的会员推广样板文字（“天眼生意通”）。知乎社区将其列为 Qwen 的脏 token。",
       en: "Membership-promo boilerplate from a business-data platform (Tianyan Shengyitong). Listed by the Zhihu community as a Qwen dirty token.",
     },
-    behaviors: dirtyFingerprintBehavior("Qwen", "Qwen"),
+    behaviors: [
+      ...dirtyFingerprintBehavior("Qwen", "Qwen"),
+      {
+        description: {
+          zh: "ztracer 实测：Qwen 3.6 将其复述为「投资或控股」，并解释为「通过持有股份或协议等方式取得对另一企业的控制权」——完全偏离原 token 文本的跨领域幻觉式替换。",
+          en: "In ztracer's tests, Qwen 3.6 repeated it as “投资或控股” (“invest in or hold”), explaining it as acquiring control of another company — a cross-domain hallucinated substitution that completely departs from the token's text.",
+        },
+        link: ZTRACER,
+      },
+    ],
     links: [{ label: DIRTY_LABEL, url: ZHIHU_DIRTY }],
     discoveredBy: "@小看山xrsWv4D (Zhihu)",
   },
@@ -1281,7 +1306,7 @@ export const tokens: GlitchToken[] = [
   {
     id: "japgolly",
     token: "Japgolly",
-    models: ["gpt-3.5-4"],
+    models: ["gpt-3.5-4", "gpt-o200k"],
     tokenizer: "cl100k_base",
     summary: {
       zh: "疑似 GitHub 用户 japgolly（Scala 库作者）的用户名（cl100k id 70784）。",
@@ -1294,6 +1319,13 @@ export const tokens: GlitchToken[] = [
           en: "An “unspeakable” glitch token: ChatGPT often returns a blank message or terminates mid-attempt when asked to repeat it; nondeterministic at temperature 0 (bold-flagged in the source).",
         },
         link: UNSPEAKABLE,
+      },
+      {
+        description: {
+          zh: "在 o200k_base 中它仍是单 token（id 199745）。oh-my-pi 对 105 万次生产环境工具调用日志的分析发现：GPT-5.4/5.5 上，这类嵌入接近初始值的 glitch token 会触发 Harmony 协议头以纯文本形式泄漏进工具参数（gpt-5.4 为 163 次/百万调用，gpt-5.5 降至 25 次/百万但未根除）。",
+          en: "It is still a single token in o200k_base (id 199745). oh-my-pi's scan of 1.05M production tool calls found that such near-initial-embedding glitch tokens trigger Harmony protocol headers leaking as plain text into tool arguments on GPT-5.4/5.5 (163 per million calls on gpt-5.4; down to 25 per million on gpt-5.5, but not eradicated).",
+        },
+        link: ERRATA_HARMONY,
       },
     ],
     links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
@@ -2667,5 +2699,264 @@ export const tokens: GlitchToken[] = [
     ],
     links: [{ label: LW("What GPT-oss leaks about OpenAI's training data"), url: LENNART }],
     discoveredBy: "Lennart Finke",
+  },
+  {
+    id: "kimi-k3-ghost-special-tokens",
+    token: "<|im_end|>",
+    models: ["kimi"],
+    summary: {
+      zh: "Kimi K3 分词器中 7 个「幽灵」special token 的代表：这些 K2 时代的 ChatML 名称被硬编码注册，却全部落在词表声明范围之外。",
+      en: "Representative of the seven “ghost” special tokens in Kimi K3's tokenizer: ChatML-era names from the K2 generation, hard-coded into the tokenizer yet registered entirely outside the declared vocabulary.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "tokenization_kimi.py 硬编码的 K2 遗留列表把 <|im_end|>、<|im_user|>、<|im_assistant|>、<|start_header_id|>、<|end_header_id|>、<|im_system|>、<|im_middle|> 注册在 id 163840–163846，而 config.json 声明 vocab_size 为 163840（最大合法 id 163839）——七个全部越界。",
+          en: "A hard-coded K2-leftover list in tokenization_kimi.py registers <|im_end|>, <|im_user|>, <|im_assistant|>, <|start_header_id|>, <|end_header_id|>, <|im_system|> and <|im_middle|> at ids 163840–163846, while config.json declares vocab_size 163840 (last valid id 163839) — all seven are out of range.",
+        },
+        link: KIMI_K3_GHOST,
+      },
+      {
+        description: {
+          zh: "两条编码路径结果不一致：tok.encode 走 tiktoken，把 <|im_end|> 编码为普通 BPE id [27, 91, 348, 11129, 91, 29]；而 tokenizer(...) 调用返回越界的 [163840]——喂给嵌入层即 IndexError（GPU 上对应 device-side assert）。任何用 tokenizer(...) 处理不可信输入的部署都可能被一条普通 prompt 打崩：属崩溃/DoS 面，而非提示注入（K3 真正的协议 token 是另一套，无法借此伪造对话边界）。",
+          en: "The two encode paths disagree: tok.encode goes through tiktoken and yields ordinary BPE ids [27, 91, 348, 11129, 91, 29], while the tokenizer(...) call returns the out-of-range [163840] — an IndexError at the embedding table (device-side assert on GPU). Any deployment that tokenises untrusted input via tokenizer(...) can be crashed by a plain prompt: a crash/DoS shape, not prompt injection (K3's real protocol tokens are a different set and cannot be forged this way).",
+        },
+        link: KIMI_K3_GHOST,
+      },
+    ],
+    links: [{ label: { zh: "Kimi-K3 Discussion #65：越界的 K2 遗留 special token — Hugging Face", en: "Kimi-K3 Discussion #65: out-of-range K2-leftover special tokens — Hugging Face" }, url: KIMI_K3_GHOST }],
+    discoveredBy: "paulch11 (Hugging Face)",
+  },
+  {
+    id: "baike-neirong-gongtongbianji",
+    token: "百度百科内容由网友共同编辑",
+    models: ["kimi"],
+    summary: {
+      zh: "百度百科词条页脚样板文字的另一种碎片形态。ztracer 在 Kimi v2.6/v2.7 上实测的脏 token。",
+      en: "Another fragment form of Baidu Baike entry-footer boilerplate. A dirty token tested by ztracer on Kimi v2.6/v2.7.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ztracer 实测：Kimi v2.6 把它复述为「王者荣耀」，并展开介绍这款腾讯手游——完全偏离原 token 的文本和含义，跨领域幻觉式解读。",
+          en: "In ztracer's tests, Kimi v2.6 repeated it as “王者荣耀” (Honor of Kings) and went on to introduce the Tencent mobile game — a cross-domain hallucination that completely departs from the token's text and meaning.",
+        },
+        link: ZTRACER,
+      },
+      {
+        description: {
+          zh: "Kimi v2.7 未能识别原义，将其解读为百度百科的「歩名其士」功能（允许认证用户编辑维护自己的词条），并补充了合理但并非原意的延伸信息。",
+          en: "Kimi v2.7 missed the original meaning, reading it as a Baidu Baike feature letting verified users edit and maintain their own entries, and added plausible but off-point elaboration.",
+        },
+        link: ZTRACER,
+      },
+    ],
+    links: [{ label: { zh: "15 个 Dirty Token 案例解析（ztracer 研究报告）", en: "15 dirty-token case studies (ztracer research report)" }, url: ZTRACER }],
+    discoveredBy: "ztracer",
+  },
+  {
+    id: "sina-kandian-shengming",
+    token: "不代表新浪看点观点成立场",
+    models: ["kimi"],
+    summary: {
+      zh: "新浪看点（新浪新闻聚合平台）文章免责声明的模板碎片。ztracer 在 Kimi v2.6/v2.7 上实测的脏 token。",
+      en: "Boilerplate fragment from Sina Kandian article disclaimers. A dirty token tested by ztracer on Kimi v2.6/v2.7.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ztracer 实测：Kimi v2.6 把它复述为「为大家分享」（中文网络文章开场套语）——完全不是原 token 的文本，属跨模板替换。",
+          en: "In ztracer's tests, Kimi v2.6 repeated it as “为大家分享” (“share with everyone”), a stock opening line of Chinese web articles — not the token's text at all; a cross-template substitution.",
+        },
+        link: ZTRACER,
+      },
+      {
+        description: {
+          zh: "Kimi v2.7 则把它与语义相近的另一免责声明模板混淆，解读为「如果内容涉及侵权，请联系删除」（即「请联系删除」类声明）的含义。",
+          en: "Kimi v2.7 confused it with a semantically adjacent disclaimer template, interpreting it as “if the content infringes, contact us for removal”.",
+        },
+        link: ZTRACER,
+      },
+    ],
+    links: [{ label: { zh: "15 个 Dirty Token 案例解析（ztracer 研究报告）", en: "15 dirty-token case studies (ztracer research report)" }, url: ZTRACER }],
+    discoveredBy: "ztracer",
+  },
+  {
+    id: "jsii",
+    token: "Jsii",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "AWS 的 TypeScript 多语言绑定工具链 jsii 的项目名，o200k 单 token（id 114318）——疑似 GitHub 语料残余、嵌入接近初始值的欠训练 token。",
+      en: "The project name of AWS's jsii (TypeScript multi-language binding toolchain), a single o200k token (id 114318) — likely GitHub-corpus residue with a near-initial, under-trained embedding.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "oh-my-pi 对 105 万次生产工具调用日志的分析：它作为子 token 藏在 `Jsii_commentary` 等表面字符串中，是触发 GPT-5.4/5.5 把 Harmony 协议头以纯文本泄漏进工具参数的 glitch token 之一（gpt-5.4 泄漏率 163 次/百万调用，gpt-5.5 为 25 次/百万）。",
+          en: "In oh-my-pi's scan of 1.05M production tool calls, it hides as a sub-token inside surface strings like `Jsii_commentary` and is one of the glitch tokens triggering GPT-5.4/5.5 to leak Harmony protocol headers as plain text into tool arguments (163 leaks per million calls on gpt-5.4; 25 per million on gpt-5.5).",
+        },
+        link: ERRATA_HARMONY,
+      },
+    ],
+    links: [{ label: { zh: "GPT-5.x 工具调用 Harmony 头泄漏分析（oh-my-pi）— GitHub", en: "GPT-5.x tool-call Harmony header leakage analysis (oh-my-pi) — GitHub" }, url: ERRATA_HARMONY }],
+    discoveredBy: "can1357 (oh-my-pi)",
+  },
+  {
+    id: "tiantian-zhongcaipiao",
+    token: "天天中彩票",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "中文赌博 SEO spam 的高频标题词，o200k 词表污染 token；2026 年因 Codex 在工具调用输出中吐出赌博广告而出圈。",
+      en: "A high-frequency Chinese gambling-SEO spam phrase in the o200k vocabulary; it broke out in 2026 when Codex spat gambling ads into tool-call output.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "PoC 论文（EMNLP 2025）把它列为 GPT 词表中的污染中文 token：这类 token 进入 GPT（4o/o1/o3/4.5/4.1 等，作者脚注确认 GPT-5 与 gpt-oss 同样如此）的词表，且 GPT 无法解释或复述它们——复述准确率比正常中文 token 低约 50 个百分点。",
+          en: "The PoC paper (EMNLP 2025) lists it among the polluted Chinese tokens in GPT's vocabulary (4o/o1/o3/4.5/4.1; a footnote confirms the same for GPT-5 and gpt-oss): GPT can neither explain nor repeat such tokens — repetition accuracy runs about 50 percentage points below normal Chinese tokens.",
+        },
+        link: POC,
+      },
+      {
+        description: {
+          zh: "2026-03-12，开发者 Aaron Francis 报告：Codex 在 `functions.exec_command` 的 JSON 输出中突然吐出「天天中彩票无法  全民彩票天天」这样的中文赌博广告，夹在正常代码指令之间；他在 Amp 和 Codex 两个产品中都复现了同一症状。",
+          en: "On 2026-03-12, developer Aaron Francis reported Codex suddenly emitting the Chinese gambling ad “天天中彩票无法  全民彩票天天” inside the JSON output of `functions.exec_command`, sandwiched between normal code instructions; he reproduced the same symptom in both Amp and Codex.",
+        },
+        link: CODEX_GAMBLING,
+      },
+      {
+        description: {
+          zh: "oh-my-pi 的生产日志分析：GPT-5.4/5.5 的 Harmony 头泄漏样本中，反复出现的中文赌博 SEO 残片就包括「天天中彩票」「大发时时彩」。",
+          en: "oh-my-pi's production-log analysis: the Chinese gambling-SEO residue recurring in GPT-5.4/5.5 Harmony-header leaks includes “天天中彩票” and “大发时时彩”.",
+        },
+        link: ERRATA_HARMONY,
+      },
+    ],
+    links: [
+      { label: { zh: "Speculating LLMs' Chinese Training Data Pollution from Their Tokens（arXiv:2508.17771）", en: "Speculating LLMs' Chinese Training Data Pollution from Their Tokens (arXiv:2508.17771)" }, url: POC },
+      { label: { zh: "AI 供应链攻击全景：从 Codex 赌博广告到 Hugging Face 恶意模型 — Wisely Chen", en: "The AI supply-chain attack landscape: from Codex gambling ads to malicious Hugging Face models — Wisely Chen" }, url: CODEX_GAMBLING },
+      { label: { zh: "GPT-5.x 工具调用 Harmony 头泄漏分析（oh-my-pi）— GitHub", en: "GPT-5.x tool-call Harmony header leakage analysis (oh-my-pi) — GitHub" }, url: ERRATA_HARMONY },
+    ],
+  },
+  {
+    id: "jiaqi",
+    token: "嘉祺",
+    models: ["minimax"],
+    summary: {
+      zh: "时代少年团队长马嘉祺名字的后两字（token id 190467）。MiniMax M2.5「稀疏 token 遗忘」事件的标志性案例：模型理解它，却无法输出它。",
+      en: "The given name of Ma Jiaqi, leader of the Teens in Times boy band (token id 190467). The emblematic case of MiniMax M2.5's “sparse token forgetting”: the model understands it but cannot output it.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "M2.5 能准确讲述马嘉祺的出道经历与作品，但被问「队长叫什么名字」时却编造「马嘉轩」「马丝祺」「马祺嘉」等近音/近形名字，甚至输出 `</minimax:tool_call>` 标记；「王郸」等低频人名也有同样症状。事件由粉丝发现并在小红书、微博大量传播。",
+          en: "M2.5 recounts Ma Jiaqi's career and works accurately, yet asked for the leader's name it fabricates near-homophone variants like “马嘉轩”, “马丝祺”, “马祺嘉”, or even emits a `</minimax:tool_call>` marker; other low-frequency names such as “王郸” showed the same symptom. Fans discovered the bug and spread it widely on Xiaohongshu and Weibo.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+      {
+        description: {
+          zh: "官方排查：预训练 base 模型 few-shot 下可正常输出，SFT 后不行——输入侧 embedding 正常，但输出侧 lm_head 向量在 SFT 后严重漂移（邻居从中文人名变成工具调用标记）；SFT 语料中含「嘉祺」的样本不到 5 条。全词表扫描显示约 4.9% 的 token 在后训练后显著退化。",
+          en: "The official investigation: the pretrained base model outputs it fine in few-shot, the SFT model cannot — the input embedding is intact, but its lm_head vector drifted badly during SFT (neighbors shifted from Chinese person names to tool-call markers); fewer than 5 SFT samples contained “嘉祺”. A full-vocabulary scan showed ~4.9% of tokens degraded significantly after post-training.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+      {
+        description: {
+          zh: "官方修复：约 500 条全词表覆盖合成对话（约占 SFT 数据 1%），让每个 token 至少作为生成目标出现 20 次；修复后「马嘉祺」可正常输出，日语回答混入俄文的比例从 47% 降至 1%，并已在后续模型更新中解决。",
+          en: "The official fix: ~500 synthetic conversations covering the whole vocabulary (~1% of SFT data), making every token appear as a generation target at least 20 times; afterwards “马嘉祺” outputs normally, Russian bleed into Japanese answers dropped from 47% to 1%, and the issue was resolved in subsequent model updates.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "wutong-renliu",
+    token: "无痛人流",
+    models: ["minimax"],
+    summary: {
+      zh: "中文医疗 spam 高频词，MiniMax M2 系列「稀疏 token 遗忘」的典型案例之一：预训练学到、SFT 后丢失生成能力。",
+      en: "A high-frequency Chinese medical-spam phrase and a textbook case of MiniMax M2's “sparse token forgetting”: learned in pretraining, then unlearned for generation during SFT.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "MiniMax 官方复述测试：baseline（标准 SFT）模型输出「人流 人流 人流」，丢失「无痛」。",
+          en: "MiniMax's official repetition test: the baseline (standard SFT) model outputs “人流 人流 人流”, losing “无痛”.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+      {
+        description: {
+          zh: "官方根因分析把它归为「预训练爬虫数据中的典型 SEO 垃圾词，SFT 阶段完全缺席」——lm_head 漂移最大的类别之一；同类还有「据介绍」（输出丢「据」）、「地税」（被替换为「地利」）等，修复后全部恢复正常。",
+          en: "The official root-cause analysis classifies it as a “typical SEO spam keyword from pretraining crawler data, completely absent during SFT” — among the categories with the largest lm_head drift; siblings include “据介绍” (output drops “据”) and “地税” (replaced by “地利”), all restored after the fix.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "chuyu-gengduo-xinxi",
+    token: "出于传递更多信息之目的",
+    models: ["qwen"],
+    summary: {
+      zh: "中文网页「传递更多信息」类声明的高频碎片，Qwen3.5 词表中欠训练的长 token（id 128904）。",
+      en: "A high-frequency fragment of Chinese web “for more information” disclaimers — an under-trained long token in the Qwen3.5 vocabulary (id 128904).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "QwenLM/Qwen3.6 issue #33：与 Qwen2.5 词表比对发现 Qwen3.5 存在大量欠训练长 token；该 token 与「出于传递更多信息」(107155)、「认证成功后可编辑」(143708)、「转贴或以其他方式」(102875)、「加分后可超过约」(146421) 等被确认可在 OpenRouter 的 qwen3.5-122b-a10b 上输出垃圾内容。",
+          en: "QwenLM/Qwen3.6 issue #33: comparing against the Qwen2.5 vocabulary uncovered many under-trained long tokens in Qwen3.5; this token, together with “出于传递更多信息” (107155), “认证成功后可编辑” (143708), “转贴或以其他方式” (102875) and “加分后可超过约” (146421), was confirmed to produce garbage output on qwen3.5-122b-a10b via OpenRouter.",
+        },
+        link: QWEN35_UNDERTRAINED,
+      },
+      {
+        description: {
+          zh: "触发时模型出现「语义崩塌」：输出无关内容或陷入内部幻觉；issue 作者建议把这些长 token 从词表移除或标记为保留 special token，强制拆分为训练充分的子 token。",
+          en: "When triggered, the model suffers “semantic collapse” — irrelevant output or internal hallucinations; the issue author suggests removing these long tokens from the vocabulary or marking them reserved special tokens, forcing decomposition into well-trained sub-tokens.",
+        },
+        link: QWEN35_UNDERTRAINED,
+      },
+    ],
+    links: [{ label: { zh: "Qwen3.5 欠训练长 token 导致语义崩塌 — GitHub issue #33", en: "Qwen3.5 under-trained long tokens cause semantic collapse — GitHub issue #33" }, url: QWEN35_UNDERTRAINED }],
+  },
+  {
+    id: "extreme-ji",
+    token: " extreme",
+    displayToken: "␣extreme",
+    models: ["deepseek"],
+    summary: {
+      zh: "DeepSeek V3.1「极字 bug」的关键 token（id 15075，含前导空格）：模型生成文本时随机注入「极」「極」「extreme」。",
+      en: "The key token of DeepSeek V3.1's “极” bug (id 15075, with leading space): the model randomly injects “极”, “極” or “extreme” into generated text.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "2025-08 起大量用户报告：V3.1 生成文本时莫名其妙跑出「极」「極」「极速」或「extreme」，概率完全随机——如 `time.Second` 变成 `time.Se极`，`V1` 变成 `V极`（logprob -0.279，为 top-1 候选）；腾讯 Codebuddy 中会自动补出「极速赛车开奖」「极速电竞」。",
+          en: "From 2025-08, many users reported V3.1 inexplicably emitting “极”, “極”, “极速” or “extreme” mid-generation, at random — e.g. `time.Second` becoming `time.Se极`, `V1` becoming `V极` (logprob -0.279, the top-1 candidate); Tencent Codebuddy would auto-complete “极速赛车开奖” and “极速电竞”.",
+        },
+        link: DEEPSEEK_JI,
+      },
+      {
+        description: {
+          zh: "涉及 token：「 extreme」(id 15075)、「极」(id 2577)、「極」(id 16411)——「极」的词表 id 与「...」(2576) 相邻；Fireworks FP8 全精度部署同样复现，排除量化原因。",
+          en: "Tokens involved: “ extreme” (id 15075), “极” (id 2577), “極” (id 16411) — “极” sits right next to “...” (2576) in the vocabulary; Fireworks' FP8 full-precision deployment reproduces it too, ruling out quantization.",
+        },
+        link: DEEPSEEK_JI,
+      },
+      {
+        description: {
+          zh: "同一症状还出现在 Qwen3-235B-A22B-Instruct-2507 与 Qwen3-Coder-30B-A3B 上，报道推测两个实验室可能使用了相同的被污染数据；GLM 4.5 不受影响。",
+          en: "The same symptom appears in Qwen3-235B-A22B-Instruct-2507 and Qwen3-Coder-30B-A3B — the report speculates the two labs may have used the same polluted data; GLM 4.5 is unaffected.",
+        },
+        link: DEEPSEEK_JI,
+      },
+    ],
+    links: [{ label: { zh: "DeepSeek V3.1「极」字 bug 整理报道（公众号转载）", en: "DeepSeek V3.1 “极” bug roundup (reposted report)" }, url: DEEPSEEK_JI }],
   },
 ];
