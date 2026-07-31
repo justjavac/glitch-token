@@ -210,6 +210,12 @@ export function TokenCatalog({
     const search = params.toString();
     return `/${locale}${search ? `?${search}` : ""}`;
   }, [locale, query, modelId, tag]);
+  // 每次提交后同步最新目录 URL，卡片在点击瞬间从 ref 读取——
+  // 避免筛选状态变化改写全部卡片的 href（击穿 memo、每张卡都更新 DOM 属性）
+  const catalogHrefRef = React.useRef(catalogHref);
+  React.useEffect(() => {
+    catalogHrefRef.current = catalogHref;
+  });
   const activeFilters = [
     query ? { key: "query", label: `“${query}”` } : null,
     modelId
@@ -350,7 +356,7 @@ export function TokenCatalog({
               tagLabels={tagLabels}
               tagDescriptions={tagDescriptions}
               copyLabels={labels.copyToken}
-              returnTo={`${catalogHref}#token-${t.id}`}
+              returnToBaseRef={catalogHrefRef}
             />
           ))}
         </div>
