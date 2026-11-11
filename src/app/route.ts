@@ -1,11 +1,13 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { defaultLocale, locales, type Locale } from "@/data/types";
 
-import {
-  defaultLocale,
-  localePrefixPattern,
-  type Locale,
-} from "@/data/types";
+/**
+ * 根路径 `/` 的语言协商。
+ *
+ * 这里刻意用 Route Handler 而不是 proxy/middleware：
+ * 根路径在 App Router 里没有对应的 page，若只靠 proxy 重定向，
+ * 部分托管平台（如 EdgeOne Makers）会在路由阶段直接返回 404，
+ * 请求根本到不了 proxy。做成真实路由后，任何平台都能命中。
+ */
 
 interface LanguagePreference {
   locale: Locale;
@@ -13,9 +15,10 @@ interface LanguagePreference {
   order: number;
 }
 
+const SUPPORTED_LOCALES = new Set<string>(locales);
+
 /** 按 Accept-Language 的 q 权重协商语言，默认 defaultLocale */
-function negotiateLocale(request: NextRequest): Locale {
-  const header = request.headers.get("accept-language") ?? "";
+function negotiateLocale(header: string): Locale {
   const preferences = header
     .split(",")
     .map((part, order): LanguagePreference | null => {
@@ -39,7 +42,9 @@ function negotiateLocale(request: NextRequest): Locale {
       let locale: Locale | null = null;
       if (tag === "*" || tag.startsWith("zh")) locale = "zh";
       if (tag.startsWith("en")) locale = "en";
-      return locale ? { locale, quality, order } : null;
+      return locale && SUPPORTED_LOCALES.has(locale)
+        ? { locale, quality, order }
+        : null;
     })
     .filter((preference): preference is LanguagePreference =>
       Boolean(preference),
@@ -52,19 +57,13 @@ function negotiateLocale(request: NextRequest): Locale {
   return preferences[0]?.locale ?? defaultLocale;
 }
 
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  if (localePrefixPattern.test(pathname)) return NextResponse.next();
-
-  const url = request.nextUrl.clone();
-  url.pathname = `/${negotiateLocale(request)}${pathname === "/" ? "" : pathname}`;
-  const response = NextResponse.redirect(url);
-  response.headers.set("Vary", "Accept-Language");
-  return response;
+export function GET(request: Request) {
+  const locale = negotiateLocale(request.headers.get("accept-language") ?? "");
+  return new Response(null, {
+    status: 307,
+    headers: {
+      Location: `/${locale}`,
+      Vary: "Accept-Language",
+    },
+  });
 }
-
-export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|json)$).*)",
-  ],
-};

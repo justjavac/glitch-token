@@ -2,7 +2,7 @@ export const locales = ["zh", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "zh";
 
-/** 匹配语言前缀路径（如 /zh、/en/...），proxy 重定向与语言切换共用 */
+/** 匹配语言前缀路径（如 /zh、/en/...），语言切换等客户端逻辑共用 */
 export const localePrefixPattern = new RegExp(
   `^/(${locales.join("|")})(?=/|$)`,
 );
