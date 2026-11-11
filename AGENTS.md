@@ -28,13 +28,13 @@ corepack pnpm lint     # ESLint
 
 ## 站点 URL
 
-生产构建必须设置 `SITE_URL`（用于 canonical/hreflang/sitemap/OG 的绝对 URL）。正式域名为 `https://glitch-token.denohub.com`，已在部署平台（EdgeOne Makers / Vercel）的项目环境变量中配置；本地生产构建用：
+生产构建默认使用正式域名 `https://glitch-token.denohub.com`（`src/lib/site.ts` 的 `PRODUCTION_SITE_URL`），用于 canonical/hreflang/sitemap/OG 的绝对 URL。需要指向其他域名（预览环境、镜像站）时用 `SITE_URL` 覆盖：
 
 ```bash
 SITE_URL=https://glitch-token.denohub.com corepack pnpm build
 ```
 
-开发环境未设置时使用 `http://localhost:3000`；生产环境缺失或格式无效会直接终止构建，避免搜索引擎收录 localhost URL。
+开发环境未设置时使用 `http://localhost:3000`；`SITE_URL` 格式非法（非绝对 http(s) URL、带查询串/哈希）会直接终止构建。
 
 ## 结构
 
@@ -56,6 +56,6 @@ SITE_URL=https://glitch-token.denohub.com corepack pnpm build
 
 push 到 `main` → EdgeOne Makers（GitHub 集成）自动部署到 <https://glitch-token.denohub.com>。
 
-- 项目环境变量必须包含 `SITE_URL=https://glitch-token.denohub.com`，缺失会导致 `next build` 直接失败。
+- 环境变量 `SITE_URL` 可选：未设置时生产构建回退正式域名 `https://glitch-token.denohub.com`；格式非法仍会终止构建。
 - 首页 `/` 由 `src/app/route.ts` 这个真实路由做语言协商，**不要**改回 `proxy.ts`/middleware：根路径在 App Router 里没有对应 page，只靠 proxy 时部分平台（如 EdgeOne Makers）会在路由阶段直接 404，请求到不了 proxy。
 - 若平台仍不执行根路由（极端情况），在 `edgeone.json` 加平台级兜底重定向：`{"redirects":[{"source":"/","destination":"/zh","statusCode":302}]}`（代价是放弃首页的 `Accept-Language` 协商，固定中文）。

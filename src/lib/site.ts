@@ -1,4 +1,6 @@
 const DEVELOPMENT_SITE_URL = "http://localhost:3000";
+/** 正式域名：生产构建未显式配置 SITE_URL 时的兜底，保证 canonical 永远不会是 localhost */
+const PRODUCTION_SITE_URL = "https://glitch-token.denohub.com";
 
 /** 站点绝对 URL，用于 metadataBase / sitemap / robots。 */
 function resolveSiteUrl(): string {
@@ -6,9 +8,8 @@ function resolveSiteUrl(): string {
 
   if (!configured) {
     if (process.env.NODE_ENV === "production") {
-      throw new Error(
-        "SITE_URL is required for production builds so canonical and discovery URLs never point to localhost.",
-      );
+      // 构建平台（如 EdgeOne Makers）可能没有配置环境变量：回退正式域名而不是中断构建。
+      return PRODUCTION_SITE_URL;
     }
     return DEVELOPMENT_SITE_URL;
   }
