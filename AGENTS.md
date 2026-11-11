@@ -28,10 +28,10 @@ corepack pnpm lint     # ESLint
 
 ## 站点 URL
 
-生产构建必须设置 `SITE_URL`（用于 canonical/hreflang/sitemap/OG 的绝对 URL）。正式域名为 `https://glitch-token.jjc.fun`，已在 Vercel 项目环境变量中配置；本地生产构建用：
+生产构建必须设置 `SITE_URL`（用于 canonical/hreflang/sitemap/OG 的绝对 URL）。正式域名为 `https://glitch-token.denohub.com`，已在部署平台（EdgeOne Makers / Vercel）的项目环境变量中配置；本地生产构建用：
 
 ```bash
-SITE_URL=https://glitch-token.jjc.fun corepack pnpm build
+SITE_URL=https://glitch-token.denohub.com corepack pnpm build
 ```
 
 开发环境未设置时使用 `http://localhost:3000`；生产环境缺失或格式无效会直接终止构建，避免搜索引擎收录 localhost URL。
@@ -41,7 +41,7 @@ SITE_URL=https://glitch-token.jjc.fun corepack pnpm build
 - `src/app/[lang]/` — 双语路由（首页目录 + `tokens/[id]` 详情页 + `models/[id]` 聚合页，全部 SSG）
 - `src/app/tokens.json/`、`src/app/llms.txt/`、`src/app/llms-full.txt/` — 面向程序/LLM 的静态输出
 - `src/app/sitemap.ts`、`src/app/robots.ts`、`src/app/icon.svg`、`public/og.png` — SEO 与站点图标/分享图
-- `src/proxy.ts` — Next 16 的 proxy（原 middleware）：语言协商与重定向
+- `src/app/route.ts` — 根路径 `/` 的语言协商路由（按 `Accept-Language` 307 到 `/zh` 或 `/en`，默认中文）
 - `src/data/` — `types.ts` / `models.ts` / `tokens.ts` / `taxonomy.ts` / `validate.ts` 数据层
 - `src/i18n/` — UI 文案字典（zh/en）
 - `src/components/` — 目录筛选（`catalog-filters.tsx`，Select）、token 卡片、主题/语言切换、GitHub 链接、复制按钮等
@@ -54,4 +54,8 @@ SITE_URL=https://glitch-token.jjc.fun corepack pnpm build
 
 ## 部署
 
-push 到 `main` → Vercel（GitHub 集成）自动部署到 <https://glitch-token.jjc.fun>。
+push 到 `main` → EdgeOne Makers（GitHub 集成）自动部署到 <https://glitch-token.denohub.com>。
+
+- 项目环境变量必须包含 `SITE_URL=https://glitch-token.denohub.com`，缺失会导致 `next build` 直接失败。
+- 首页 `/` 由 `src/app/route.ts` 这个真实路由做语言协商，**不要**改回 `proxy.ts`/middleware：根路径在 App Router 里没有对应 page，只靠 proxy 时部分平台（如 EdgeOne Makers）会在路由阶段直接 404，请求到不了 proxy。
+- 若平台仍不执行根路由（极端情况），在 `edgeone.json` 加平台级兜底重定向：`{"redirects":[{"source":"/","destination":"/zh","statusCode":302}]}`（代价是放弃首页的 `Accept-Language` 协商，固定中文）。

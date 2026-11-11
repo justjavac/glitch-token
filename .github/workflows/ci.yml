@@ -33,4 +33,4 @@ jobs:
       # 生产构建：全部页面 SSG + 数据层 validateData() 校验
       - run: pnpm build
         env:
-          SITE_URL: https://glitch-token.jjc.fun
+          SITE_URL: https://glitch-token.denohub.com
