@@ -118,6 +118,9 @@ export const tokenTags: Record<string, BehaviorTag[]> = {
   jiaqi: ["unspeakable"],
   "wutong-renliu": ["unspeakable"],
   "chuyu-gengduo-xinxi": ["undertrained"],
+  agylaza: ["unspeakable"],
+  "sahaya-space": ["unspeakable"],
+  jeftigelse: ["unspeakable"],
 };
 
 /** 相关 token（家族/成对关系，对称维护） */
@@ -170,6 +173,8 @@ export const relatedTokens: Record<string, string[]> = {
   japgolly: ["jsii"],
   jiaqi: ["wutong-renliu"],
   "wutong-renliu": ["jiaqi"],
+  agylaza: ["sahaya-space"],
+  "sahaya-space": ["agylaza"],
 };
 
 export function getTags(id: string): BehaviorTag[] {

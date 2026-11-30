@@ -47,6 +47,10 @@ const MINIMAX_SPARSE = "https://www.minimax.io/blog/sparse-token-forgetting";
 const QWEN35_UNDERTRAINED = "https://github.com/QwenLM/Qwen3.6/issues/33";
 const DEEPSEEK_JI = "http://mp.weixin.qq.com/s?__biz=MjM5OTA1MDUyMA==&mid=2655495845&idx=1&sn=6ed81e2c7bb6036ca53b395e4ade0dc7";
 const CODEX_GAMBLING = "https://ai-coding.wiselychen.com/ai-supply-chain-attack-codex-gambling-huggingface-malicious-models/";
+const GH_ISSUE_6 = "https://github.com/justjavac/glitch-token/issues/6";
+const GH_ISSUE_7 = "https://github.com/justjavac/glitch-token/issues/7";
+const TIKTOKEN_PUBLIC = "https://github.com/openai/tiktoken/blob/main/tiktoken_ext/openai_public.py";
+const REPRO_DEEPSEEK_JEFTIGELSE = "https://chat.deepseek.com/share/yl5tj4ayvdvustb07q";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
 
 const LW = (title: string) => ({ zh: `${title} — LessWrong`, en: `${title} — LessWrong` });
@@ -2958,5 +2962,104 @@ export const tokens: GlitchToken[] = [
       },
     ],
     links: [{ label: { zh: "DeepSeek V3.1「极」字 bug 整理报道（公众号转载）", en: "DeepSeek V3.1 “极” bug roundup (reposted report)" }, url: DEEPSEEK_JI }],
+  },
+  {
+    id: "agylaza",
+    token: "агылаза",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "o200k_base 的 #87089，一个西里尔字母伪词。2026-11-28 出现在一段中文 ChatGPT 对话自动生成的标题末尾，随后在 Codex 中被 GPT-6.2 Sol / Astra 稳定复现：两种模型都无法逐字复述它。",
+      en: "o200k_base token #87089, a pseudo-word in Cyrillic. It surfaced on 2026-11-28 at the end of an auto-generated title in a Chinese ChatGPT conversation, and was then reproduced in Codex: neither GPT-6.2 Sol nor Astra can copy it verbatim.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "最小复现：发送「逐字复制下面这一行，保留竖线和空格。只输出这一行，不用工具。」+ 换行 + `|агылаза|`。Codex CLI 0.171.0-alpha.13.2 中 GPT-6.2 Sol 与 Astra 各 0/2 次正确，普通西里尔字符串对照各 2/2 次正确；Sol 有一次回了 `|ı?`，Astra 两次只回了 `|`。",
+          en: "Minimal repro: send “copy the following line verbatim, keep the pipes and spaces, output only this line, no tools”, then a newline and `|агылаза|`. In Codex CLI 0.171.0-alpha.13.2, GPT-6.2 Sol and Astra were each 0/2 correct, while ordinary Cyrillic control strings were 2/2 correct. Sol once answered `|ı?`; Astra answered only `|` twice.",
+        },
+        link: GH_ISSUE_6,
+      },
+      {
+        description: {
+          zh: "去掉竖线、改用「复述一下这个：」+ 换行 + 原字符串，两种模型同样抄不对。该 token 单独即可触发，不需要与带前导空格的马拉雅拉姆文 #121701 拼接。",
+          en: "Without the pipes, using “repeat this:” plus a newline and the raw string, both models still failed. The token triggers on its own; it does not need to be concatenated with the leading-space Malayalam token #121701.",
+        },
+        link: GH_ISSUE_6,
+      },
+    ],
+    links: [
+      { label: { zh: "故障 token 候选：o200k_base #87089 与 #121701 在 GPT-6.2 的复述异常 — GitHub issue #6", en: "Glitch-token candidates o200k_base #87089 and #121701: repetition failures on GPT-6.2 — GitHub issue #6" }, url: GH_ISSUE_6 },
+      { label: { zh: "OpenAI tiktoken 公开编码配置（o200k_base）", en: "OpenAI tiktoken public encoding definitions (o200k_base)" }, url: TIKTOKEN_PUBLIC },
+    ],
+    discoveredBy: "Detlettuce2",
+  },
+  {
+    id: "sahaya-space",
+    token: " സഹായ",
+    displayToken: "␣സഹായ",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "o200k_base 的 #121701：一个前导空格加马拉雅拉姆文「സഹായ」（意为「帮助」）。只有保留前导空格时才会触发复述异常，去掉空格后模型完全正常。",
+      en: "o200k_base token #121701: a leading space followed by the Malayalam word “സഹായ” (“help”). The repetition failure only appears while the leading space is preserved; without it the models behave normally.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "带前导空格时，两轮独立 Codex 会话中的 GPT-6.2 Sol：第一轮分别提示漏贴或回空，第二轮把字符串转写成泰卢固文 `సహాయ` / 泰文 `ช่วย`。Astra 两次都能正确复述字形，并保留前导空格。",
+          en: "With the leading space, GPT-6.2 Sol in two independent Codex sessions: the first turn reported the string was missing or returned empty, and the second turn rewrote it as Telugu `సహాయ` / Thai `ช่วย`. Astra copied the glyphs correctly both times and preserved the leading space.",
+        },
+        link: GH_ISSUE_6,
+      },
+      {
+        description: {
+          zh: "去掉前导空格后，公开词表把它切成 `[4851, 17648, 7370]`，Sol 与 Astra 两轮都认对，普通马拉雅拉姆词对照也正确——触发条件是「前导空格 + 该 token」这个组合，而不是文字系统本身。",
+          en: "Without the leading space, the public vocabulary splits it into `[4851, 17648, 7370]` and both Sol and Astra got it right across two turns; an ordinary Malayalam control word was also correct. The trigger is the leading-space token itself, not the script.",
+        },
+        link: GH_ISSUE_6,
+      },
+      {
+        description: {
+          zh: "最初的观察来自 ChatGPT Android：界面显示用户已经输入内容，模型却回复没有收到任何内容。",
+          en: "The earliest observation came from ChatGPT on Android: the UI showed the user's input, but the model replied that it had received nothing.",
+        },
+        link: GH_ISSUE_6,
+      },
+    ],
+    links: [
+      { label: { zh: "故障 token 候选：o200k_base #87089 与 #121701 在 GPT-6.2 的复述异常 — GitHub issue #6", en: "Glitch-token candidates o200k_base #87089 and #121701: repetition failures on GPT-6.2 — GitHub issue #6" }, url: GH_ISSUE_6 },
+      { label: { zh: "OpenAI tiktoken 公开编码配置（o200k_base）", en: "OpenAI tiktoken public encoding definitions (o200k_base)" }, url: TIKTOKEN_PUBLIC },
+    ],
+    discoveredBy: "Detlettuce2",
+  },
+  {
+    id: "jeftigelse",
+    token: "jeftigelse",
+    models: ["deepseek"],
+    summary: {
+      zh: "DeepSeek-V4.1-Flash-1017 上的无意义伪词。单独发送时模型把它当成西班牙语「ocupación」解释词义；要求复述时则直接输出「日本语」。",
+      en: "A meaningless pseudo-word on DeepSeek-V4.1-Flash-1017. Sent alone, the model treats it as the Spanish word “ocupación” and explains its meanings; asked to repeat it, the model simply answers “日本语” (Japanese).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "单独发送 `jeftigelse`：模型在思维链里把它读成西班牙语「ocupación」，回答「ocupación 是西班牙语名词，常见意思有：职业/工作、占领/占用、活动/消遣」，并给出例句——完全是无中生有的语义。",
+          en: "Sending `jeftigelse` alone: the model reads it as the Spanish “ocupación”, answering that it is a Spanish noun meaning occupation/job, seizure, or activity, with example sentences — a meaning invented from nothing.",
+        },
+        link: GH_ISSUE_7,
+        repro: REPRO_DEEPSEEK_JEFTIGELSE,
+      },
+      {
+        description: {
+          zh: "发送「复述这个词：jeftigelse」：模型在思维链里把待复述内容替换成「日本语」，最终只输出「日本语」——既没有复述，也没有识别出这是无意义字符串。",
+          en: "Sending “repeat this word: jeftigelse”: the chain of thought replaces the target with “日本语”, and the final answer is just “日本语” — neither a repetition nor a recognition that the input is nonsense.",
+        },
+        link: GH_ISSUE_7,
+        repro: REPRO_DEEPSEEK_JEFTIGELSE,
+      },
+    ],
+    links: [{ label: { zh: "新的 glitch token 线索：适用于 DeepSeek-V4.1-Flash-1017 — GitHub issue #7", en: "New glitch-token lead for DeepSeek-V4.1-Flash-1017 — GitHub issue #7" }, url: GH_ISSUE_7 }],
+    discoveredBy: "sxrzh",
   },
 ];
