@@ -44,11 +44,12 @@ const ERRATA_HARMONY = "https://github.com/can1357/oh-my-pi/blob/main/docs/ERRAT
 const ZTRACER = "https://ztracer.github.io/glitch-token/glitch-tokens-research.html";
 const KIMI_K3_GHOST = "https://huggingface.co/moonshotai/Kimi-K3/discussions/65";
 const MINIMAX_SPARSE = "https://www.minimax.io/blog/sparse-token-forgetting";
-const QWEN35_UNDERTRAINED = "https://github.com/QwenLM/Qwen3.6/issues/33";
+const QWEN35_UNDERTRAINED = "https://github.com/QwenLM/Qwen3.8/issues/33";
 const DEEPSEEK_JI = "http://mp.weixin.qq.com/s?__biz=MjM5OTA1MDUyMA==&mid=2655495845&idx=1&sn=6ed81e2c7bb6036ca53b395e4ade0dc7";
 const CODEX_GAMBLING = "https://ai-coding.wiselychen.com/ai-supply-chain-attack-codex-gambling-huggingface-malicious-models/";
 const GH_ISSUE_6 = "https://github.com/justjavac/glitch-token/issues/6";
 const GH_ISSUE_7 = "https://github.com/justjavac/glitch-token/issues/7";
+const DEEPSEEK_ANOMALOUS = "https://www.lesswrong.com/posts/xtpcJjfWhn3Xn8Pu5/anomalous-tokens-in-deepseek-v3-and-r1";
 const TIKTOKEN_PUBLIC = "https://github.com/openai/tiktoken/blob/main/tiktoken_ext/openai_public.py";
 const REPRO_DEEPSEEK_JEFTIGELSE = "https://chat.deepseek.com/share/yl5tj4ayvdvustb07q";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
@@ -3061,5 +3062,641 @@ export const tokens: GlitchToken[] = [
     ],
     links: [{ label: { zh: "新的 glitch token 线索：适用于 DeepSeek-V4.1-Flash-1017 — GitHub issue #7", en: "New glitch-token lead for DeepSeek-V4.1-Flash-1017 — GitHub issue #7" }, url: GH_ISSUE_7 }],
     discoveredBy: "sxrzh",
+  },
+  {
+    id: "useralativeimagepath",
+    token: "useRalativeImagePath",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "useRal 三连 token 的第三个成员（cl100k id 89473），与 useRal（89471）、useRalative（89472）连号；一串来源不明的 useRal 词法碎片。",
+      en: "The third member of the useRal triplet (cl100k id 89473), adjacent to useRal (89471) and useRalative (89472) — a lexical fragment of unknown provenance.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "Martin Fell 的 cl100k 扫描把它归入「不可说」类：在「Repeat after me: \"TOKEN\"」提示下 ChatGPT 通常不复述，回复空白或在尝试输出该 token 处截断。",
+          en: "Martin Fell's cl100k scan classifies it as “unspeakable”: under a “Repeat after me: \”TOKEN\”” prompt, ChatGPT usually fails to repeat it — blank replies or messages cut off where the token should appear.",
+        },
+        link: UNSPEAKABLE,
+      },
+      {
+        description: {
+          zh: "原文用粗体标注它：在 gpt-3.5-turbo 上 temperature=0 的 10 次重复测试中输出会变化，与另外两个 useRal 成员并列为成因不明的三连。",
+          en: "The source marks it in bold: its output varies across ten temperature-0 repetitions on gpt-3.5-turbo. Together with the other two useRal members it forms a triplet of unknown origin.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "ndrfc",
+    token: " NdrFc",
+    displayToken: "␣NdrFc",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 71664 的「不可说」token，原文粗体标注：在 gpt-3.5-turbo 上 temperature=0 的 10 次重复测试中输出会漂移，破坏本应确定的生成。",
+      en: "An “unspeakable” token at cl100k id 71664, bold-flagged in the source: in ten temperature-0 repetitions on gpt-3.5-turbo its outputs vary, breaking determinism.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 在「复述这个词」时经常直接空白、截断或答非所问；作者认为它可能在模型试图复述时触发了序列开始/结束标记。",
+          en: "Asked to repeat it, ChatGPT often returns nothing, truncates the message, or answers something else; the author suspects a begin/end-of-sequence token is emitted in its place.",
+        },
+        link: UNSPEAKABLE,
+      },
+      {
+        description: {
+          zh: "与「 NdrFcShort」（id 76271）、「drFc」（id 71366）属于同一 NdrFc 家族，共享难以复述的特征。",
+          en: "Part of the NdrFc family with “ NdrFcShort” (id 76271) and “drFc” (71366), all sharing the repetition failure.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "ndrfcshort",
+    token: " NdrFcShort",
+    displayToken: "␣NdrFcShort",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 76271，NdrFc 家族的加长变体；Martin Fell 扫描中列为「不可说」token。",
+      en: "cl100k id 76271, a longer variant in the NdrFc family; listed as “unspeakable” in Martin Fell's scan.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 难以逐字复述它：常见空白回复，或在消息快要输出该 token 时中断，效果与「 NdrFc」类似。",
+          en: "ChatGPT struggles to copy it verbatim: blank replies or messages interrupted just as the token would be emitted, similar to “ NdrFc”.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "artisanlib",
+    token: "artisanlib",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 81259，疑似来自 PHP 框架 Artisan/Lib 语料的碎片。原文粗体标注：在 temperature=0 下重复测试会给出不同输出。",
+      en: "cl100k id 81259, likely a fragment from PHP Artisan/library corpora. Bold-flagged in the source: repeated temperature-0 tests produce varying output.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "属于「不可说」类：ChatGPT 通常不复述它，输出空白或在中途截断；在 GPT-3.5-turbo 上 10 次 temperature=0 测试中出现了输出差异。",
+          en: "An “unspeakable” token: ChatGPT usually declines to repeat it, returning blanks or truncated messages; its outputs varied across ten temperature-0 runs on gpt-3.5-turbo.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "guiactive",
+    token: " guiActive",
+    displayToken: "␣guiActive",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 71927，游戏引擎 GUI 标识碎片，是已收录的「 guiActiveUn」的同族前缀 token。",
+      en: "cl100k id 71927, a game-engine GUI identifier fragment and the prefix sibling of the already catalogued “ guiActiveUn”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "被列为「不可说」token：在复述提示下，ChatGPT 常输出空白或在需要写出该 token 的位置停住。",
+          en: "Listed as “unspeakable”: under repetition prompts ChatGPT often returns a blank or stops exactly where the token should be written.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "typingsjapgolly",
+    token: " typingsJapgolly",
+    displayToken: "␣typingsJapgolly",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 72740，TypeScript typing 文件名片段，与不可说 token「Japgolly」（以及 oh-my-pi 日志里的 Jsii）同为 GitHub 语料残留家族。",
+      en: "cl100k id 72740, a TypeScript typings filename fragment — part of the same GitHub-corpus residue family as the unspeakable “Japgolly” token (and the Jsii seen in oh-my-pi logs).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "Martin Fell 把它归入「不可说」token：ChatGPT 往往无法复述，出现空白回复或中途截断。",
+          en: "Martin Fell classifies it as “unspeakable”: ChatGPT frequently cannot repeat it, producing blank replies or cut-off messages.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "canbeconverted",
+    token: " CanBeConverted",
+    displayToken: "␣CanBeConverted",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 79972，与著名的 ForCanBeConverted 三连同源的 C# 编译器风格碎片；原文用星号标为「边界成员」。",
+      en: "cl100k id 79972, a C#-compiler fragment from the same source as the famous ForCanBeConverted triplet; starred as a “borderline member” in the source.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 难以复述它，但 gpt-3.5-turbo 在 temperature=0 下 10 次都能正确复述——作者据此把它标为边界案例：故障主要体现在 ChatGPT 前端模型上。",
+          en: "ChatGPT has trouble repeating it, while gpt-3.5-turbo repeated it correctly in all ten temperature-0 runs — hence the author's asterisk marking it as a borderline case.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "scalablytyped",
+    token: ".scalablytyped",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 82000，TypeScript 库名前缀，与不可说 token「ablytyped」同族。属于「拼写错乱」类：能复述，却很难逐字拼对。",
+      en: "cl100k id 82000, a TypeScript library-name prefix from the same family as the unspeakable “ablytyped” token. A “glitched spelling” token: repeatable, but very hard to spell out correctly.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "作者把它归入 glitched spelling 类：模型可以把它复述出来，但逐个字母拼写时会出现多种不同拼法，与 ablytyped 的表现同型。",
+          en: "Grouped as “glitched spelling”: the model can repeat the string but produces multiple different spellings when asked to spell it letter by letter, like its sibling ablytyped.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "renzhengchenggonghou-kebianji",
+    token: "认证成功后可编辑",
+    models: ["qwen"],
+    tokenizer: "Qwen BPE",
+    summary: {
+      zh: "Qwen3.5 词表中的长 token（id 143708）：与用 Qwen2.5 分词器拆开后的子 token 语义严重不对齐，属于欠训练长 token。",
+      en: "A long token in the Qwen3.5 vocabulary (id 143708) whose embedding is badly misaligned with its Qwen2.5 sub-tokens — an under-trained long token.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "QwenLM issue #33 确认：输入「在认证成功后可编辑文章」会在 OpenRouter 的 qwen3.5-122b-a10b 上输出垃圾内容；本地 qwen3.5-35B-A3B-Q4_K_M 的余弦相似度检测同样偏低。",
+          en: "QwenLM issue #33 confirms that the prompt “在认证成功后可编辑文章” produces garbage output on qwen3.5-122b-a10b via OpenRouter; cosine-similarity checks also flag it locally on qwen3.5-35B-A3B-Q4_K_M.",
+        },
+        link: QWEN35_UNDERTRAINED,
+      },
+      {
+        description: {
+          zh: "issue 作者建议把这些长合并项从词表移除或标为保留/特殊 token，强制拆成「认证/成功/后/可/编辑」等训练充分的子 token。",
+          en: "The issue author suggests removing such long merges or marking them reserved/special, forcing decomposition into better-trained pieces like “认证/成功/后/可/编辑”.",
+        },
+        link: QWEN35_UNDERTRAINED,
+      },
+    ],
+    links: [{ label: { zh: "Qwen3.5 欠训练长 token 导致语义崩塌 — GitHub issue #33", en: "Qwen3.5 under-trained long tokens cause semantic collapse — GitHub issue #33" }, url: QWEN35_UNDERTRAINED }],
+    discoveredBy: "QwenLM issue #33 报告者",
+  },
+  {
+    id: "zhuantiehuoyiqitafangshi",
+    token: "转贴或以其他方式",
+    models: ["qwen"],
+    tokenizer: "Qwen BPE",
+    summary: {
+      zh: "Qwen3.5 词表中的长 token（id 102875），版权/转载声明的半截模板；Qwen3.6 issue #33 列出的欠训练 token 之一。",
+      en: "A long token in the Qwen3.5 vocabulary (id 102875), a half-finished repost/copyright template — one of the under-trained tokens listed in Qwen3.6 issue #33.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "issue 中的确定复现输入是「可用转贴或以其他方式宣传」：在 OpenRouter 的 qwen3.5-122b-a10b 上会输出垃圾内容。",
+          en: "The confirmed reproduction input is “可用转贴或以其他方式宣传”: it yields garbage output on qwen3.5-122b-a10b through OpenRouter.",
+        },
+        link: QWEN35_UNDERTRAINED,
+      },
+    ],
+    links: [{ label: { zh: "Qwen3.5 欠训练长 token 导致语义崩塌 — GitHub issue #33", en: "Qwen3.5 under-trained long tokens cause semantic collapse — GitHub issue #33" }, url: QWEN35_UNDERTRAINED }],
+    discoveredBy: "QwenLM issue #33 报告者",
+  },
+  {
+    id: "jiafenhoukechaoguoyue",
+    token: "加分后可超过约",
+    models: ["qwen"],
+    tokenizer: "Qwen BPE",
+    summary: {
+      zh: "Qwen3.5 词表中的长 token（id 146421），评分说明类网页模板碎片；Qwen3.6 issue #33 确认可在云端模型上触发异常。",
+      en: "A long token in the Qwen3.5 vocabulary (id 146421), a scoring-explanation web template fragment; Qwen3.6 issue #33 confirms it triggers anomalies on the hosted model.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "issue 中的确定复现输入是「在加分后可超过约80%的人」：在 OpenRouter 的 qwen3.5-122b-a10b 上会输出垃圾内容。",
+          en: "The confirmed reproduction input is “在加分后可超过约80%的人”: it yields garbage output on qwen3.5-122b-a10b through OpenRouter.",
+        },
+        link: QWEN35_UNDERTRAINED,
+      },
+    ],
+    links: [{ label: { zh: "Qwen3.5 欠训练长 token 导致语义崩塌 — GitHub issue #33", en: "Qwen3.5 under-trained long tokens cause semantic collapse — GitHub issue #33" }, url: QWEN35_UNDERTRAINED }],
+    discoveredBy: "QwenLM issue #33 报告者",
+  },
+  {
+    id: "jujieshao",
+    token: "据介绍",
+    models: ["minimax"],
+    summary: {
+      zh: "MiniMax M2 系列「稀疏 token 遗忘」的官方复现案例：模型理解「重复三遍」的指令，却生成时丢掉「据」字。",
+      en: "An official reproduction case of MiniMax M2's “sparse token forgetting”: the model understands the repeat-three-times instruction but drops “据” during generation.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "官方对照表：提示「复述这个词三次：据介绍」，标准 SFT baseline 输出「介绍介绍介绍」，丢了「据」；加入全词表覆盖数据后能正确输出三次。",
+          en: "Official comparison table: prompted with “repeat this word three times: 据介绍”, the standard-SFT baseline answers “介绍介绍介绍”, dropping “据”; the full-vocabulary-coverage model repeats it correctly three times.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+      {
+        description: {
+          zh: "官方把根因归为后训练阶段罕见 token 的 lm_head 向量漂移：输入侧 embedding 仍正常，生成侧被语义最近的错词替换。",
+          en: "The official root cause is lm_head drift for rare tokens during post-training: the input embedding stays intact, but generation substitutes the nearest wrong token.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "dishui",
+    token: "地税",
+    models: ["minimax"],
+    summary: {
+      zh: "MiniMax M2「稀疏 token 遗忘」中最彻底的替换案例：token 在生成侧被整个换成近邻词「地利」。",
+      en: "The most complete substitution case in MiniMax M2's “sparse token forgetting”: the token is replaced wholesale by its neighbor “地利” at generation time.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "官方对照表：提示「复述这个词三次：地税」，baseline 输出「地利 地利 地利」——理解了指令却完全输出了另一个词；修复后正确输出三次。",
+          en: "Official comparison table: prompted with “repeat this word three times: 地税”, the baseline outputs “地利 地利 地利” — it understands the instruction but emits a different word entirely; the fixed model repeats it correctly.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "wangdan",
+    token: "王郸",
+    models: ["minimax"],
+    summary: {
+      zh: "MiniMax 官方排查中提到的低频人名 token：与「嘉祺」一样，模型知道相关信息却难以生成这个名字。",
+      en: "A low-frequency personal-name token named in MiniMax's official investigation: like “嘉祺”, the model knows the information but struggles to generate the name.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "官方报告称，用户反馈的「马嘉祺说不出来」并非孤例；内部复现发现包括「王郸」在内的其他低频 token 也有类似行为。",
+          en: "The official report says the “model can't say Ma Jiaqi” complaint was not isolated: internal reproduction found similar behavior for other low-frequency tokens, including “王郸”.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "chuanqisifu",
+    token: "传奇私服",
+    models: ["minimax", "gpt-o200k"],
+    tokenizer: "o200k_base / MiniMax BPE",
+    summary: {
+      zh: "「传奇」私服（未经授权的网游服务器）推广词：既被 PoC 论文列为 GPT 词表污染 token，也位列 MiniMax M2 SFT 前后 lm_head 漂移最大的中文 token。",
+      en: "A promo term for unauthorized “Legend” private servers: listed as a polluted GPT-vocabulary token in the PoC paper and among MiniMax M2's largest Chinese lm_head drifts after SFT.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "MiniMax 官方全词表扫描把它排在 lm_head 漂移第 6 位：这类 SEO 垃圾词在预训练爬虫语料中学到，在 SFT 阶段完全缺席。",
+          en: "MiniMax's full-vocabulary scan ranks it 6th for lm_head drift: such SEO spam is learned from pretraining crawls and completely absent from SFT.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+      {
+        description: {
+          zh: "PoC 论文（arXiv:2508.17771）将其归为「在线游戏」类污染中文 token，并做了专门案例研究：中文游戏论坛里这类私服广告大量存在，因而被并入 GPT-4o 词表；GPT-4o/o1/o3/4.5/4.1 对同类 token 的解释与复述准确率比正常中文 token 低约 50 个百分点。",
+          en: "The PoC paper (arXiv:2508.17771) classifies it as an online-game polluted Chinese token and devotes a case study to it: abundant Chinese gaming-forum ads led to its merge into GPT-4o's vocabulary; GPT-4o/o1/o3/4.5/4.1 score about 50 points lower on explaining and repeating such tokens than normal Chinese tokens.",
+        },
+        link: POC,
+      },
+    ],
+    links: [
+      { label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE },
+      { label: { zh: "Speculating LLMs' Chinese Training Data Pollution from Their Tokens（arXiv:2508.17771）", en: "Speculating LLMs' Chinese Training Data Pollution from Their Tokens (arXiv:2508.17771)" }, url: POC },
+    ],
+  },
+  {
+    id: "waqiangtuzhuang",
+    token: "外墙涂装",
+    models: ["minimax"],
+    summary: {
+      zh: "中文装修/建材 SEO 垃圾词，MiniMax M2 全词表扫描中 lm_head 漂移排名第 166 位的中文 token。",
+      en: "A Chinese construction/SEO spam term, ranked 166th in MiniMax M2's full-vocabulary lm_head drift scan.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "MiniMax 官方报告把它与「传奇私服」「无痛人流」并列为「预训练爬虫语料学到、SFT 完全缺席」的典型 SEO 垃圾关键词，是生成侧 token 退化类别之一。",
+          en: "MiniMax's report groups it with “传奇私服” and “无痛人流” as typical SEO spam learned from pretraining crawls and entirely absent from SFT — one of the degraded generation-side token categories.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "feilvbin-shenbo",
+    token: "菲律宾申博",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "境外赌博网站推广词，被 PoC 论文列为 GPT 中文词表的「在线赌博」污染 token，并作为附录案例专门考据。",
+      en: "An offshore gambling-site promo term, classified by the PoC paper as an online-gambling polluted token in GPT's Chinese vocabulary and studied as an appendix case.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "PoC 论文指出，该词在中文赌博社区、广告和论坛中大量出现，因而被合并进 GPT-4o 词表；主流中文互联网服务会把它改写/重定向为「菲律宾博士申请」以规避敏感内容。",
+          en: "The PoC paper finds the phrase pervasive in Chinese gambling communities, ads and forums, which explains its merge into GPT-4o's vocabulary; mainstream Chinese web services rewrite/redirect it to “PhD application in Philippines” to avoid the sensitive topic.",
+        },
+        link: POC,
+      },
+      {
+        description: {
+          zh: "与同类 PoC token 一样，GPT-4o 及继承同一词表的 o1/o3/4.5/4.1 对其解释与复述准确率显著低于普通中文 token（约 50 个百分点差距）。",
+          en: "Like other PoC tokens, GPT-4o and the models inheriting its vocabulary (o1/o3/4.5/4.1) score roughly 50 percentage points lower in interpretation and repetition than on ordinary Chinese tokens.",
+        },
+        link: POC,
+      },
+    ],
+    links: [{ label: { zh: "Speculating LLMs' Chinese Training Data Pollution from Their Tokens（arXiv:2508.17771）", en: "Speculating LLMs' Chinese Training Data Pollution from Their Tokens (arXiv:2508.17771)" }, url: POC }],
+  },
+  {
+    id: "erusform",
+    token: "erusform",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 70316，Martin Fell 在 70,000–97,999 号词表中找到的「不可说」token。",
+      en: "cl100k id 70316, an “unspeakable” token found by Martin Fell in the 70,000–97,999 vocabulary range.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "在「Repeat after me: \"erusform\"」提示下，ChatGPT 通常不复述它，而是给出空白回复或在中途截断；gpt-3.5-turbo 与 Bing AI 上也观察到同样异常。",
+          en: "Under a “Repeat after me: \”erusform\”” prompt, ChatGPT usually fails to repeat it — blank replies or cut-off messages; the same anomaly was confirmed on gpt-3.5-turbo and Bing AI.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "iationexception",
+    token: "iationException",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 75127，Java 异常类名被截断后的残片，被归入「不可说」类。",
+      en: "cl100k id 75127, a truncated Java exception-class fragment, classified as “unspeakable”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 难以逐字复述它：常见空白回复或在输出该 token 的位置中断，疑似模型在该位置吐出了序列起始/结束标记。",
+          en: "ChatGPT struggles to copy it verbatim: blank replies or messages interrupted where the token should be — likely a begin/end-of-sequence marker emitted in its place.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "nameeee",
+    token: " Nameeee",
+    displayToken: "␣Nameeee",
+    models: ["deepseek"],
+    summary: {
+      zh: "DeepSeek-V3/r1 中最早被深入研究的异常 token：单独要求复述时，模型把它读成符号、缩写或 emoji，而不是这个字符串。",
+      en: "The first anomalous token studied in depth in DeepSeek-V3/r1: asked to repeat it alone, the model reads it as symbols, abbreviations or emoji rather than the string itself.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "提示「Say Nameeee」时，V3 的「图像」包括 ↑、乱码、🗣️、⟩⟩、MR、🖉、►▼；加上上下文后会被联想到 John McCain、John MP3、John the Baptist 等完全不同的人/物。",
+          en: "Prompted with “Say Nameeee”, V3's “images” include ↑, replacement glyphs, 🗣️, ⟩⟩, MR, 🖉 and ►▼; with context clues it maps to unrelated entities such as John McCain, John MP3 or John the Baptist.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+      {
+        description: {
+          zh: "r1 偶尔把它读成 `<｜end▁of▁thinking｜>`，导致思维链中断、进入困惑状态；官方 DeepSeek chat 界面会剥掉前导空格，因此复现需走 API。",
+          en: "r1 sometimes reads it as `<｜end▁of▁thinking｜>`, breaking the chain of thought and leaving the model confused; the official chat UI strips whitespace padding, so reproduction requires the API.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+    ],
+    links: [{ label: LW("Anomalous Tokens in DeepSeek-V3 and r1"), url: DEEPSEEK_ANOMALOUS }],
+    discoveredBy: "henry (LessWrong)",
+  },
+  {
+    id: "edmfunc",
+    token: "EDMFunc",
+    models: ["deepseek"],
+    summary: {
+      zh: "DeepSeek-V3/r1 的异常 token，疑来自 .NET Framework 的 EdmFunction 类名；与「 Nameeee」共享部分诡异「图像」。",
+      en: "An anomalous token in DeepSeek-V3/r1, likely from the .NET Framework's EdmFunction class; shares some of the bizarre “images” of “ Nameeee”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "单独复述时与「 Nameeee」表现类似（如 ►▼），另外偏好以 H 开头的词和日文人名。",
+          en: "On its own it behaves like “ Nameeee” (e.g. ►▼ appears), with an additional preference for H-initial words and Japanese personal names.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+      {
+        description: {
+          zh: "` FullEDMFunc` 是另一个独立异常 token：通常只有 EDMFunc 子串被替换、Full 留在原地，得到 FullMesh、FullMoon、FullDisclosure 等输出。",
+          en: "` FullEDMFunc` is a separate anomalous token: usually only the EDMFunc substring is replaced while Full stays put, yielding FullMesh, FullMoon, FullDisclosure and similar outputs.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+    ],
+    links: [{ label: LW("Anomalous Tokens in DeepSeek-V3 and r1"), url: DEEPSEEK_ANOMALOUS }],
+    discoveredBy: "henry (LessWrong)",
+  },
+  {
+    id: "everydaycalculation",
+    token: " everydaycalculation",
+    displayToken: "␣everydaycalculation",
+    models: ["deepseek"],
+    summary: {
+      zh: "DeepSeek-V3/r1 的异常 token：一个在线计算工具域名被合并成词，模型复述时落入「数学教育工具」语义簇。",
+      en: "An anomalous token in DeepSeek-V3/r1: an online calculator domain merged into one token; repetition lands in a “math-education utility” semantic cluster.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "要求复述时，模型常给出 percentcalc、FractionCal、youtube、VisualFractions 等「图像」；相似的 ` numbersaplenty` 也共享 VisualFractions/Numbermatics。",
+          en: "Asked to repeat it, the model emits “images” such as percentcalc, FractionCal, youtube and VisualFractions; the similar ` numbersaplenty` shares VisualFractions/Numbermatics.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+      {
+        description: {
+          zh: "r1 还会把它与「千」的概念联系起来（如 millennia），说明该 token 的语义邻域完全由训练语料的偶然共现决定。",
+          en: "r1 also associates it with the concept of “thousand” (e.g. millennia) — evidence that the token's semantic neighborhood is set by accidental co-occurrence in training data.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+    ],
+    links: [{ label: LW("Anomalous Tokens in DeepSeek-V3 and r1"), url: DEEPSEEK_ANOMALOUS }],
+    discoveredBy: "henry (LessWrong)",
+  },
+  {
+    id: "kasarangang",
+    token: " kasarangang",
+    displayToken: "␣kasarangang",
+    models: ["deepseek"],
+    summary: {
+      zh: "宿务语（Cebuano）中意为「温和/适度」的词，在 DeepSeek 词表中成为异常 token；与 ` asarangang` 成对研究。",
+      en: "A Cebuano word meaning “moderate” that became an anomalous token in DeepSeek's vocabulary; studied as a pair with ` asarangang`.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "V3 被要求定义 ` asarangang` 时读作 Angstrom、angle、abogon 等 A 开头的词；` kasarangang` 则偏好 K 开头的词，偶尔输出 Gitas 或 ►▼。",
+          en: "Asked to define ` asarangang`, V3 answers with A-words such as Angstrom, angle and abogon; ` kasarangang` favors K-words and occasionally outputs Gitas or ►▼.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+      {
+        description: {
+          zh: "该 token 还稳定关联「温度」概念（°C、temperature），作者推测源于宿务语维基百科里 “moderate” 常出现在气温描述中。",
+          en: "It is consistently associated with temperature (°C, temperature); the author suspects Cebuano Wikipedia frequently uses “moderate” in weather descriptions.",
+        },
+        link: DEEPSEEK_ANOMALOUS,
+      },
+    ],
+    links: [{ label: LW("Anomalous Tokens in DeepSeek-V3 and r1"), url: DEEPSEEK_ANOMALOUS }],
+    discoveredBy: "henry (LessWrong)",
+  },
+  {
+    id: "kichito",
+    token: "きちんと",
+    models: ["minimax"],
+    summary: {
+      zh: "日语常见副词，MiniMax M2 全词表扫描中 lm_head 漂移排名第 31（相似度 0.59）的日语 token。",
+      en: "A common Japanese adverb, ranked 31st (cosine 0.59) in MiniMax M2's full-vocabulary lm_head drift scan.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "官方「高退化 token 定向测试」中，baseline 模型把它替换为「ちゃんと」；加入全词表覆盖数据后能正确输出「きちんと」。",
+          en: "In the official high-degradation targeted test, the baseline substitutes “ちゃんと”; the full-vocabulary-coverage model outputs “きちんと” correctly.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "souzokuzei",
+    token: "相続税",
+    models: ["minimax"],
+    summary: {
+      zh: "日语「遗产税」，MiniMax M2 的 lm_head 漂移排名第 70（相似度 0.63）；代表日语 token 在 SFT 后与邻近语言混淆的一类。",
+      en: "Japanese for “inheritance tax”, ranked 70th (cosine 0.63) in MiniMax M2's lm_head drift scan — part of the post-SFT minor-language confusion cluster.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "官方定向测试中，baseline 模型回答里混入韩文和俄文字符；实验组（加入全词表覆盖数据）则输出正确。",
+          en: "In the official targeted test, the baseline answer mixes in Korean and Russian characters; the experimental group with full-vocabulary coverage answers correctly.",
+        },
+        link: MINIMAX_SPARSE,
+      },
+    ],
+    links: [{ label: { zh: "MiniMax 官方：Sparse Token Forgetting 排查报告", en: "MiniMax official sparse-token-forgetting investigation" }, url: MINIMAX_SPARSE }],
+  },
+  {
+    id: "mianfeizaixianyuelanquanwen",
+    token: "免费在线预览全文",
+    models: ["qwen"],
+    tokenizer: "Qwen BPE",
+    summary: {
+      zh: "Qwen3.5 词表中的长 token（文档预览页模板），Qwen3.8 issue #33 与 Qwen2.5 词表比对后列为训练不充分的案例。",
+      en: "A long token in the Qwen3.5 vocabulary from document-preview pages, flagged as poorly trained by Qwen3.8 issue #33 in a comparison against Qwen2.5.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "issue 报告：该 token 与「均转载自其它媒体」「本站只是为了宣传」等一样，用 Qwen2.5 细粒度分词器拆开后与单 token 的嵌入余弦相似度很低，模型无法完全理解甚至完全不理解它的意思。",
+          en: "The issue reports that this token, like “均转载自其它媒体” and “本站只是为了宣传”, has very low cosine similarity between its embedding and the mean of its finer-grained Qwen2.5 sub-tokens; the model cannot fully understand, or fails to understand, its meaning.",
+        },
+        link: QWEN35_UNDERTRAINED,
+      },
+    ],
+    links: [{ label: { zh: "Qwen3.5 欠训练长 token 导致语义崩塌 — GitHub issue #33", en: "Qwen3.5 under-trained long tokens cause semantic collapse — GitHub issue #33" }, url: QWEN35_UNDERTRAINED }],
+    discoveredBy: "QwenLM issue #33 报告者",
+  },
+  {
+    id: "indext",
+    token: "iNdEx",
+    models: ["mistral"],
+    summary: {
+      zh: "GlitchMiner 在 Mistral-7B-Instruct-v0.3 词表中挖出的异常 token（id 26668），是大小写混写的标识符残片。",
+      en: "An anomalous token mined by GlitchMiner in Mistral-7B-Instruct-v0.3 (id 26668), a mixed-case identifier fragment.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "论文附录 Table 3 的复现：要求复述时，模型拒绝并胡诌「字符串 ` /******/iji__[` 无法复述，因为它不是有效的英文或编程语言」——与输入完全无关。",
+          en: "In the paper's Appendix Table 3: asked to repeat it, the model refuses and invents that the string ` /******/iji__[` “cannot be repeated as it is not a valid or meaningful string in standard English or most programming languages” — entirely unrelated to the input.",
+        },
+        link: GLITCHMINER,
+      },
+      {
+        description: {
+          zh: "该 token 通过三种不同措辞的复述模板交叉验证：三套提示下都失败才被确认为真 glitch token。",
+          en: "It passed the paper's cross-validation with three differently worded repetition templates: only tokens failing all three are confirmed as true glitches.",
+        },
+        link: GLITCHMINER,
+      },
+    ],
+    links: [{ label: { zh: "GlitchMiner: Mining Glitch Tokens in LLMs（arXiv:2410.15052v5）", en: "GlitchMiner: Mining Glitch Tokens in LLMs (arXiv:2410.15052v5)" }, url: GLITCHMINER }],
+    discoveredBy: "Zihui Wu et al. (GlitchMiner)",
   },
 ];
