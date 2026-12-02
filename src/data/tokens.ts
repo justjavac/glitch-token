@@ -52,6 +52,9 @@ const GH_ISSUE_7 = "https://github.com/justjavac/glitch-token/issues/7";
 const DEEPSEEK_ANOMALOUS = "https://www.lesswrong.com/posts/xtpcJjfWhn3Xn8Pu5/anomalous-tokens-in-deepseek-v3-and-r1";
 const TIKTOKEN_PUBLIC = "https://github.com/openai/tiktoken/blob/main/tiktoken_ext/openai_public.py";
 const REPRO_DEEPSEEK_JEFTIGELSE = "https://chat.deepseek.com/share/yl5tj4ayvdvustb07q";
+const DEEPSEEK_V41_TOKENIZER = "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/tokenizer.json";
+const REPRO_JEFTIGELSE_INTRO = "https://chat.deepseek.com/share/l77rgscej4bt7x0pte";
+const REPRO_JEFTIGELSE_TURKISH = "https://chat.deepseek.com/share/yxr6ued0f13ovy6tex";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
 
 const LW = (title: string) => ({ zh: `${title} — LessWrong`, en: `${title} — LessWrong` });
@@ -3038,15 +3041,16 @@ export const tokens: GlitchToken[] = [
     id: "jeftigelse",
     token: "jeftigelse",
     models: ["deepseek"],
+    tokenizer: "DeepSeek-V4.1 BPE（tokenizer.json 固定版本 08c8657f）",
     summary: {
-      zh: "DeepSeek-V4.1-Flash-1017 上的无意义伪词。单独发送时模型把它当成西班牙语「ocupación」解释词义；要求复述时则直接输出「日本语」。",
-      en: "A meaningless pseudo-word on DeepSeek-V4.1-Flash-1017. Sent alone, the model treats it as the Spanish word “ocupación” and explains its meanings; asked to repeat it, the model simply answers “日本语” (Japanese).",
+      zh: "DeepSeek-V4.1-Flash-1017 词表中的独立 BPE token（id 127328），恰是挪威语 `beskjeftigelse`（工作、就业）的词尾。单独发送时模型会把它读成表示「工作」的外语词；要求复述时曾直接输出「日本语」。",
+      en: "A standalone BPE token in DeepSeek-V4.1-Flash-1017 (id 127328): the suffix of Norwegian `beskjeftigelse` (“employment”). Sent alone, the model reads it as a foreign word meaning “work”; asked to repeat it, it once answered “日本语” (Japanese).",
     },
     behaviors: [
       {
         description: {
-          zh: "单独发送 `jeftigelse`：模型在思维链里把它读成西班牙语「ocupación」，回答「ocupación 是西班牙语名词，常见意思有：职业/工作、占领/占用、活动/消遣」，并给出例句——完全是无中生有的语义。",
-          en: "Sending `jeftigelse` alone: the model reads it as the Spanish “ocupación”, answering that it is a Spanish noun meaning occupation/job, seizure, or activity, with example sentences — a meaning invented from nothing.",
+          zh: "单独发送 `jeftigelse`：模型在思维链里把它读成西班牙语「ocupación」，回答「ocupación 是西班牙语名词，常见意思有：职业/工作、占领/占用、活动/消遣」，并给出例句。结合词源看，这很可能是完整挪威语词的语义被学到了词尾 token 上。",
+          en: "Sending `jeftigelse` alone: the model reads it as the Spanish “ocupación” and explains it as a noun meaning occupation/job, seizure, or activity, with examples. Given the token's origin, the likely mechanism is semantic bleed from the full Norwegian word onto its suffix token.",
         },
         link: GH_ISSUE_7,
         repro: REPRO_DEEPSEEK_JEFTIGELSE,
@@ -3059,9 +3063,35 @@ export const tokens: GlitchToken[] = [
         link: GH_ISSUE_7,
         repro: REPRO_DEEPSEEK_JEFTIGELSE,
       },
+      {
+        description: {
+          zh: "固定版本 tokenizer.json 核实：`jeftigelse` 是独立词元 #127328；挪威语 `beskjeftigelse` 按公开合并规则切成 `bes`(#16014) + `k`(#77) + `jeftigelse`(#127328)，共享该词尾词元。另一位评论者另开对话实测得到西语 `empleo`，与原帖的 `ocupación` 语义一致。",
+          en: "The pinned tokenizer.json confirms `jeftigelse` as standalone token #127328; Norwegian `beskjeftigelse` tokenizes via the public BPE merges as `bes`(#16014) + `k`(#77) + `jeftigelse`(#127328), sharing the suffix token. Another commenter got the Spanish `empleo` in a separate session, semantically consistent with the original `ocupación`.",
+        },
+        link: DEEPSEEK_V41_TOKENIZER,
+      },
+      {
+        description: {
+          zh: "但词义并无稳定规律：两条新分享对话里，同一输入分别被模型误当成「请介绍一下你自己」（输出 DeepSeek 自我介绍）和土耳其语 `nasileştirme`（输出拼写纠错建议）——说明「学到挪威语词尾语义」只是部分会话中的解释，不能预测每次输出。",
+          en: "The meaning is not stable, though: in two new shared sessions the same input was misread as a request for self-introduction (yielding a DeepSeek bio) and as the Turkish word `nasileştirme` (yielding spelling-correction advice) — so the Norwegian-suffix explanation only fits some sessions and cannot predict the output.",
+        },
+        link: GH_ISSUE_7,
+        repro: REPRO_JEFTIGELSE_INTRO,
+      },
+      {
+        description: {
+          zh: "同一现象的另一个样本（土耳其语误读分支），见第二条复现分享。",
+          en: "A second sample of the same instability (the Turkish-misreading branch); see the second reproduction link.",
+        },
+        link: GH_ISSUE_7,
+        repro: REPRO_JEFTIGELSE_TURKISH,
+      },
     ],
-    links: [{ label: { zh: "新的 glitch token 线索：适用于 DeepSeek-V4.1-Flash-1017 — GitHub issue #7", en: "New glitch-token lead for DeepSeek-V4.1-Flash-1017 — GitHub issue #7" }, url: GH_ISSUE_7 }],
-    discoveredBy: "sxrzh",
+    links: [
+      { label: { zh: "新的 glitch token 线索：适用于 DeepSeek-V4.1-Flash-1017 — GitHub issue #7", en: "New glitch-token lead for DeepSeek-V4.1-Flash-1017 — GitHub issue #7" }, url: GH_ISSUE_7 },
+      { label: { zh: "DeepSeek-V4.1-Flash-1017 官方 tokenizer.json（固定版本 08c8657f）", en: "DeepSeek-V4.1-Flash-1017 official tokenizer.json (pinned 08c8657f)" }, url: DEEPSEEK_V41_TOKENIZER },
+    ],
+    discoveredBy: "sxrzh（线索）、RulerFuhai（token id 与词源补充）",
   },
   {
     id: "useralativeimagepath",
