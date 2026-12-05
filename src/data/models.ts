@@ -55,6 +55,10 @@ export const models: ModelInfo[] = [
     name: "MiniMax",
   },
   {
+    id: "minicpm",
+    name: "MiniCPM (OpenBMB)",
+  },
+  {
     id: "phi-3",
     name: "Phi-3 (Microsoft)",
   },
