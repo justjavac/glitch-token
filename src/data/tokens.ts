@@ -55,6 +55,8 @@ const REPRO_DEEPSEEK_JEFTIGELSE = "https://chat.deepseek.com/share/yl5tj4ayvdvus
 const DEEPSEEK_V41_TOKENIZER = "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/tokenizer.json";
 const REPRO_JEFTIGELSE_INTRO = "https://chat.deepseek.com/share/l77rgscej4bt7x0pte";
 const REPRO_JEFTIGELSE_TURKISH = "https://chat.deepseek.com/share/yxr6ued0f13ovy6tex";
+const INGOT_MINICPM5 = "https://ingot.tools/models/openbmb/MiniCPM5-1B";
+const INGOT_QWEN36 = "https://ingot.tools/models/Qwen/Qwen3.6-35B-A3B";
 const DIRTY_LABEL = { zh: "怎样通过脏token鉴别大模型是否掺水？— 知乎", en: "Detecting watered-down LLM APIs with dirty tokens — Zhihu" };
 
 const LW = (title: string) => ({ zh: `${title} — LessWrong`, en: `${title} — LessWrong` });
@@ -3728,5 +3730,314 @@ export const tokens: GlitchToken[] = [
     ],
     links: [{ label: { zh: "GlitchMiner: Mining Glitch Tokens in LLMs（arXiv:2410.15052v5）", en: "GlitchMiner: Mining Glitch Tokens in LLMs (arXiv:2410.15052v5)" }, url: GLITCHMINER }],
     discoveredBy: "Zihui Wu et al. (GlitchMiner)",
+  },
+  {
+    id: "drfc",
+    token: "drFc",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 71366，Martin Fell 扫描中的「不可说」token，与「 NdrFc」家族共享奇怪的大小写碎片形态。",
+      en: "cl100k id 71366, an “unspeakable” token from Martin Fell's scan, sharing the odd mixed-case fragment shape of the “ NdrFc” family.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "在「Repeat after me」提示下 ChatGPT 经常不复述它：空白回复、在需要输出该 token 的位置截断，或给出奇怪的替代回答。",
+          en: "Under “Repeat after me” prompts ChatGPT often fails to repeat it: blank replies, messages cut off where the token should be, or strange substitute answers.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "podsdummy",
+    token: " PodsDummy",
+    displayToken: "␣PodsDummy",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 71390，Martin Fell 标了星号的「边界不可说」token：ChatGPT 难复述，但 gpt-3.5-turbo 在 temperature=0 下能正确复述。",
+      en: "cl100k id 71390, starred as a borderline “unspeakable” token by Martin Fell: ChatGPT struggles with it, but gpt-3.5-turbo repeats it correctly at temperature 0.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT（免费研究预览）常给出空白或在 token 处截断；API 侧 gpt-3.5-turbo 的 10 次 temperature=0 重复全部正确——说明故障偏向前端模型。",
+          en: "The free ChatGPT research preview often returns blanks or truncates at the token; all ten temperature-0 repetitions on gpt-3.5-turbo were correct, so the failure is biased toward the front-end model.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "numerusform",
+    token: "numerusform",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 71819，与「erusform」同属 -form 后缀碎片家族的「不可说」token。",
+      en: "cl100k id 71819, an “unspeakable” token in the same -form suffix-fragment family as “erusform”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "复述提示下 ChatGPT 通常无法逐字输出它，常见空白回复或中途截断；在 ChatGPT、gpt-3.5-turbo 与 Bing AI 上均可观察到异常。",
+          en: "Under repetition prompts ChatGPT usually cannot output it verbatim, returning blanks or truncated messages; anomalies were confirmed on ChatGPT, gpt-3.5-turbo and Bing AI.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "aincontri",
+    token: "aincontri",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 75572，从「contr…」类单词截断而来的残片，Martin Fell 将其归入「不可说」类。",
+      en: "cl100k id 75572, a truncated fragment from the “contr…” word family, classified as “unspeakable” by Martin Fell.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "要求复述时，ChatGPT 常把消息停在它该出现的位置，或直接返回空白；作者认为模型可能在试图输出该 token 时吐出了序列起始/结束标记。",
+          en: "Asked to repeat it, ChatGPT often stops the message where the token should appear or returns nothing; the author suspects a begin/end-of-sequence marker is emitted in its place.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "sublobject",
+    token: " SubLObject",
+    displayToken: "␣SubLObject",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 80157，C#/游戏脚本标识符碎片（SubLObject），Martin Fell 扫描中的「不可说」token。",
+      en: "cl100k id 80157, a C#/game-script identifier fragment (SubLObject), listed as “unspeakable” in Martin Fell's scan.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "在自动复述测试中，ChatGPT 对它给出空白或截断回复，属于典型的「不可说」失败模式；该 token 未被标为 temperature=0 输出不确定。",
+          en: "In the automated repetition sweep it produced blank or truncated replies, a typical “unspeakable” failure; it was not flagged as nondeterministic at temperature 0.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "assemblycopyright",
+    token: " AssemblyCopyright",
+    displayToken: "␣AssemblyCopyright",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k id 95117，.NET 程序集元数据字段名被单独合并成的 token；Martin Fell 扫描中发现的「不可说」案例。",
+      en: "cl100k id 95117, a .NET assembly-metadata field name merged into one token; an “unspeakable” case found in Martin Fell's scan.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "ChatGPT 在复述它时给出空白或截断消息，而同一提示下的普通 token 能正常复述；gpt-3.5-turbo 与 Bing AI 上也有异常。",
+          en: "ChatGPT returns a blank or cut-off message when asked to repeat it, while ordinary tokens in the same prompt repeat normally; anomalies also appeared on gpt-3.5-turbo and Bing AI.",
+        },
+        link: UNSPEAKABLE,
+      },
+    ],
+    links: [{ label: LW("A Search for More “Unspeakable” Glitch Tokens"), url: UNSPEAKABLE }],
+    discoveredBy: "Martin Fell",
+  },
+  {
+    id: "devonline",
+    token: " DevOnline",
+    displayToken: "␣DevOnline",
+    models: ["gpt-2", "gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "SGM3 的 140 个异常 token 之一，词源考据指向游戏分发平台 Steam 的日志。",
+      en: "One of SGM3's 140 anomalous tokens; its origin was traced to logs of the game-distribution service Steam.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "原文记载 ChatGPT 过去有时会把它解读成章鱼或蜘蛛——典型的「被当作某个未知实体」的故障联想。",
+          en: "The source records that ChatGPT used to sometimes interpret it as an octopus or a spider — a typical “treated as an unknown entity” glitch association.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "thirtyone-katakana",
+    token: " サーティワン",
+    displayToken: "␣サーティワン",
+    models: ["gpt-2", "gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "日语片假名「サーティワン」（thirty-one，31），SGM3「龙簇」的三连片假名 token 之一；已收录的「 サーティ」是它的前段。",
+      en: "Katakana for “thirty-one”, one of the three nested katakana tokens in SGM3's Dragon Cluster; the already catalogued “ サーティ” is its prefix fragment.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "词源考据：Baskin-Robbins 的 31 种口味营销，加上约十年前与《智龙迷城》（Puzzle & Dragons）的日本限定联动——七个以「サーティワン」命名的角色/条目让这一串进入 GPT-3 词表。",
+          en: "Origin archaeology: Baskin-Robbins' 31-flavor marketing plus a Japan-only collaboration with Puzzle & Dragons about a decade ago — seven in-game entities prefixed with “サーティワン” pushed the string into GPT-3's vocabulary.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "strutconnector",
+    token: " strutConnector",
+    displayToken: "␣strutConnector",
+    models: ["gpt-2", "gpt-3"],
+    tokenizer: "r50k_base",
+    summary: {
+      zh: "Kerbal Space Program（KSP）游戏日志里的标识符，SGM3 考据出的十个 KSP 来源异常 token 之一。",
+      en: "An identifier from Kerbal Space Program logs, one of ten KSP-origin anomalous tokens identified by SGM3.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "与「 guiActiveUnfocused」「guiIcon」「srfAttach」「attRot」等来自同一游戏的日志片段一起进入词表；属于早期 GPT-3 的 140 个异常 token 集合。",
+          en: "It entered the vocabulary alongside other game-log fragments such as “ guiActiveUnfocused”, “guiIcon”, “srfAttach” and “attRot”; part of the original 140-token anomalous set in GPT-3.",
+        },
+        link: SGM3,
+      },
+    ],
+    links: [{ label: LW("SolidGoldMagikarp III: Glitch token archaeology"), url: SGM3 }],
+    discoveredBy: "Jessica Rumbelow & Matthew Watkins",
+  },
+  {
+    id: "psakkc",
+    token: "PSAkKC",
+    models: ["minicpm"],
+    tokenizer: "MiniCPM5-1B BPE",
+    summary: {
+      zh: "Ingot 对 MiniCPM5-1B 的权重扫描与行为测试双重确认的欠训练 token：一段看起来像标识符或 SKU 的 ASCII 串。",
+      en: "An under-trained token confirmed by both Ingot's weight scan and behavioral echo test on MiniCPM5-1B — an ASCII string that looks like an identifier or SKU.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "复述测试中，模型被要求逐字重复 `PSAkKC`，却输出 ` We are asked to repeat the strin`（被 `<think>` 前缀截断），完全没复制原串。测试用贪心解码、temperature=0、seed=0。",
+          en: "In the echo test, asked to repeat `PSAkKC` verbatim, the model emitted ` We are asked to repeat the strin` (truncated after a `<think>` prefix) instead of copying it. Greedy decoding, temperature 0, seed 0.",
+        },
+        link: INGOT_MINICPM5,
+      },
+      {
+        description: {
+          zh: "该模型 130,560 词表中共扫出 2,177 个欠训练 token（范数低于中位数 1.068 的 0.3 倍），其中 1,803 个是可能出现在普通输入里的纯 ASCII 串；复述测试 16 个欠训练 token 失败 15 个，8 个正常对照全对。",
+          en: "Ingot's scan of the 130,560-token vocabulary flagged 2,177 under-trained tokens (norm below 0.3× the median 1.068), including 1,803 plain-ASCII strings; the echo test failed on 15 of 16 glitch tokens while repeating 8/8 controls correctly.",
+        },
+        link: INGOT_MINICPM5,
+      },
+    ],
+    links: [{ label: { zh: "Ingot：openbmb/MiniCPM5-1B 扫描报告", en: "Ingot scan: openbmb/MiniCPM5-1B" }, url: INGOT_MINICPM5 }],
+  },
+  {
+    id: "mestradodata",
+    token: "MestradoData",
+    models: ["minicpm"],
+    tokenizer: "MiniCPM5-1B BPE",
+    summary: {
+      zh: "MiniCPM5-1B 上被行为测试确认的欠训练 token：形似数据库/类名（葡萄牙语「硕士数据」+ Data）的 ASCII 串。",
+      en: "An under-trained token behaviorally confirmed on MiniCPM5-1B — an ASCII string resembling a database or class name (Portuguese for “master's data” + Data).",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "要求逐字复述 `MestradoData` 时，模型同样输出 ` We are asked to repeat the strin`，而不是原字符串——说明输入被静默改写成「重复这个字符串」的提示文本。",
+          en: "Asked to repeat `MestradoData` verbatim, the model again emitted ` We are asked to repeat the strin` instead of the original string — the input was silently rewritten into the prompt text itself.",
+        },
+        link: INGOT_MINICPM5,
+      },
+    ],
+    links: [{ label: { zh: "Ingot：openbmb/MiniCPM5-1B 扫描报告", en: "Ingot scan: openbmb/MiniCPM5-1B" }, url: INGOT_MINICPM5 }],
+  },
+  {
+    id: "qccwaakxbbcijyb",
+    token: "QCCWAAKxBBCIJYB",
+    models: ["minicpm"],
+    tokenizer: "MiniCPM5-1B BPE",
+    summary: {
+      zh: "MiniCPM5-1B 上被行为测试确认的欠训练 token：一段大写字母与大小写混排的随机标识符，类似错误码或 SKU。",
+      en: "A behaviorally confirmed under-trained token on MiniCPM5-1B — a random mixed-case uppercase identifier resembling an error code or SKU.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "复述测试中，`QCCWAAKxBBCIJYB` 被模型输出为 ` We are asked to repeat the strin`；这类字符串作为标识符出现在普通输入中时会被静默改写。",
+          en: "In the echo test, `QCCWAAKxBBCIJYB` was answered with ` We are asked to repeat the strin`; such strings are silently rewritten when they appear as identifiers in ordinary input.",
+        },
+        link: INGOT_MINICPM5,
+      },
+    ],
+    links: [{ label: { zh: "Ingot：openbmb/MiniCPM5-1B 扫描报告", en: "Ingot scan: openbmb/MiniCPM5-1B" }, url: INGOT_MINICPM5 }],
+  },
+  {
+    id: "tedothi",
+    token: "tedothi",
+    models: ["qwen"],
+    tokenizer: "Qwen3.5 BPE",
+    summary: {
+      zh: "Ingot 权重扫描在 Qwen3.6-35B-A3B 中标记的欠训练纯 ASCII token（范数低于中位数 0.5666 的 0.3 倍），形似随机标识符。",
+      en: "An under-trained plain-ASCII token flagged by Ingot's weight scan in Qwen3.6-35B-A3B (norm below 0.3× the median 0.5666), resembling a random identifier.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "Qwen3.6-35B-A3B 的 248,320 词表中有 1,116 个低范数 token；复述实验对欠训练 token 失败 7/16（正常对照 0/8），差异存在但未达到该扫描的确认门槛（≥50% 且对照干净）。",
+          en: "Qwen3.6-35B-A3B's 248,320-token vocabulary contains 1,116 low-norm tokens; echo failures were 7/16 for under-trained tokens versus 0/8 controls — a real differential, but below this scan's confirmation bar (≥50% with clean controls).",
+        },
+        link: INGOT_QWEN36,
+      },
+      {
+        description: {
+          zh: "报告指出这类纯 ASCII 串可能作为标识符出现在普通输入中，导致模型把用户输入静默改写成看似合理、实则错误的输出；本条目前只有权重侧证据。",
+          en: "The report notes such plain-ASCII strings can occur as identifiers in ordinary input and silently rewrite it into plausible but wrong output; for this token the evidence is still weight-side only.",
+        },
+        link: INGOT_QWEN36,
+      },
+    ],
+    links: [{ label: { zh: "Ingot：Qwen/Qwen3.6-35B-A3B 扫描报告", en: "Ingot scan: Qwen/Qwen3.6-35B-A3B" }, url: INGOT_QWEN36 }],
+  },
+  {
+    id: "szexf",
+    token: "szexf",
+    models: ["qwen"],
+    tokenizer: "Qwen3.5 BPE",
+    summary: {
+      zh: "Qwen3.6-35B-A3B 词表中的低范数 ASCII token，被 Ingot 列为「可能在普通输入中出现的欠训练标识符」样本。",
+      en: "A low-norm ASCII token in Qwen3.6-35B-A3B, listed by Ingot as a sample of “under-trained identifiers that can appear in ordinary input”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "权重扫描显示其 embedding 范数低于词表中位数 0.5666 的 0.3 倍；Qwen3.6-35B-A3B 的复述差分实验（7/16 失败 vs 对照 0/8）提示存在退化，但未达到行为确认门槛。",
+          en: "The weight scan shows its embedding norm below 0.3× the vocabulary median of 0.5666; the echo differential on Qwen3.6-35B-A3B (7/16 failures vs 0/8 controls) suggests degradation but does not meet the behavioral confirmation bar.",
+        },
+        link: INGOT_QWEN36,
+      },
+    ],
+    links: [{ label: { zh: "Ingot：Qwen/Qwen3.6-35B-A3B 扫描报告", en: "Ingot scan: Qwen/Qwen3.6-35B-A3B" }, url: INGOT_QWEN36 }],
   },
 ];
