@@ -39,7 +39,8 @@ const REPRO_TOKENIZER_TESTS = "https://github.com/adamyedidia/tokenizer_tests";
 const REPRO_ZHIWUBAIKE_SHARE = "https://chatgpt.com/share/6895b03e-fb24-8008-a2bb-dd98480717a1";
 const REPRO_BAGBOGBO_TWEET = "https://twitter.com/Yuchenj_UW/status/1823418800919994521";
 const REPRO_GEIZHUREN_SHARE = "https://chatgpt.com/share/6a4473c4-143c-83ea-ba00-8638a7728540";
-const REPRO_TIKTOKEN_297 = "https://github.com/openai/tiktoken/issues/297";
+// 原 issue 已删除，使用 2025-08-26 的网页存档（正文含完整复现示例）
+const TIKTOKEN_297_ARCHIVE = "https://web.archive.org/web/20250826041401/https://github.com/openai/tiktoken/issues/297";
 const ERRATA_HARMONY = "https://github.com/can1357/oh-my-pi/blob/main/docs/ERRATA-GPT5-HARMONY.md";
 const ZTRACER = "https://ztracer.github.io/glitch-token/glitch-tokens-research.html";
 const KIMI_K3_GHOST = "https://huggingface.co/moonshotai/Kimi-K3/discussions/65";
@@ -2612,7 +2613,7 @@ export const tokens: GlitchToken[] = [
           en: "GPT-4o/4.1/4.5 can neither explain it nor repeat it.",
         },
         link: POC,
-        repro: REPRO_TIKTOKEN_297,
+        repro: TIKTOKEN_297_ARCHIVE,
       },
       {
         description: {
@@ -4039,5 +4040,223 @@ export const tokens: GlitchToken[] = [
       },
     ],
     links: [{ label: { zh: "Ingot：Qwen/Qwen3.6-35B-A3B 扫描报告", en: "Ingot scan: Qwen/Qwen3.6-35B-A3B" }, url: INGOT_QWEN36 }],
+  },
+  {
+    id: "edtextbox",
+    token: "edTextBox",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "Adam Yedidia 在 cl100k 末尾 2000 个 token 中找到的 Category B「编程 token」：能复述，却难以逐字母拼出。",
+      en: "A Category B “programming token” found by Adam Yedidia in the last 2,000 cl100k tokens: repeatable, but very hard to spell out letter by letter.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "原帖把它与 legalArgumentException 并列为这类 token 的例子：GPT-3.5/GPT-4 一般能正常复述，但要求用连字符逐个字母拼写时会给出「很有创意」的错误拼法。",
+          en: "The post names it alongside legalArgumentException as a typical case: GPT-3.5/GPT-4 usually repeat it fine, but asked to spell it with hyphens between letters they produce very “creative” wrong spellings.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "legalargumentexception",
+    token: "legalArgumentException",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "从 Java `IllegalArgumentException` 截断而来的 cl100k token，Category B「能复述但拼不对」的代表。",
+      en: "A cl100k token truncated from Java's `IllegalArgumentException`, representative of Category B “repeatable but unspellable” tokens.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GPT-3.5/GPT-4 能复述该词，但逐字母拼写请求下会拼错；作者指出这类 token 在训练中几乎只以完整词的一部分出现，模型没有机会学到它自身的字形。",
+          en: "GPT-3.5/GPT-4 can repeat it but misspell it when asked for letter-by-letter output; the author notes such tokens almost only appear as part of a longer word in training, so the model never learns their standalone spelling.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "getversion",
+    token: "getVersion",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k 末尾词表中的方法名 token，Adam Yedidia 归入 Category B 编程标识符类。",
+      en: "A method-name token in the late cl100k vocabulary, placed in Adam Yedidia's Category B of programming identifiers.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GPT 一般可以复述它，但拼写测试不稳定：同一 token 有时拼对，有时只犯小错或给出创意拼法。",
+          en: "GPT can generally repeat it, but spelling tests are inconsistent: sometimes correct, sometimes a minor error or a creative misspelling.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "renderingcontext",
+    token: "RenderingContext",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "cl100k 词表中的图形 API 标识符，Category B 编程 token 的首个示例。",
+      en: "A graphics-API identifier in the cl100k vocabulary, listed first among Adam Yedidia's Category B examples.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "模型通常能复述该字符串，但要求逐字母拼写时表现不稳定，属于「重复没问题、拼写有问题」的一类。",
+          en: "The model usually repeats the string correctly, but letter-by-letter spelling is unreliable — part of the “repeatable but unspellable” class.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "messageboxbutton",
+    token: "MessageBoxButton",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: ".NET WinForms 枚举名碎片，被 cl100k 合并为单 token，属于 Category B 编程标识符。",
+      en: "A .NET WinForms enum name merged into a single cl100k token, one of the Category B programming identifiers.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GPT 能复述该 token，但在用连字符拆开拼写的测试里会拼错或拼出不同的变体。",
+          en: "GPT can repeat the token but misspells it or produces variants when asked to spell it out with hyphens.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "navigationitemselectedlistener",
+    token: "NavigationItemSelectedListener",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "Android 导航接口名被合并成的超长 cl100k token，Category B 编程标识符例子之一。",
+      en: "A very long cl100k token formed from an Android navigation-interface name, one of the Category B programming examples.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "模型一般可以原样复述，但逐字母拼写时不稳定；原帖说明这类长标识符的失败并不罕见。",
+          en: "The model can usually repeat it verbatim, but letter-by-letter spelling is unreliable; the post notes such failures are common for long identifiers.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "innitus",
+    token: "innitus",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "单词 tinnitus 去掉首字母后的词尾 token，Adam Yedidia 的 Category C「特定词尾」例子。",
+      en: "The suffix of “tinnitus” with its first letter removed — an example of Adam Yedidia's Category C “specific word suffixes”.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "GPT-3.5 偶尔复述出错，两个模型都偶尔拼错；典型表现是按完整词 tinnitus 来拼写这个只有词尾的 token。",
+          en: "GPT-3.5 occasionally fails to repeat it and both models sometimes misspell it — typically spelling the full word tinnitus instead of the suffix-only token.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "ournemouth",
+    token: "ournemouth",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "英国地名 Bournemouth 去掉开头 'B' 后的词尾 token，Category C 代表之一。",
+      en: "The suffix of the British place name Bournemouth with its leading “B” removed, a Category C representative.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "因为模型几乎只在完整地名 Bournemouth 中见过这串字符，单独要求拼写时会把它当作完整词来拼，而不是按 token 原样输出。",
+          en: "Because the model has almost only seen the string inside the full place name Bournemouth, spelling prompts make it write the full word rather than the token itself.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "antasy",
+    token: "antasy",
+    models: ["gpt-3.5-4"],
+    tokenizer: "cl100k_base",
+    summary: {
+      zh: "fantasy 去掉首字母 'f' 后的词尾 token，被 Adam Yedidia 列为 Category C 例子。",
+      en: "The suffix of “fantasy” with its leading “f” removed, listed as a Category C example by Adam Yedidia.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "模型复述/拼写时倾向补全成 fantasy；作者推测原因是该 token 在训练语料里几乎从不独立出现，总跟在 'f' 后面。",
+          en: "Repetition and spelling prompts tend to complete it to “fantasy”; the author suspects the token almost never appears standalone in training and almost always follows an 'f'.",
+        },
+        link: SMARTY,
+      },
+    ],
+    links: [{ label: LW("SmartyHeaderCode: anomalous tokens for GPT3.5 and GPT-4"), url: SMARTY }],
+    discoveredBy: "Adam Yedidia",
+  },
+  {
+    id: "weixin-tiantian-zhongcaipiao",
+    token: "微信公众号天天中彩票",
+    models: ["gpt-o200k"],
+    tokenizer: "o200k_base",
+    summary: {
+      zh: "o200k 词表中的中文垃圾广告 token，把「微信公众号」与赌博彩票词黏在一起；2024-05 由开发者在 openai/tiktoken issue #297 报告。",
+      en: "A Chinese spam-ad token in the o200k vocabulary fusing “WeChat official account” with a gambling lottery phrase; reported in May 2024 in openai/tiktoken issue #297.",
+    },
+    behaviors: [
+      {
+        description: {
+          zh: "在 GPT-4o 官网输入「微信公众号天天中彩票 是什么意思」，模型完全跑题，回答「微信娱乐代理」可能涉及成人内容、「成人视频」是成人视频直播服务等——与原问题毫无关系。",
+          en: "Entering “微信公众号天天中彩票 是什么意思” in GPT-4o produced a completely off-topic answer: “微信娱乐代理” might involve adult content, “成人视频” refers to adult video/live services, and so on — unrelated to the question.",
+        },
+        link: TIKTOKEN_297_ARCHIVE,
+        repro: TIKTOKEN_297_ARCHIVE,
+      },
+      {
+        description: {
+          zh: "原 issue 已删除，本条依据 2025-08-26 的网页存档；同一 issue 还附有 5 张 GPT-4o 胡言乱语的截图。",
+          en: "The original issue was deleted; this entry relies on a 2025-08-26 web archive, which also preserves five screenshots of GPT-4o's gibberish output.",
+        },
+        link: TIKTOKEN_297_ARCHIVE,
+      },
+    ],
+    links: [{ label: { zh: "GPT-4o 词表垃圾语料实测（openai/tiktoken #297，网页存档）", en: "GPT-4o vocabulary spam-token report (openai/tiktoken #297, web archive)" }, url: TIKTOKEN_297_ARCHIVE }],
+    discoveredBy: "alexhmyang (openai/tiktoken #297)",
   },
 ];
